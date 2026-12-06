@@ -282,9 +282,10 @@
     .bunny-breathe-wrap {
       transform-box: fill-box;
       transform-origin: 50% 92%;
-      animation: bunnyBreathe 3.2s ease-in-out infinite;
+      animation: bunnyBreathe var(--bdur, 3.2s) ease-in-out infinite;
+      animation-delay: var(--bdel, 0s);
     }
-    #bunny-actor.hopping .bunny-breathe-wrap {
+    .bunny-actor.hopping .bunny-breathe-wrap {
       animation: none;
     }
     @keyframes bunnyBreathe {
@@ -296,7 +297,7 @@
       opacity: 0;
       pointer-events: none;
     }
-    #bunny-actor.sleeping .sleep-z {
+    .bunny-actor.sleeping .sleep-z {
       animation: sleepFloat 3.4s ease-out infinite;
       animation-delay: var(--zdel, 0s);
     }
@@ -499,7 +500,7 @@
       align-items: center;
       gap: 8px;
     }
-    #location-pill {
+    #location-pill, #btn-download-html {
       height: 36px;
       padding: 0 13px 0 10px;
       border-radius: 999px;
@@ -510,33 +511,10 @@
       white-space: nowrap;
       text-decoration: none;
     }
-    #location-pill svg {
+    #location-pill svg, #btn-download-html svg {
       width: 14px;
       height: 14px;
       flex-shrink: 0;
-    }
-
-    /* Bottom-left Bunny Breed Avatars */
-    #ui-bottom-left {
-      position: absolute;
-      bottom: 14px;
-      left: 16px;
-      z-index: 30;
-      display: flex;
-      gap: 10px;
-      align-items: center;
-    }
-    .breed-btn {
-      width: 46px;
-      height: 46px;
-      border-radius: 50%;
-      padding: 3px;
-      position: relative;
-    }
-    .breed-btn svg {
-      width: 100%;
-      height: 100%;
-      display: block;
     }
 
     /* Bottom-right 4 Healing Tool Buttons */
@@ -1544,8 +1522,8 @@
     }
 
     @media (max-width: 720px) {
-      .breed-btn, .tool-btn { width: 40px; height: 40px; }
-      #ui-bottom-left, #ui-bottom-right { bottom: 10px; gap: 7px; }
+      .tool-btn { width: 40px; height: 40px; }
+      #ui-bottom-right { bottom: 10px; gap: 7px; }
       #ui-top-right { top: 10px; right: 10px; }
       #panel-audio, #panel-tv, #panel-vinyl { bottom: 58px; right: 10px; }
       #panel-location { top: 52px; right: 10px; }
@@ -1714,16 +1692,26 @@
             <rect x="8" y="6" width="5" height="3" rx="1" fill="#d6aa73" opacity="0.65" />
           </pattern>
 
-          <!-- Bunny Fur Gradients -->
+          <!-- Bunny Family Fur Gradients (Mom Snow-White, Dad Warm Grey-Brown, Son Soft Cream, Daughter Light Fawn) -->
           <radialGradient id="fur-white" cx="42%" cy="32%" r="68%">
             <stop offset="0%" stop-color="#ffffff" />
             <stop offset="68%" stop-color="#faf3e8" />
             <stop offset="100%" stop-color="#e8d8c3" />
           </radialGradient>
-          <radialGradient id="fur-milktea" cx="40%" cy="30%" r="70%">
-            <stop offset="0%" stop-color="#e5c199" />
-            <stop offset="65%" stop-color="#cfa072" />
-            <stop offset="100%" stop-color="#b17e51" />
+          <radialGradient id="fur-dad" cx="42%" cy="30%" r="70%">
+            <stop offset="0%" stop-color="#b4a495" />
+            <stop offset="64%" stop-color="#9a8879" />
+            <stop offset="100%" stop-color="#7a685b" />
+          </radialGradient>
+          <radialGradient id="fur-son" cx="42%" cy="30%" r="70%">
+            <stop offset="0%" stop-color="#fff9eb" />
+            <stop offset="64%" stop-color="#f4e3c3" />
+            <stop offset="100%" stop-color="#ddc59d" />
+          </radialGradient>
+          <radialGradient id="fur-daughter" cx="40%" cy="30%" r="70%">
+            <stop offset="0%" stop-color="#ebd0b3" />
+            <stop offset="64%" stop-color="#d7b490" />
+            <stop offset="100%" stop-color="#bc946e" />
           </radialGradient>
 
           <!-- Clip Paths for Custom Photo Frames -->
@@ -2924,118 +2912,262 @@
           </g>
         </g>
 
-        <!-- ==================== 6. PROTAGONIST: FLUFFY BARE BUNNY (2 BREEDS) ==================== -->
-        <g id="bunny-actor" class="hotspot sleeping" transform="translate(848, 742)" role="button" tabindex="0" aria-label="毛茸茸療癒小兔">
-          <!-- Ground contact shadow (scales subtly with jump height via JS) -->
-          <ellipse id="bunny-shadow" cx="0" cy="36" rx="44" ry="12" fill="#2c140c" opacity="0.34" stroke="none" />
+        <!-- ==================== 6. BUNNY FAMILY OF FOUR (DYNAMICALLY Y-SORTED, BEHIND FOREGROUND TV) ==================== -->
+        <g id="bunny-family-layer">
 
-          <!-- Hopping & Facing Transform Group -->
-          <g id="bunny-motion" transform="translate(0, 0) scale(1, 1)">
-            <g class="bunny-breathe-wrap" stroke="#3d281c" stroke-linejoin="round" stroke-linecap="round">
-
-              <!-- ===== BREED A: STANDING-EAR SNOW WHITE BUNNY (立耳雪白兔, bare & fluffy!) ===== -->
-              <g id="bunny-breed-white">
-                <!-- Fluffy Cotton Tail -->
-                <circle cx="-42" cy="14" r="15" fill="#ffffff" stroke-width="2.6" />
-                <path d="M-48,8 Q-54,14 -46,20" fill="none" stroke="#e6d6c3" stroke-width="2" />
-                <!-- Soft Rear Haunch & Plump Round Body -->
-                <path d="M-38,24 C-46,2 -34,-24 -2,-26 C26,-26 42,-8 40,18 C38,34 22,38 -2,38 C-26,38 -35,34 -38,24 Z" fill="url(#fur-white)" stroke-width="2.8" />
-                <!-- Fluffy fur tufts along chest & paws -->
-                <ellipse cx="-16" cy="33" rx="13" ry="7.5" fill="#faf3e8" stroke-width="2.3" />
-                <ellipse cx="22" cy="33" rx="12" ry="7" fill="#fffdf9" stroke-width="2.3" />
-                <!-- Standing Long Ears (with ear-lag group for hop inertia) -->
-                <g id="white-ears-group" class="ear-twitch-target">
-                  <!-- Back Ear -->
-                  <g transform="translate(10, -48) rotate(-14)">
-                    <ellipse cx="0" cy="-24" rx="10.5" ry="29" fill="url(#fur-white)" stroke-width="2.6" />
-                    <ellipse cx="1" cy="-22" rx="5.2" ry="20" fill="#f5b9c0" stroke="none" />
+          <!-- ===== 1. DAD BUNNY (爸爸兔：灰棕立耳 + 極細復古圓框眼鏡, 1.12x) ===== -->
+          <g id="bunny-dad" class="bunny-actor hotspot" data-bunny-id="dad" transform="translate(324, 714)" role="button" tabindex="0" aria-label="灰棕立耳爸爸兔">
+            <g class="bunny-scale-wrap" transform="translate(0, 36) scale(1.12) translate(0, -36)">
+              <ellipse class="bunny-shadow" cx="0" cy="36" rx="45" ry="12" fill="#2c140c" opacity="0.34" stroke="none" />
+              <g class="bunny-motion" transform="translate(0, 0) scale(1, 1)">
+                <g class="bunny-breathe-wrap" style="--bdur:3.6s; --bdel:-0.6s" stroke="#3d281c" stroke-linejoin="round" stroke-linecap="round">
+                  <!-- Fluffy Tail -->
+                  <circle cx="-42" cy="14" r="15" fill="#d8cec3" stroke-width="2.5" />
+                  <path d="M-48,8 Q-54,14 -46,20" fill="none" stroke="#9e8c7e" stroke-width="1.9" />
+                  <!-- Warm Grey-Brown Plump Body -->
+                  <path d="M-38,24 C-46,2 -34,-24 -2,-26 C26,-26 42,-8 40,18 C38,34 22,38 -2,38 C-26,38 -35,34 -38,24 Z" fill="url(#fur-dad)" stroke-width="2.7" />
+                  <!-- Soft Taupe-Cream Chest Highlight -->
+                  <ellipse cx="16" cy="15" rx="19" ry="16" fill="#cfc2b6" opacity="0.68" stroke="none" />
+                  <!-- Soft Paws -->
+                  <ellipse cx="-16" cy="33" rx="13" ry="7.5" fill="#b4a395" stroke-width="2.2" />
+                  <ellipse cx="22" cy="33" rx="12" ry="7" fill="#c7b8aa" stroke-width="2.2" />
+                  <!-- Standing Long Ears -->
+                  <g class="ear-twitch-target">
+                    <g transform="translate(10, -48) rotate(-12)">
+                      <ellipse cx="0" cy="-24" rx="10.4" ry="29" fill="url(#fur-dad)" stroke-width="2.5" />
+                      <ellipse cx="1" cy="-22" rx="5.0" ry="20" fill="#d9aba7" stroke="none" />
+                    </g>
+                    <g transform="translate(26, -46) rotate(9)">
+                      <ellipse cx="0" cy="-25" rx="10.6" ry="30" fill="url(#fur-dad)" stroke-width="2.5" />
+                      <ellipse cx="-1" cy="-23" rx="5.2" ry="21" fill="#d9aba7" stroke="none" />
+                    </g>
                   </g>
-                  <!-- Front Ear -->
-                  <g transform="translate(26, -46) rotate(11)">
-                    <ellipse cx="0" cy="-25" rx="10.8" ry="30" fill="url(#fur-white)" stroke-width="2.6" />
-                    <ellipse cx="-1" cy="-23" rx="5.4" ry="21" fill="#f5b9c0" stroke="none" />
+                  <!-- Fluffy Round Head -->
+                  <ellipse cx="22" cy="-26" rx="31" ry="27" fill="url(#fur-dad)" stroke-width="2.7" />
+                  <!-- Soft Lighter Muzzle Cloud -->
+                  <ellipse cx="27" cy="-17" rx="15" ry="9" fill="#d7cbc0" opacity="0.6" stroke="none" />
+                  <!-- Cheek Tuft -->
+                  <path d="M-6,-22 Q-11,-18 -6,-14" fill="none" stroke="#3d281c" stroke-width="2.1" />
+                  <!-- Subtle Warm Cheeks -->
+                  <ellipse cx="11" cy="-16" rx="7" ry="4" fill="#d98f94" opacity="0.44" stroke="none" />
+                  <ellipse cx="42" cy="-16" rx="6" ry="3.6" fill="#d98f94" opacity="0.4" stroke="none" />
+                  <!-- Awake Eyes -->
+                  <g class="bunny-eyes-awake">
+                    <circle cx="15" cy="-27" r="3.6" fill="#2e1b12" stroke="none" />
+                    <circle cx="16.1" cy="-28.2" r="1.2" fill="#ffffff" stroke="none" />
+                    <circle cx="38" cy="-27" r="3.6" fill="#2e1b12" stroke="none" />
+                    <circle cx="39.1" cy="-28.2" r="1.2" fill="#ffffff" stroke="none" />
                   </g>
+                  <!-- Peaceful Sleeping Eyelids -->
+                  <g class="bunny-eyes-sleep" opacity="0" fill="none" stroke="#3d281c" stroke-width="2.3">
+                    <path d="M10,-26 Q15,-21 20,-26" />
+                    <path d="M33,-26 Q38,-21 43,-26" />
+                  </g>
+                  <!-- Delicate Antique Brass Round Glasses (極細圓框眼鏡) -->
+                  <g fill="#fff8ec" fill-opacity="0.16" stroke="#c89b54" stroke-width="1.85">
+                    <circle cx="15" cy="-26.5" r="8.4" />
+                    <circle cx="38" cy="-26.5" r="8.4" />
+                    <path d="M23.4,-27 Q26.5,-29 29.6,-27" fill="none" />
+                    <path d="M6.6,-27 L2,-28" fill="none" stroke-width="1.5" />
+                  </g>
+                  <!-- Tiny Nose & Gentle Smile -->
+                  <ellipse cx="27" cy="-19.5" rx="3.7" ry="2.5" fill="#cf8186" stroke="none" />
+                  <path d="M27,-17 Q24,-13.2 21,-15.2 M27,-17 Q30,-13.2 33,-15.2" fill="none" stroke="#4d3325" stroke-width="1.8" />
                 </g>
-                <!-- Fluffy Round Head -->
-                <ellipse cx="22" cy="-26" rx="31" ry="27" fill="url(#fur-white)" stroke-width="2.8" />
-                <!-- Subtle Fluffy Cheek Tufts -->
-                <path d="M-6,-22 Q-11,-18 -6,-14" fill="none" stroke="#3d281c" stroke-width="2.2" />
-                <!-- Rosy Shy Cheeks -->
-                <ellipse cx="12" cy="-16" rx="7.5" ry="4.5" fill="#f4a8b0" opacity="0.58" stroke="none" />
-                <ellipse cx="42" cy="-16" rx="6.5" ry="4" fill="#f4a8b0" opacity="0.52" stroke="none" />
-                <!-- Awake Eyes -->
-                <g class="bunny-eyes-awake">
-                  <circle cx="15" cy="-27" r="3.8" fill="#362116" stroke="none" />
-                  <circle cx="16.2" cy="-28.3" r="1.3" fill="#ffffff" stroke="none" />
-                  <circle cx="38" cy="-27" r="3.8" fill="#362116" stroke="none" />
-                  <circle cx="39.2" cy="-28.3" r="1.3" fill="#ffffff" stroke="none" />
-                </g>
-                <!-- Peaceful Sleeping Eyelids -->
-                <g class="bunny-eyes-sleep" opacity="0" fill="none" stroke="#3d281c" stroke-width="2.4">
-                  <path d="M10,-26 Q15,-21 20,-26" />
-                  <path d="M33,-26 Q38,-21 43,-26" />
-                </g>
-                <!-- Tiny Pink Nose & Gentle Mouth -->
-                <ellipse cx="27" cy="-20" rx="3.8" ry="2.6" fill="#eb8d96" stroke="none" />
-                <path d="M27,-17.5 Q24,-13.5 21,-15.5 M27,-17.5 Q30,-13.5 33,-15.5" fill="none" stroke="#5e3e2d" stroke-width="1.8" />
               </g>
-
-              <!-- ===== BREED B: LOP-EAR MILK-TEA SPOTTED BUNNY (垂耳奶茶斑點兔, bare & fluffy!) ===== -->
-              <g id="bunny-breed-lop" style="display:none">
-                <!-- Fluffy Cream-Tipped Tail -->
-                <circle cx="-42" cy="14" r="15" fill="#fbf3e6" stroke-width="2.6" />
-                <!-- Plump Milk-Tea Body with Snowy White Belly & Organic Caramel Spots -->
-                <path d="M-38,24 C-46,2 -34,-24 -2,-26 C26,-26 42,-8 40,18 C38,34 22,38 -2,38 C-26,38 -35,34 -38,24 Z" fill="url(#fur-milktea)" stroke-width="2.8" />
-                <!-- Soft Caramel Back Patches -->
-                <ellipse cx="-14" cy="-8" rx="16" ry="12" transform="rotate(-14 -14 -8)" fill="#b88354" opacity="0.65" stroke="none" />
-                <ellipse cx="-26" cy="12" rx="10" ry="8" fill="#a87346" opacity="0.55" stroke="none" />
-                <!-- Snowy White Fluffy Belly & Chest -->
-                <ellipse cx="14" cy="16" rx="22" ry="18" fill="#fbf4e8" stroke="none" />
-                <!-- Soft Paws -->
-                <ellipse cx="-16" cy="33" rx="13" ry="7.5" fill="#faf2e4" stroke-width="2.3" />
-                <ellipse cx="22" cy="33" rx="12" ry="7" fill="#fffaf0" stroke-width="2.3" />
-                <!-- Fluffy Round Head -->
-                <ellipse cx="22" cy="-25" rx="31" ry="26" fill="url(#fur-milktea)" stroke-width="2.8" />
-                <!-- White Cheek & Muzzle Blaze -->
-                <path d="M4,-14 Q26,-24 48,-14 Q46,0 24,1 Q4,1 4,-14 Z" fill="#fcf6ec" stroke="none" />
-                <!-- Cute Milk-Tea Forehead Spot -->
-                <ellipse cx="18" cy="-42" rx="12" ry="7" fill="#b47e4f" opacity="0.72" stroke="none" />
-                <!-- Soft Long Floppy Lop Ears hanging down both sides -->
-                <g id="lop-ears-group" class="ear-twitch-target">
-                  <path d="M-2,-34 C-18,-26 -24,0 -16,18 C-10,26 0,20 2,4 C4,-10 4,-24 -2,-34 Z" fill="#c18e60" stroke-width="2.6" />
-                  <path d="M44,-34 C58,-24 62,0 54,17 C48,25 38,18 38,2 C38,-12 38,-24 44,-34 Z" fill="#c89566" stroke-width="2.6" />
-                </g>
-                <!-- Rosy Cheeks -->
-                <ellipse cx="11" cy="-15" rx="7" ry="4.2" fill="#f09ea6" opacity="0.54" stroke="none" />
-                <ellipse cx="41" cy="-15" rx="6.5" ry="4" fill="#f09ea6" opacity="0.5" stroke="none" />
-                <!-- Awake Eyes -->
-                <g class="bunny-eyes-awake">
-                  <circle cx="15" cy="-26" r="3.8" fill="#362116" stroke="none" />
-                  <circle cx="16.2" cy="-27.3" r="1.3" fill="#ffffff" stroke="none" />
-                  <circle cx="37" cy="-26" r="3.8" fill="#362116" stroke="none" />
-                  <circle cx="38.2" cy="-27.3" r="1.3" fill="#ffffff" stroke="none" />
-                </g>
-                <!-- Peaceful Sleeping Curved Eyelashes -->
-                <g class="bunny-eyes-sleep" opacity="0" fill="none" stroke="#3d281c" stroke-width="2.3">
-                  <path d="M10,-25 Q15,-19 20,-25" />
-                  <path d="M9,-25 L7,-22" stroke-width="1.6" />
-                  <path d="M32,-25 Q37,-19 42,-25" />
-                  <path d="M43,-25 L45,-22" stroke-width="1.6" />
-                </g>
-                <!-- Tiny Warm Pink Nose & Mouth -->
-                <ellipse cx="26" cy="-19" rx="3.8" ry="2.5" fill="#e58c8f" stroke="none" />
-                <path d="M26,-16.5 Q23,-12.5 20,-14.5 M26,-16.5 Q29,-12.5 32,-14.5" fill="none" stroke="#5e3e2d" stroke-width="1.8" />
+              <g fill="#fff6e5" stroke="#5b3b27" stroke-width="1.2" font-size="14" font-weight="700">
+                <text class="sleep-z" x="48" y="-44" style="--zdel:0s">z</text>
+                <text class="sleep-z" x="58" y="-56" style="--zdel:1.1s" font-size="17">z</text>
+                <circle class="sleep-z" cx="44" cy="-38" r="5" fill="#fff7ea" fill-opacity="0.72" style="--zdel:2.2s" />
               </g>
-
             </g>
           </g>
 
-          <!-- Gentle Floating Sleep Bubbles when Napping -->
-          <g fill="#fff6e5" stroke="#5b3b27" stroke-width="1.2" font-size="14" font-weight="700">
-            <text class="sleep-z" x="48" y="-44" style="--zdel:0s">z</text>
-            <text class="sleep-z" x="58" y="-56" style="--zdel:1.1s" font-size="17">z</text>
-            <circle class="sleep-z" cx="44" cy="-38" r="5" fill="#fff7ea" fill-opacity="0.72" style="--zdel:2.2s" />
+          <!-- ===== 2. MOM BUNNY (媽媽兔：原雪白立耳純毛茸茸, 1.00x) ===== -->
+          <g id="bunny-mom" class="bunny-actor hotspot sleeping" data-bunny-id="mom" transform="translate(848, 742)" role="button" tabindex="0" aria-label="雪白立耳媽媽兔">
+            <g class="bunny-scale-wrap" transform="translate(0, 36) scale(1) translate(0, -36)">
+              <ellipse class="bunny-shadow" cx="0" cy="36" rx="44" ry="12" fill="#2c140c" opacity="0.34" stroke="none" />
+              <g class="bunny-motion" transform="translate(0, 0) scale(1, 1)">
+                <g class="bunny-breathe-wrap" style="--bdur:3.2s; --bdel:0s" stroke="#3d281c" stroke-linejoin="round" stroke-linecap="round">
+                  <!-- Fluffy Cotton Tail -->
+                  <circle cx="-42" cy="14" r="15" fill="#ffffff" stroke-width="2.6" />
+                  <path d="M-48,8 Q-54,14 -46,20" fill="none" stroke="#e6d6c3" stroke-width="2" />
+                  <!-- Soft Rear Haunch & Plump Round Body -->
+                  <path d="M-38,24 C-46,2 -34,-24 -2,-26 C26,-26 42,-8 40,18 C38,34 22,38 -2,38 C-26,38 -35,34 -38,24 Z" fill="url(#fur-white)" stroke-width="2.8" />
+                  <!-- Fluffy fur tufts along chest & paws -->
+                  <ellipse cx="-16" cy="33" rx="13" ry="7.5" fill="#faf3e8" stroke-width="2.3" />
+                  <ellipse cx="22" cy="33" rx="12" ry="7" fill="#fffdf9" stroke-width="2.3" />
+                  <!-- Standing Long Ears -->
+                  <g class="ear-twitch-target">
+                    <g transform="translate(10, -48) rotate(-14)">
+                      <ellipse cx="0" cy="-24" rx="10.5" ry="29" fill="url(#fur-white)" stroke-width="2.6" />
+                      <ellipse cx="1" cy="-22" rx="5.2" ry="20" fill="#f5b9c0" stroke="none" />
+                    </g>
+                    <g transform="translate(26, -46) rotate(11)">
+                      <ellipse cx="0" cy="-25" rx="10.8" ry="30" fill="url(#fur-white)" stroke-width="2.6" />
+                      <ellipse cx="-1" cy="-23" rx="5.4" ry="21" fill="#f5b9c0" stroke="none" />
+                    </g>
+                  </g>
+                  <!-- Fluffy Round Head -->
+                  <ellipse cx="22" cy="-26" rx="31" ry="27" fill="url(#fur-white)" stroke-width="2.8" />
+                  <!-- Subtle Fluffy Cheek Tufts -->
+                  <path d="M-6,-22 Q-11,-18 -6,-14" fill="none" stroke="#3d281c" stroke-width="2.2" />
+                  <!-- Rosy Shy Cheeks -->
+                  <ellipse cx="12" cy="-16" rx="7.5" ry="4.5" fill="#f4a8b0" opacity="0.58" stroke="none" />
+                  <ellipse cx="42" cy="-16" rx="6.5" ry="4" fill="#f4a8b0" opacity="0.52" stroke="none" />
+                  <!-- Awake Eyes -->
+                  <g class="bunny-eyes-awake">
+                    <circle cx="15" cy="-27" r="3.8" fill="#362116" stroke="none" />
+                    <circle cx="16.2" cy="-28.3" r="1.3" fill="#ffffff" stroke="none" />
+                    <circle cx="38" cy="-27" r="3.8" fill="#362116" stroke="none" />
+                    <circle cx="39.2" cy="-28.3" r="1.3" fill="#ffffff" stroke="none" />
+                  </g>
+                  <!-- Peaceful Sleeping Eyelids -->
+                  <g class="bunny-eyes-sleep" opacity="0" fill="none" stroke="#3d281c" stroke-width="2.4">
+                    <path d="M10,-26 Q15,-21 20,-26" />
+                    <path d="M33,-26 Q38,-21 43,-26" />
+                  </g>
+                  <!-- Tiny Pink Nose & Gentle Mouth -->
+                  <ellipse cx="27" cy="-20" rx="3.8" ry="2.6" fill="#eb8d96" stroke="none" />
+                  <path d="M27,-17.5 Q24,-13.5 21,-15.5 M27,-17.5 Q30,-13.5 33,-15.5" fill="none" stroke="#5e3e2d" stroke-width="1.8" />
+                </g>
+              </g>
+              <g fill="#fff6e5" stroke="#5b3b27" stroke-width="1.2" font-size="14" font-weight="700">
+                <text class="sleep-z" x="48" y="-44" style="--zdel:0s">z</text>
+                <text class="sleep-z" x="58" y="-56" style="--zdel:1.1s" font-size="17">z</text>
+                <circle class="sleep-z" cx="44" cy="-38" r="5" fill="#fff7ea" fill-opacity="0.72" style="--zdel:2.2s" />
+              </g>
+            </g>
           </g>
+
+          <!-- ===== 3. SON BUNNY (兒子兔：奶油立耳 + 俏皮小呆毛, 0.76x) ===== -->
+          <g id="bunny-son" class="bunny-actor hotspot" data-bunny-id="son" transform="translate(688, 830)" role="button" tabindex="0" aria-label="奶油立耳兒子兔">
+            <g class="bunny-scale-wrap" transform="translate(0, 36) scale(0.76) translate(0, -36)">
+              <ellipse class="bunny-shadow" cx="0" cy="36" rx="43" ry="12" fill="#2c140c" opacity="0.34" stroke="none" />
+              <g class="bunny-motion" transform="translate(0, 0) scale(-1, 1)">
+                <g class="bunny-breathe-wrap" style="--bdur:2.7s; --bdel:-1.3s" stroke="#3d281c" stroke-linejoin="round" stroke-linecap="round">
+                  <!-- Fluffy Cream Tail -->
+                  <circle cx="-41" cy="14" r="15.5" fill="#fffaf0" stroke-width="3.0" />
+                  <path d="M-47,8 Q-53,14 -45,20" fill="none" stroke="#dec9a7" stroke-width="2.1" />
+                  <!-- Plump Little Cream Body -->
+                  <path d="M-38,24 C-46,2 -34,-24 -2,-26 C26,-26 42,-8 40,18 C38,34 22,38 -2,38 C-26,38 -35,34 -38,24 Z" fill="url(#fur-son)" stroke-width="3.2" />
+                  <!-- Soft Vanilla Tummy -->
+                  <ellipse cx="14" cy="16" rx="18" ry="15" fill="#fffaf0" opacity="0.72" stroke="none" />
+                  <!-- Paws -->
+                  <ellipse cx="-16" cy="33" rx="13" ry="7.5" fill="#f7ebd5" stroke-width="2.6" />
+                  <ellipse cx="22" cy="33" rx="12" ry="7" fill="#fff7e8" stroke-width="2.6" />
+                  <!-- Perky Standing Ears -->
+                  <g class="ear-twitch-target">
+                    <g transform="translate(9, -47) rotate(-18)">
+                      <ellipse cx="0" cy="-24" rx="10.8" ry="29" fill="url(#fur-son)" stroke-width="3.0" />
+                      <ellipse cx="1" cy="-22" rx="5.2" ry="20" fill="#f3b8b2" stroke="none" />
+                    </g>
+                    <g transform="translate(27, -45) rotate(16)">
+                      <ellipse cx="0" cy="-25" rx="11" ry="30" fill="url(#fur-son)" stroke-width="3.0" />
+                      <ellipse cx="-1" cy="-23" rx="5.4" ry="21" fill="#f3b8b2" stroke="none" />
+                    </g>
+                  </g>
+                  <!-- Round Kid Head -->
+                  <ellipse cx="22" cy="-26" rx="31.5" ry="27.5" fill="url(#fur-son)" stroke-width="3.2" />
+                  <!-- Tiny Playful Crown Fur Tuft -->
+                  <path d="M16,-52 Q21,-61 25,-52 Q30,-57 31,-50" fill="url(#fur-son)" stroke="#3d281c" stroke-width="2.6" />
+                  <!-- Cheek Tuft -->
+                  <path d="M-6,-22 Q-11,-18 -6,-14" fill="none" stroke="#3d281c" stroke-width="2.4" />
+                  <!-- Rosy Energetic Cheeks -->
+                  <ellipse cx="12" cy="-16" rx="7.8" ry="4.6" fill="#f4a4aa" opacity="0.6" stroke="none" />
+                  <ellipse cx="42" cy="-16" rx="6.8" ry="4.2" fill="#f4a4aa" opacity="0.54" stroke="none" />
+                  <!-- Bright Curious Eyes -->
+                  <g class="bunny-eyes-awake">
+                    <circle cx="15" cy="-27" r="4.1" fill="#362116" stroke="none" />
+                    <circle cx="16.4" cy="-28.4" r="1.45" fill="#ffffff" stroke="none" />
+                    <circle cx="38" cy="-27" r="4.1" fill="#362116" stroke="none" />
+                    <circle cx="39.4" cy="-28.4" r="1.45" fill="#ffffff" stroke="none" />
+                  </g>
+                  <!-- Sleeping Eyelids -->
+                  <g class="bunny-eyes-sleep" opacity="0" fill="none" stroke="#3d281c" stroke-width="2.6">
+                    <path d="M10,-26 Q15,-21 20,-26" />
+                    <path d="M33,-26 Q38,-21 43,-26" />
+                  </g>
+                  <!-- Tiny Nose & Cheerful Mouth -->
+                  <ellipse cx="27" cy="-20" rx="3.9" ry="2.6" fill="#ea8b93" stroke="none" />
+                  <path d="M27,-17.5 Q24,-13.2 21,-15.4 M27,-17.5 Q30,-13.2 33,-15.4" fill="none" stroke="#5e3e2d" stroke-width="2.0" />
+                </g>
+              </g>
+              <g fill="#fff6e5" stroke="#5b3b27" stroke-width="1.3" font-size="15" font-weight="700">
+                <text class="sleep-z" x="48" y="-44" style="--zdel:0.3s">z</text>
+                <text class="sleep-z" x="58" y="-56" style="--zdel:1.4s" font-size="18">z</text>
+                <circle class="sleep-z" cx="44" cy="-38" r="5" fill="#fff7ea" fill-opacity="0.72" style="--zdel:2.5s" />
+              </g>
+            </g>
+          </g>
+
+          <!-- ===== 4. DAUGHTER BUNNY (女兒兔：淺褐立耳 + 耳畔極小蝴蝶結, 0.72x) ===== -->
+          <g id="bunny-daughter" class="bunny-actor hotspot sleeping" data-bunny-id="daughter" transform="translate(1106, 702)" role="button" tabindex="0" aria-label="淺褐立耳女兒兔">
+            <g class="bunny-scale-wrap" transform="translate(0, 36) scale(0.72) translate(0, -36)">
+              <ellipse class="bunny-shadow" cx="0" cy="36" rx="43" ry="12" fill="#2c140c" opacity="0.34" stroke="none" />
+              <g class="bunny-motion" transform="translate(0, 0) scale(1, 1)">
+                <g class="bunny-breathe-wrap" style="--bdur:2.85s; --bdel:-2.1s" stroke="#3d281c" stroke-linejoin="round" stroke-linecap="round">
+                  <!-- Fluffy Cream-Fawn Tail -->
+                  <circle cx="-41" cy="14" r="15.5" fill="#f7ebdc" stroke-width="3.1" />
+                  <path d="M-47,8 Q-53,14 -45,20" fill="none" stroke="#c8a482" stroke-width="2.1" />
+                  <!-- Soft Light Fawn Body -->
+                  <path d="M-38,24 C-46,2 -34,-24 -2,-26 C26,-26 42,-8 40,18 C38,34 22,38 -2,38 C-26,38 -35,34 -38,24 Z" fill="url(#fur-daughter)" stroke-width="3.3" />
+                  <!-- Soft Cream Belly -->
+                  <ellipse cx="15" cy="16" rx="19" ry="15.5" fill="#f6e9d8" opacity="0.78" stroke="none" />
+                  <!-- Paws -->
+                  <ellipse cx="-16" cy="33" rx="13" ry="7.5" fill="#ebd3ba" stroke-width="2.7" />
+                  <ellipse cx="22" cy="33" rx="12" ry="7" fill="#f5e6d5" stroke-width="2.7" />
+                  <!-- Standing Ears + Tiny Ear-Side Ribbon Bow (耳畔極小蝴蝶結) -->
+                  <g class="ear-twitch-target">
+                    <g transform="translate(10, -48) rotate(-13)">
+                      <ellipse cx="0" cy="-24" rx="10.6" ry="29" fill="url(#fur-daughter)" stroke-width="3.1" />
+                      <ellipse cx="1" cy="-22" rx="5.2" ry="20" fill="#f0b3b8" stroke="none" />
+                    </g>
+                    <g transform="translate(26, -46) rotate(12)">
+                      <ellipse cx="0" cy="-25" rx="10.8" ry="30" fill="url(#fur-daughter)" stroke-width="3.1" />
+                      <ellipse cx="-1" cy="-23" rx="5.4" ry="21" fill="#f0b3b8" stroke="none" />
+                    </g>
+                    <!-- Tiny Rose Ribbon Bow at Base of Front Ear -->
+                    <g transform="translate(34, -49) rotate(16)">
+                      <path d="M0,0 C-5,-6 -11,-4 -9,1 C-8,5 -3,4 0,1 Z" fill="#e58692" stroke="#3d281c" stroke-width="2.1" />
+                      <path d="M0,0 C5,-6 11,-4 9,1 C8,5 3,4 0,1 Z" fill="#e58692" stroke="#3d281c" stroke-width="2.1" />
+                      <circle cx="0" cy="0.5" r="2.7" fill="#f6b6be" stroke="#3d281c" stroke-width="1.9" />
+                    </g>
+                  </g>
+                  <!-- Round Sweet Head -->
+                  <ellipse cx="22" cy="-26" rx="31.5" ry="27.5" fill="url(#fur-daughter)" stroke-width="3.3" />
+                  <!-- Cheek Tuft -->
+                  <path d="M-6,-22 Q-11,-18 -6,-14" fill="none" stroke="#3d281c" stroke-width="2.4" />
+                  <!-- Rosy Cheeks -->
+                  <ellipse cx="12" cy="-16" rx="8" ry="4.8" fill="#f29fa8" opacity="0.62" stroke="none" />
+                  <ellipse cx="42" cy="-16" rx="7" ry="4.4" fill="#f29fa8" opacity="0.56" stroke="none" />
+                  <!-- Sweet Sparkling Eyes -->
+                  <g class="bunny-eyes-awake">
+                    <circle cx="15" cy="-27" r="4.1" fill="#362116" stroke="none" />
+                    <circle cx="16.4" cy="-28.4" r="1.45" fill="#ffffff" stroke="none" />
+                    <circle cx="38" cy="-27" r="4.1" fill="#362116" stroke="none" />
+                    <circle cx="39.4" cy="-28.4" r="1.45" fill="#ffffff" stroke="none" />
+                  </g>
+                  <!-- Sweet Sleeping Eyelashes -->
+                  <g class="bunny-eyes-sleep" opacity="0" fill="none" stroke="#3d281c" stroke-width="2.5">
+                    <path d="M10,-26 Q15,-20.5 20,-26" />
+                    <path d="M9.5,-26 L7.2,-23" stroke-width="1.9" />
+                    <path d="M33,-26 Q38,-20.5 43,-26" />
+                    <path d="M43.5,-26 L45.8,-23" stroke-width="1.9" />
+                  </g>
+                  <!-- Tiny Pink Nose & Sweet Smile -->
+                  <ellipse cx="27" cy="-20" rx="3.8" ry="2.5" fill="#e88790" stroke="none" />
+                  <path d="M27,-17.5 Q24,-13.4 21,-15.4 M27,-17.5 Q30,-13.4 33,-15.4" fill="none" stroke="#5e3e2d" stroke-width="2.0" />
+                </g>
+              </g>
+              <g fill="#fff6e5" stroke="#5b3b27" stroke-width="1.3" font-size="15" font-weight="700">
+                <text class="sleep-z" x="48" y="-44" style="--zdel:0.6s">z</text>
+                <text class="sleep-z" x="58" y="-56" style="--zdel:1.7s" font-size="18">z</text>
+                <circle class="sleep-z" cx="44" cy="-38" r="5" fill="#fff7ea" fill-opacity="0.72" style="--zdel:2.8s" />
+              </g>
+            </g>
+          </g>
+
         </g>
 
         <!-- ==================== 6B. FOREGROUND RIGHT CRT TV STATION (ALWAYS IN FRONT OF BUNNY) ==================== -->
@@ -3194,7 +3326,7 @@
       <div id="bunny-bubble" aria-live="polite"></div>
       <div id="hearts-layer" style="position:absolute;inset:0;pointer-events:none;z-index:19;"></div>
 
-      <!-- ==================== TOP-RIGHT MINIMAL LOCATION BUTTON ==================== -->
+      <!-- ==================== TOP-RIGHT MINIMAL DOWNLOAD & LOCATION BUTTONS ==================== -->
       <div id="ui-top-right">
         <button id="location-pill" class="corner-btn" type="button" title="切換城市與場景預覽" aria-label="切換地點">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
@@ -3202,39 +3334,6 @@
             <circle cx="12" cy="11" r="2.2" />
           </svg>
           <span id="location-city-label">台北</span>
-        </button>
-      </div>
-
-      <!-- ==================== BOTTOM-LEFT BUNNY BREED AVATAR TOGGLES ==================== -->
-      <div id="ui-bottom-left" role="group" aria-label="切換兔兔品種">
-        <button id="btn-breed-white" class="corner-btn breed-btn active" type="button" title="立耳雪白兔" aria-label="立耳雪白兔">
-          <svg viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg">
-            <circle cx="32" cy="32" r="30" fill="#f2dfc4" />
-            <ellipse cx="24" cy="19" rx="5.5" ry="14" transform="rotate(-10 24 19)" fill="#ffffff" stroke="#3d281c" stroke-width="2.2" />
-            <ellipse cx="24" cy="19" rx="2.6" ry="9" transform="rotate(-10 24 19)" fill="#f4b6bc" />
-            <ellipse cx="40" cy="19" rx="5.5" ry="14" transform="rotate(10 40 19)" fill="#ffffff" stroke="#3d281c" stroke-width="2.2" />
-            <ellipse cx="40" cy="19" rx="2.6" ry="9" transform="rotate(10 40 19)" fill="#f4b6bc" />
-            <ellipse cx="32" cy="39" rx="17" ry="15" fill="#ffffff" stroke="#3d281c" stroke-width="2.2" />
-            <ellipse cx="22" cy="43" rx="4" ry="2.4" fill="#f4a8b0" opacity="0.65" />
-            <ellipse cx="42" cy="43" rx="4" ry="2.4" fill="#f4a8b0" opacity="0.65" />
-            <circle cx="26" cy="37" r="2.3" fill="#3d281c" />
-            <circle cx="38" cy="37" r="2.3" fill="#3d281c" />
-            <ellipse cx="32" cy="41.5" rx="2.4" ry="1.6" fill="#eb8d96" />
-          </svg>
-        </button>
-        <button id="btn-breed-lop" class="corner-btn breed-btn" type="button" title="垂耳奶茶斑點兔" aria-label="垂耳奶茶斑點兔">
-          <svg viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg">
-            <circle cx="32" cy="32" r="30" fill="#e6cfa9" />
-            <path d="M17,29 C10,33 8,45 12,51 C15,54 20,51 20,42 Z" fill="#ba8658" stroke="#3d281c" stroke-width="2.2" />
-            <path d="M47,29 C54,33 56,45 52,51 C49,54 44,51 44,42 Z" fill="#ba8658" stroke="#3d281c" stroke-width="2.2" />
-            <ellipse cx="32" cy="36" rx="17" ry="15" fill="#d3a476" stroke="#3d281c" stroke-width="2.2" />
-            <ellipse cx="32" cy="43" rx="12" ry="7.5" fill="#fcf5ea" />
-            <ellipse cx="22" cy="41" rx="3.8" ry="2.2" fill="#f09ea6" opacity="0.6" />
-            <ellipse cx="42" cy="41" rx="3.8" ry="2.2" fill="#f09ea6" opacity="0.6" />
-            <circle cx="26" cy="35" r="2.3" fill="#3d281c" />
-            <circle cx="38" cy="35" r="2.3" fill="#3d281c" />
-            <ellipse cx="32" cy="39.5" rx="2.4" ry="1.6" fill="#e58c8f" />
-          </svg>
         </button>
       </div>
 
@@ -3538,7 +3637,6 @@
     ];
 
     const DEFAULT_STATE = {
-      breed: 'white', // 'white' | 'lop'
       location: {
         name: '台北',
         lat: 25.0330,
@@ -3592,7 +3690,6 @@
     function saveState() {
       try {
         localStorage.setItem(STORAGE_KEY, JSON.stringify({
-          breed: state.breed,
           location: state.location,
           customChannels: state.customChannels,
           tvMode: state.tvMode,
@@ -3650,13 +3747,7 @@
     const cityResultsEl = document.getElementById('city-results');
     const citySearchMsg = document.getElementById('city-search-msg');
 
-    const bunnyActor = document.getElementById('bunny-actor');
-    const bunnyMotion = document.getElementById('bunny-motion');
-    const bunnyShadow = document.getElementById('bunny-shadow');
-    const breedWhiteSvg = document.getElementById('bunny-breed-white');
-    const breedLopSvg = document.getElementById('bunny-breed-lop');
-    const whiteEarsGroup = document.getElementById('white-ears-group');
-    const lopEarsGroup = document.getElementById('lop-ears-group');
+    const bunnyFamilyLayer = document.getElementById('bunny-family-layer');
     const bunnyBubble = document.getElementById('bunny-bubble');
     const heartsLayer = document.getElementById('hearts-layer');
 
@@ -4346,99 +4437,247 @@
 
     const ambience = new AmbienceEngine();
 
-    /* ==================== 7. PROTAGONIST BUNNY PHYSICS & AUTONOMOUS LIFE ==================== */
+    /* ==================== 7. BUNNY FAMILY OF FOUR: PHYSICS, DEPTH SORT & AUTONOMOUS LIFE ==================== */
     const SPOTS = {
-      cushion:   { x: 848, y: 742, face: 1,  sleep: true,  line: '軟綿綿的紅格紋軟墊最舒服了～一起打個盹吧' },
-      table:     { x: 688, y: 830, face: -1, sleep: false, line: '草莓鮮奶油蛋糕香香的！分你一口好不好？' },
-      sofa:      { x: 324, y: 714, face: 1,  sleep: false, line: '靠在毛毯沙發上放空，今天的疲憊都交給我吧' },
-      fireplace: { x: 1126, y: 696, face: 1, sleep: false, line: '壁爐的火光暖呼呼的，手腳都跟著暖起來了呢' },
-      vinyl:     { x: 1160, y: 748, face: 1, sleep: false, line: '選一張喜歡的唱片或歌單吧，我在旁邊陪你聽～' },
-      tv:        { x: 1144, y: 834, face: 1, sleep: false, line: '陪你窩在小電視前挑一部放鬆影片，什麼都不用想喔' }
+      cushion: {
+        slots: [
+          { x: 848, y: 742, face: 1,  sleep: true  },
+          { x: 774, y: 760, face: 1,  sleep: true  },
+          { x: 916, y: 758, face: -1, sleep: false }
+        ],
+        line: '軟綿綿的紅格紋軟墊最舒服了～一起打個盹吧'
+      },
+      table: {
+        slots: [
+          { x: 688, y: 830, face: -1, sleep: false },
+          { x: 546, y: 844, face: 1,  sleep: false },
+          { x: 758, y: 848, face: -1, sleep: false }
+        ],
+        line: '草莓鮮奶油蛋糕香香的！分你一口好不好？'
+      },
+      sofa: {
+        slots: [
+          { x: 324, y: 714, face: 1,  sleep: true  },
+          { x: 408, y: 734, face: 1,  sleep: false },
+          { x: 258, y: 738, face: 1,  sleep: false }
+        ],
+        line: '靠在毛毯沙發上放空，今天的疲憊都交給我們吧'
+      },
+      fireplace: {
+        slots: [
+          { x: 1106, y: 702, face: 1,  sleep: true  },
+          { x: 1032, y: 718, face: 1,  sleep: false },
+          { x: 1166, y: 714, face: -1, sleep: false }
+        ],
+        line: '壁爐的火光暖呼呼的，手腳都跟著暖起來了呢'
+      },
+      vinyl: {
+        slots: [
+          { x: 1152, y: 750, face: 1, sleep: false },
+          { x: 1082, y: 764, face: 1, sleep: false },
+          { x: 1020, y: 754, face: 1, sleep: false }
+        ],
+        line: '選一張喜歡的唱片或歌單吧，我在旁邊陪你聽～'
+      },
+      tv: {
+        slots: [
+          { x: 1138, y: 834, face: 1, sleep: false },
+          { x: 1066, y: 850, face: 1, sleep: false },
+          { x: 998,  y: 838, face: 1, sleep: false }
+        ],
+        line: '陪你窩在小電視前挑一部放鬆影片，什麼都不用想喔'
+      }
     };
 
-    const BUNNY_CLICK_LINES = [
-      '辛苦了，過來摸摸我的長耳朵充充電吧～',
-      '哼哼～摸頭的話，草莓蛋糕分你一半喔！',
-      '不管外面天氣如何，小窩永遠替你留一盞暖燈',
-      '耳朵癢癢的～再多拍拍我一下下嘛',
-      '深呼吸一口熱茶香，今天的你已經很棒了喔',
-      '蹦蹦跳！有你在小窩裡，今晚特別安心呢',
-      '要不要一起窩在紅格紋軟墊上看星星發呆？',
-      '偷偷告訴你，我最喜歡聽見你回來的腳步聲了'
+    const BUNNY_FAMILY_SPECS = [
+      {
+        id: 'dad',
+        name: '爸爸兔',
+        elId: 'bunny-dad',
+        scale: 1.12,
+        isKid: false,
+        initSpot: 'sofa',
+        initSlot: 0,
+        initSleep: false,
+        clickLines: [
+          '爸爸兔：今天也辛苦了，坐下來喝口熱茶慢慢喘口氣吧',
+          '爸爸兔：眼鏡推一下～家裡的暖燈和柴火我都看好囉',
+          '爸爸兔：有什麼煩心事都放著明天再說，今晚好好休息',
+          '爸爸兔：小傢伙們都很乖呢，我們一家人都在這裡陪你'
+        ],
+        spotLines: {
+          sofa:      '爸爸兔：沙發角落最穩當了，靠著發呆剛剛好',
+          cushion:   '爸爸兔：陪媽媽一起在紅格軟墊上小歇一會兒',
+          table:     '爸爸兔：茶壺還溫溫的，配一塊草莓蛋糕正好',
+          fireplace: '爸爸兔：我來添點柴火，讓整間小屋都暖呼呼的',
+          vinyl:     '爸爸兔：挑張黑膠慢慢放吧，這首旋律最讓人靜心',
+          tv:        '爸爸兔：來看看今晚有什麼放鬆節目，我陪你一起看'
+        }
+      },
+      {
+        id: 'mom',
+        name: '媽媽兔',
+        elId: 'bunny-mom',
+        scale: 1.0,
+        isKid: false,
+        initSpot: 'cushion',
+        initSlot: 0,
+        initSleep: true,
+        clickLines: [
+          '媽媽兔：辛苦了，過來摸摸我的長耳朵充充電吧～',
+          '媽媽兔：不管外面天氣如何，小窩永遠替你留一盞暖燈',
+          '媽媽兔：深呼吸一口熱茶香，今天的你已經很棒了喔',
+          '媽媽兔：偷偷告訴你，我們最喜歡聽見你回來的腳步聲了'
+        ],
+        spotLines: {
+          cushion:   '媽媽兔：軟綿綿的紅格紋軟墊最舒服了～一起打個盹吧',
+          table:     '媽媽兔：草莓鮮奶油蛋糕香香的！分你一口好不好？',
+          sofa:      '媽媽兔：靠在毛毯沙發上放空，今天的疲憊都交給我吧',
+          fireplace: '媽媽兔：壁爐的火光暖呼呼的，手腳都跟著暖起來了呢',
+          vinyl:     '媽媽兔：選一張喜歡的唱片或歌單吧，我在旁邊陪你聽～',
+          tv:        '媽媽兔：陪你窩在小電視前挑一部放鬆影片，什麼都不用想喔'
+        }
+      },
+      {
+        id: 'son',
+        name: '兒子兔',
+        elId: 'bunny-son',
+        scale: 0.76,
+        isKid: true,
+        initSpot: 'table',
+        initSlot: 0,
+        initSleep: false,
+        clickLines: [
+          '兒子兔：蹦蹦跳！看我跳得是不是比昨天更高了！',
+          '兒子兔：嘿嘿～摸摸我的呆毛，好運就會跑過來喔！',
+          '兒子兔：草莓蛋糕上的那顆大草莓，留給你吃好不好？',
+          '兒子兔：耳朵豎起來聽～窗外好像有好玩的事情呢！'
+        ],
+        spotLines: {
+          table:     '兒子兔：哇～草莓奶油好香喔！我可以先偷聞一口嗎？',
+          tv:        '兒子兔：耶！要看小電視了嗎？我也想坐前面一起看！',
+          fireplace: '兒子兔：劈啪劈啪的火星好像小小煙火喔，好暖和！',
+          vinyl:     '兒子兔：唱片轉呀轉的！放一首輕快的音樂來聽嘛～',
+          sofa:      '兒子兔：沙發好軟喔，可以在上面輕輕彈一下嗎？',
+          cushion:   '兒子兔：我也想鑽進軟墊裡滾一圈再睡午覺～'
+        }
+      },
+      {
+        id: 'daughter',
+        name: '女兒兔',
+        elId: 'bunny-daughter',
+        scale: 0.72,
+        isKid: true,
+        initSpot: 'fireplace',
+        initSlot: 0,
+        initSleep: true,
+        clickLines: [
+          '女兒兔：蝴蝶結沒有歪吧？嘻嘻，最喜歡你來拍拍我了～',
+          '女兒兔：給你一個毛茸茸的小擁抱，煩惱全部飛走囉！',
+          '女兒兔：耳朵癢癢的好開心，再多陪我玩一下下嘛～',
+          '女兒兔：有爸爸媽媽、哥哥還有你在，小窩最幸福了！'
+        ],
+        spotLines: {
+          fireplace: '女兒兔：壁爐邊暖烘烘的，窩在這裡像蓋了小棉被一樣～',
+          tv:        '女兒兔：好耶～我也要靠在旁邊一起看小電視！',
+          table:     '女兒兔：小草莓蛋糕看起來甜甜的，分一半給你吃喔～',
+          vinyl:     '女兒兔：黑膠唱片的聲音柔柔的，聽著聽著想跟著搖耳朵～',
+          sofa:      '女兒兔：毛毯沙發好舒服，窩在角落看窗外最棒了！',
+          cushion:   '女兒兔：想靠在紅格紋軟墊上，聽大家小聲聊天打盹～'
+        }
+      }
     ];
 
-    const bunnyState = {
-      x: SPOTS.cushion.x,
-      y: SPOTS.cushion.y,
-      face: 1,
-      spot: 'cushion',
-      hopping: false,
-      sleeping: true,
+    const bunnyFamily = BUNNY_FAMILY_SPECS.map(spec => {
+      const actorEl = document.getElementById(spec.elId);
+      const slot = SPOTS[spec.initSpot].slots[spec.initSlot];
+      return {
+        ...spec,
+        actorEl,
+        motionEl: actorEl.querySelector('.bunny-motion'),
+        shadowEl: actorEl.querySelector('.bunny-shadow'),
+        earsEl: actorEl.querySelector('.ear-twitch-target'),
+        x: slot.x,
+        y: slot.y,
+        face: slot.face,
+        spot: spec.initSpot,
+        slotIndex: spec.initSlot,
+        hopping: false,
+        sleeping: spec.initSleep,
+        sleepTimer: null
+      };
+    });
+
+    const bunnyFamilyRuntime = {
       bubbleTimeout: null,
-      autoTimer: null
+      autoTimer: null,
+      lastResponderId: null
     };
 
-    function applyBunnyBreed(breed) {
-      state.breed = breed === 'lop' ? 'lop' : 'white';
-      saveState();
-      breedWhiteSvg.style.display = state.breed === 'white' ? 'block' : 'none';
-      breedLopSvg.style.display = state.breed === 'lop' ? 'block' : 'none';
-      document.getElementById('btn-breed-white').classList.toggle('active', state.breed === 'white');
-      document.getElementById('btn-breed-lop').classList.toggle('active', state.breed === 'lop');
+    function sortBunnyFamilyDepth() {
+      const ordered = [...bunnyFamily].sort((a, b) => a.y - b.y);
+      ordered.forEach(b => {
+        if (b.actorEl && b.actorEl.parentNode === bunnyFamilyLayer) {
+          bunnyFamilyLayer.appendChild(b.actorEl);
+        }
+      });
     }
 
-    function setBunnySleeping(isSleeping) {
-      bunnyState.sleeping = isSleeping;
-      bunnyActor.classList.toggle('sleeping', isSleeping);
-      bunnyActor.querySelectorAll('.bunny-eyes-awake').forEach(el => {
+    function setBunnySleeping(bunny, isSleeping) {
+      bunny.sleeping = isSleeping;
+      bunny.actorEl.classList.toggle('sleeping', isSleeping);
+      bunny.actorEl.querySelectorAll('.bunny-eyes-awake').forEach(el => {
         el.setAttribute('opacity', isSleeping ? '0' : '1');
       });
-      bunnyActor.querySelectorAll('.bunny-eyes-sleep').forEach(el => {
+      bunny.actorEl.querySelectorAll('.bunny-eyes-sleep').forEach(el => {
         el.setAttribute('opacity', isSleeping ? '1' : '0');
       });
     }
 
-    function setBunnyTransform(x, y, jumpY = 0, sx = 1, sy = 1, rotDeg = 0, earLagDeg = 0) {
-      bunnyActor.setAttribute('transform', `translate(${x.toFixed(1)}, ${y.toFixed(1)})`);
-      bunnyMotion.setAttribute(
+    function setBunnyTransform(bunny, x, y, jumpY = 0, sx = 1, sy = 1, rotDeg = 0, earLagDeg = 0) {
+      bunny.actorEl.setAttribute('transform', `translate(${x.toFixed(1)}, ${y.toFixed(1)})`);
+      bunny.motionEl.setAttribute(
         'transform',
-        `translate(0, ${(-jumpY).toFixed(1)}) scale(${(bunnyState.face * sx).toFixed(3)}, ${sy.toFixed(3)}) rotate(${rotDeg.toFixed(2)})`
+        `translate(0, ${(-jumpY).toFixed(1)}) scale(${(bunny.face * sx).toFixed(3)}, ${sy.toFixed(3)}) rotate(${rotDeg.toFixed(2)})`
       );
       const shadowScale = Math.max(0.58, 1 - jumpY / 130);
-      bunnyShadow.setAttribute('transform', `scale(${shadowScale.toFixed(2)}, ${shadowScale.toFixed(2)})`);
-      bunnyShadow.setAttribute('opacity', (0.34 * shadowScale).toFixed(2));
+      bunny.shadowEl.setAttribute('transform', `scale(${shadowScale.toFixed(2)}, ${shadowScale.toFixed(2)})`);
+      bunny.shadowEl.setAttribute('opacity', (0.34 * shadowScale).toFixed(2));
 
-      const earsEl = state.breed === 'white' ? whiteEarsGroup : lopEarsGroup;
-      if (earLagDeg !== 0) {
-        earsEl.style.transform = `rotate(${earLagDeg.toFixed(1)}deg)`;
-      } else {
-        earsEl.style.transform = '';
+      if (bunny.earsEl) {
+        if (earLagDeg !== 0) {
+          bunny.earsEl.style.transform = `rotate(${earLagDeg.toFixed(1)}deg)`;
+        } else {
+          bunny.earsEl.style.transform = '';
+        }
       }
     }
 
-    function showBunnyBubble(text) {
-      const pctX = Math.max(14, Math.min(86, (bunnyState.x / 1600) * 100));
-      const pctY = Math.max(18, ((bunnyState.y - 95) / 1000) * 100);
+    function showBunnyBubble(bunny, text) {
+      const pctX = Math.max(14, Math.min(86, (bunny.x / 1600) * 100));
+      const headOffset = 52 + 44 * bunny.scale;
+      const pctY = Math.max(16, ((bunny.y - headOffset) / 1000) * 100);
       bunnyBubble.style.left = pctX + '%';
       bunnyBubble.style.top = pctY + '%';
       bunnyBubble.textContent = text;
       bunnyBubble.classList.add('visible');
 
-      if (bunnyState.bubbleTimeout) clearTimeout(bunnyState.bubbleTimeout);
-      bunnyState.bubbleTimeout = setTimeout(() => {
+      if (bunnyFamilyRuntime.bubbleTimeout) clearTimeout(bunnyFamilyRuntime.bubbleTimeout);
+      bunnyFamilyRuntime.bubbleTimeout = setTimeout(() => {
         bunnyBubble.classList.remove('visible');
-      }, 3500);
+      }, 3600);
     }
 
-    function spawnFloatingHearts(count = 3) {
+    function spawnFloatingHearts(bunny, count = 3) {
+      const heartYOffset = 28 + 28 * bunny.scale;
       for (let i = 0; i < count; i++) {
         setTimeout(() => {
           const el = document.createElement('div');
           el.className = 'floating-heart';
           el.textContent = '♥';
-          const ox = (Math.random() - 0.5) * 44;
-          el.style.left = (((bunnyState.x + ox) / 1600) * 100) + '%';
-          el.style.top = (((bunnyState.y - 54) / 1000) * 100) + '%';
+          const ox = (Math.random() - 0.5) * 40;
+          el.style.left = (((bunny.x + ox) / 1600) * 100) + '%';
+          el.style.top = (((bunny.y - heartYOffset) / 1000) * 100) + '%';
           el.style.setProperty('--hx', ((Math.random() - 0.5) * 34).toFixed(0) + 'px');
           heartsLayer.appendChild(el);
           setTimeout(() => el.remove(), 1400);
@@ -4446,8 +4685,25 @@
       }
     }
 
+    function pickFreeSlotForSpot(spotKey, excludeBunnyId = null, preferredSlot = null) {
+      const spot = SPOTS[spotKey];
+      if (!spot) return 0;
+      const taken = new Set(
+        bunnyFamily
+          .filter(b => b.id !== excludeBunnyId && b.spot === spotKey)
+          .map(b => b.slotIndex)
+      );
+      if (preferredSlot !== null && preferredSlot < spot.slots.length && !taken.has(preferredSlot)) {
+        return preferredSlot;
+      }
+      for (let i = 0; i < spot.slots.length; i++) {
+        if (!taken.has(i)) return i;
+      }
+      return Math.floor(Math.random() * spot.slots.length);
+    }
+
     /* Core Parabolic Multi-Hop Physics Animation via requestAnimationFrame */
-    function animateSingleHop(fromX, fromY, toX, toY, height, duration) {
+    function animateSingleHop(bunny, fromX, fromY, toX, toY, height, duration) {
       return new Promise(resolve => {
         const start = performance.now();
         function step(now) {
@@ -4461,14 +4717,12 @@
           let earLag = 0;
 
           if (t < 0.18) {
-            // Phase 1: Pre-hop anticipation squash -> scale(1.08, 0.9)
             const p = t / 0.18;
             const ease = Math.sin(p * Math.PI * 0.5);
             sx = 1 + 0.085 * ease;
             sy = 1 - 0.105 * ease;
             earLag = -6 * ease;
           } else if (t < 0.80) {
-            // Phase 2: Parabolic arc jump with upward/downward pitch & trailing ear inertia
             const u = (t - 0.18) / 0.62;
             curX = fromX + (toX - fromX) * u;
             curY = fromY + (toY - fromY) * u;
@@ -4476,10 +4730,9 @@
             const airStretch = Math.sin(u * Math.PI);
             sx = 1 - 0.06 * airStretch;
             sy = 1 + 0.085 * airStretch;
-            rot = (0.5 - u) * -14; // slight nose-up on ascent, gentle tilt on descent
+            rot = (0.5 - u) * -14;
             earLag = -15 * airStretch;
           } else {
-            // Phase 3: Q-elastic landing squash & smooth rebound -> scale(1.06, 0.92) -> (1, 1)
             const q = (t - 0.80) / 0.20;
             curX = toX;
             curY = toY;
@@ -4489,14 +4742,18 @@
             earLag = 8 * bounce;
           }
 
-          bunnyState.x = curX;
-          bunnyState.y = curY;
-          setBunnyTransform(curX, curY, jumpY, sx, sy, rot, earLag);
+          bunny.x = curX;
+          bunny.y = curY;
+          setBunnyTransform(bunny, curX, curY, jumpY, sx, sy, rot, earLag);
+          sortBunnyFamilyDepth();
 
           if (t < 1) {
             requestAnimationFrame(step);
           } else {
-            setBunnyTransform(toX, toY, 0, 1, 1, 0, 0);
+            bunny.x = toX;
+            bunny.y = toY;
+            setBunnyTransform(bunny, toX, toY, 0, 1, 1, 0, 0);
+            sortBunnyFamilyDepth();
             resolve();
           }
         }
@@ -4504,104 +4761,168 @@
       });
     }
 
-    async function hopBunnyToSpot(spotKey, showReaction = true) {
-      const target = SPOTS[spotKey];
-      if (!target || bunnyState.hopping) return;
+    async function hopBunnyToSpot(bunny, spotKey, showReaction = true, forcedSlotIndex = null) {
+      const spotDef = SPOTS[spotKey];
+      if (!spotDef || !bunny || bunny.hopping) return;
 
-      bunnyState.hopping = true;
-      bunnyActor.classList.add('hopping');
-      setBunnySleeping(false);
+      const chosenSlotIndex = forcedSlotIndex !== null
+        ? forcedSlotIndex
+        : pickFreeSlotForSpot(spotKey, bunny.id);
+      const target = spotDef.slots[chosenSlotIndex] || spotDef.slots[0];
 
-      const dx = target.x - bunnyState.x;
-      const dy = target.y - bunnyState.y;
+      // Reserve target slot immediately so companion bunnies pick distinct side-by-side positions
+      bunny.spot = spotKey;
+      bunny.slotIndex = chosenSlotIndex;
+      bunny.hopping = true;
+      if (bunny.sleepTimer) {
+        clearTimeout(bunny.sleepTimer);
+        bunny.sleepTimer = null;
+      }
+      bunny.actorEl.classList.add('hopping');
+      setBunnySleeping(bunny, false);
+
+      const dx = target.x - bunny.x;
+      const dy = target.y - bunny.y;
       const dist = Math.hypot(dx, dy);
+      const hopHeight = bunny.isKid ? 42 : 46;
+      const hopDur = bunny.isKid ? 450 : 510;
 
       if (dist < 14) {
-        // Already at this spot: do an adorable little happy hop in place!
-        bunnyState.face = target.face;
-        await animateSingleHop(bunnyState.x, bunnyState.y, target.x, target.y, 34, 480);
+        bunny.face = target.face;
+        await animateSingleHop(bunny, bunny.x, bunny.y, target.x, target.y, 32, 440);
       } else {
-        bunnyState.face = dx >= 0 ? 1 : -1;
+        bunny.face = dx >= 0 ? 1 : -1;
         const hops = Math.max(1, Math.min(4, Math.round(dist / 135)));
-        const startX = bunnyState.x;
-        const startY = bunnyState.y;
+        const startX = bunny.x;
+        const startY = bunny.y;
         for (let i = 1; i <= hops; i++) {
           const nextX = startX + (dx * i) / hops;
           const nextY = startY + (dy * i) / hops;
-          await animateSingleHop(bunnyState.x, bunnyState.y, nextX, nextY, 46, 510);
+          await animateSingleHop(bunny, bunny.x, bunny.y, nextX, nextY, hopHeight, hopDur);
         }
-        bunnyState.face = target.face;
-        setBunnyTransform(target.x, target.y, 0, 1, 1, 0, 0);
+        bunny.face = target.face;
+        setBunnyTransform(bunny, target.x, target.y, 0, 1, 1, 0, 0);
       }
 
-      bunnyState.spot = spotKey;
-      bunnyState.hopping = false;
-      bunnyActor.classList.remove('hopping');
+      bunny.hopping = false;
+      bunny.actorEl.classList.remove('hopping');
+      sortBunnyFamilyDepth();
 
       if (showReaction) {
-        showBunnyBubble(target.line);
-        if (spotKey === 'table' || spotKey === 'cushion') spawnFloatingHearts(2);
+        const line = (bunny.spotLines && bunny.spotLines[spotKey]) || spotDef.line;
+        showBunnyBubble(bunny, line);
+        if (spotKey === 'table' || spotKey === 'cushion') spawnFloatingHearts(bunny, 2);
       }
 
       if (target.sleep) {
-        setTimeout(() => {
-          if (!bunnyState.hopping && bunnyState.spot === 'cushion') {
-            setBunnySleeping(true);
+        bunny.sleepTimer = setTimeout(() => {
+          if (!bunny.hopping && bunny.spot === spotKey) {
+            setBunnySleeping(bunny, true);
           }
-        }, 2800);
+        }, 3200 + Math.random() * 1400);
       }
       scheduleAutonomousLife();
     }
 
-    async function onBunnyClicked() {
-      if (bunnyState.hopping) return;
-      bunnyState.hopping = true;
-      bunnyActor.classList.add('hopping');
-      setBunnySleeping(false);
+    function accompanyFurnitureSpot(spotKey) {
+      if (!SPOTS[spotKey]) return;
+      const idleBunnies = bunnyFamily.filter(b => !b.hopping);
+      if (!idleBunnies.length) return;
 
-      spawnFloatingHearts(3);
-      const line = BUNNY_CLICK_LINES[Math.floor(Math.random() * BUNNY_CLICK_LINES.length)];
-      showBunnyBubble(line);
+      // Pick 1 random bunny (avoiding repeating the exact same bunny back-to-back when possible)
+      const freshPool = idleBunnies.length > 1
+        ? idleBunnies.filter(b => b.id !== bunnyFamilyRuntime.lastResponderId)
+        : idleBunnies;
+      const primary = freshPool[Math.floor(Math.random() * freshPool.length)];
+      bunnyFamilyRuntime.lastResponderId = primary.id;
 
-      await animateSingleHop(bunnyState.x, bunnyState.y, bunnyState.x, bunnyState.y, 38, 440);
-      bunnyState.hopping = false;
-      bunnyActor.classList.remove('hopping');
+      const primarySlot = pickFreeSlotForSpot(spotKey, primary.id, 0);
+      hopBunnyToSpot(primary, spotKey, true, primarySlot);
 
-      if (bunnyState.spot === 'cushion') {
-        setTimeout(() => {
-          if (!bunnyState.hopping && bunnyState.spot === 'cushion') setBunnySleeping(true);
-        }, 4200);
+      // Occasionally (~42%) a kid bunny (Son or Daughter) tags along to join the fun beside them!
+      if (Math.random() < 0.42) {
+        const idleKids = bunnyFamily.filter(b => b.isKid && b.id !== primary.id && !b.hopping);
+        if (idleKids.length) {
+          const tagAlong = idleKids[Math.floor(Math.random() * idleKids.length)];
+          setTimeout(() => {
+            if (!tagAlong.hopping) {
+              const companionSlot = pickFreeSlotForSpot(spotKey, tagAlong.id, primarySlot === 0 ? 1 : 0);
+              hopBunnyToSpot(tagAlong, spotKey, false, companionSlot);
+              setTimeout(() => spawnFloatingHearts(tagAlong, 1), 380);
+            }
+          }, 240);
+        }
+      }
+    }
+
+    async function onBunnyClicked(bunny) {
+      if (!bunny || bunny.hopping) return;
+      bunny.hopping = true;
+      if (bunny.sleepTimer) {
+        clearTimeout(bunny.sleepTimer);
+        bunny.sleepTimer = null;
+      }
+      bunny.actorEl.classList.add('hopping');
+      setBunnySleeping(bunny, false);
+
+      spawnFloatingHearts(bunny, 3);
+      const line = bunny.clickLines[Math.floor(Math.random() * bunny.clickLines.length)];
+      showBunnyBubble(bunny, line);
+
+      await animateSingleHop(bunny, bunny.x, bunny.y, bunny.x, bunny.y, bunny.isKid ? 42 : 36, 420);
+      bunny.hopping = false;
+      bunny.actorEl.classList.remove('hopping');
+
+      const spotAtClick = bunny.spot;
+      const curSlot = SPOTS[spotAtClick] && SPOTS[spotAtClick].slots[bunny.slotIndex];
+      if (curSlot && curSlot.sleep) {
+        bunny.sleepTimer = setTimeout(() => {
+          if (!bunny.hopping && bunny.spot === spotAtClick) setBunnySleeping(bunny, true);
+        }, 4600);
       }
       scheduleAutonomousLife();
     }
 
     function scheduleAutonomousLife() {
-      if (bunnyState.autoTimer) clearTimeout(bunnyState.autoTimer);
-      const delay = 15000 + Math.random() * 10000; // 15~25s
-      bunnyState.autoTimer = setTimeout(() => {
-        if (bunnyState.hopping || breathingActive) {
+      if (bunnyFamilyRuntime.autoTimer) clearTimeout(bunnyFamilyRuntime.autoTimer);
+      const delay = 13000 + Math.random() * 9000; // 13~22s
+      bunnyFamilyRuntime.autoTimer = setTimeout(() => {
+        if (breathingActive) {
           scheduleAutonomousLife();
           return;
         }
-        const choices = ['cushion', 'cushion', 'table', 'tv', 'fireplace', 'sofa', 'vinyl'];
-        const pick = choices[Math.floor(Math.random() * choices.length)];
-        if (pick === bunnyState.spot && pick === 'cushion') {
-          // Gentle stretch / nap continuation
-          setBunnySleeping(true);
+        const idleBunnies = bunnyFamily.filter(b => !b.hopping);
+        if (!idleBunnies.length) {
+          scheduleAutonomousLife();
+          return;
+        }
+        const walker = idleBunnies[Math.floor(Math.random() * idleBunnies.length)];
+        const spotChoices = ['cushion', 'table', 'sofa', 'fireplace', 'vinyl', 'tv'];
+        // Prefer spots that currently have fewer bunnies so the family spreads naturally across corners
+        const openSpots = spotChoices.filter(k =>
+          bunnyFamily.filter(b => b.id !== walker.id && b.spot === k).length === 0
+        );
+        const pool = openSpots.length ? openSpots : spotChoices;
+        const pick = pool[Math.floor(Math.random() * pool.length)];
+
+        if (pick === walker.spot) {
+          const curSlot = SPOTS[walker.spot].slots[walker.slotIndex];
+          if (curSlot && curSlot.sleep) setBunnySleeping(walker, true);
           scheduleAutonomousLife();
         } else {
-          hopBunnyToSpot(pick, false);
+          hopBunnyToSpot(walker, pick, false);
         }
       }, delay);
     }
 
-    // Occasional soft ear twitch while resting
+    // Occasional soft ear twitch on one resting/awake family bunny
     setInterval(() => {
-      if (bunnyState.hopping) return;
-      const el = state.breed === 'white' ? whiteEarsGroup : lopEarsGroup;
-      el.classList.add('twitching');
-      setTimeout(() => el.classList.remove('twitching'), 220);
-    }, 5200);
+      const idle = bunnyFamily.filter(b => !b.hopping && b.earsEl);
+      if (!idle.length) return;
+      const picked = idle[Math.floor(Math.random() * idle.length)];
+      picked.earsEl.classList.add('twitching');
+      setTimeout(() => picked.earsEl.classList.remove('twitching'), 220);
+    }, 3900);
 
     /* ==================== 8. RETRO CRT TV CONTROLLER (SCALED LEGAL YOUTUBE PLAYER) ==================== */
     function parseYouTubeSource(input) {
@@ -6101,16 +6422,6 @@
       }
     });
 
-    // Breed buttons
-    document.getElementById('btn-breed-white').addEventListener('click', e => {
-      e.stopPropagation();
-      applyBunnyBreed('white');
-    });
-    document.getElementById('btn-breed-lop').addEventListener('click', e => {
-      e.stopPropagation();
-      applyBunnyBreed('lop');
-    });
-
     // Room Interactive Furniture Hotspots
     document.getElementById('interactive-lamp').addEventListener('click', e => {
       e.stopPropagation();
@@ -6166,9 +6477,18 @@
       photoMsg.textContent = '已恢復原本的兔兔插畫';
     });
 
-    bunnyActor.addEventListener('click', e => {
-      e.stopPropagation();
-      onBunnyClicked();
+    bunnyFamily.forEach(bunny => {
+      bunny.actorEl.addEventListener('click', e => {
+        e.stopPropagation();
+        onBunnyClicked(bunny);
+      });
+      bunny.actorEl.addEventListener('keydown', e => {
+        if (e.key === 'Enter' || e.key === ' ') {
+          e.preventDefault();
+          e.stopPropagation();
+          onBunnyClicked(bunny);
+        }
+      });
     });
 
     const furnitureSpots = [
@@ -6180,7 +6500,7 @@
     furnitureSpots.forEach(([id, spot]) => {
       document.getElementById(id).addEventListener('click', e => {
         e.stopPropagation();
-        hopBunnyToSpot(spot, true);
+        accompanyFurnitureSpot(spot);
       });
     });
 
@@ -6188,7 +6508,7 @@
     const openTvWithBunny = e => {
       e.stopPropagation();
       openPanel('tv');
-      hopBunnyToSpot('tv', true);
+      accompanyFurnitureSpot('tv');
     };
     document.getElementById('interactive-tv').addEventListener('click', openTvWithBunny);
     crtMeadow.addEventListener('click', openTvWithBunny);
@@ -6199,7 +6519,7 @@
     document.getElementById('interactive-vinyl').addEventListener('click', e => {
       e.stopPropagation();
       openPanel('vinyl');
-      hopBunnyToSpot('vinyl', true);
+      accompanyFurnitureSpot('vinyl');
     });
 
     // Location search & preview overrides
@@ -6491,11 +6811,47 @@
       stopBreathingMode();
     });
 
+    // Standalone Single-File HTML Download (fetches clean standalone bunny_relax_cottage.html without preview download button)
+    const downloadHtmlBtn = document.getElementById('btn-download-html');
+    const downloadHtmlLabel = document.getElementById('download-html-label');
+    if (downloadHtmlBtn) {
+      downloadHtmlBtn.addEventListener('click', async e => {
+        e.stopPropagation();
+        try {
+          const res = await fetch('/bunny_relax_cottage.html', { cache: 'no-store' });
+          if (!res.ok) throw new Error('HTTP ' + res.status);
+          const text = await res.text();
+          const blob = new Blob([text], { type: 'text/html;charset=utf-8' });
+          const url = URL.createObjectURL(blob);
+          const a = document.createElement('a');
+          a.href = url;
+          a.download = 'bunny_relax_cottage.html';
+          document.body.appendChild(a);
+          a.click();
+          a.remove();
+          setTimeout(() => URL.revokeObjectURL(url), 4000);
+          if (downloadHtmlLabel) {
+            downloadHtmlLabel.textContent = '已開始下載 ✓';
+            setTimeout(() => { downloadHtmlLabel.textContent = '下載 HTML'; }, 2400);
+          }
+        } catch {
+          const a = document.createElement('a');
+          a.href = '/bunny_relax_cottage.html';
+          a.download = 'bunny_relax_cottage.html';
+          document.body.appendChild(a);
+          a.click();
+          a.remove();
+        }
+      });
+    }
+
     /* ==================== 12. BOOTSTRAP ==================== */
     initWeatherParticles();
-    applyBunnyBreed(state.breed);
-    setBunnySleeping(true);
-    setBunnyTransform(bunnyState.x, bunnyState.y, 0, 1, 1, 0, 0);
+    bunnyFamily.forEach(bunny => {
+      setBunnySleeping(bunny, bunny.initSleep);
+      setBunnyTransform(bunny, bunny.x, bunny.y, 0, 1, 1, 0, 0);
+    });
+    sortBunnyFamilyDepth();
     syncCrtIframeScale();
     applyTvScreen(false);
     syncVinylPlayers(false);
