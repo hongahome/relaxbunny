@@ -1109,6 +1109,183 @@
       justify-content: space-between;
       gap: 8px;
       padding: 8px 10px;
+      margin-bottom: 8px;
+      border-radius: 10px;
+      background: rgba(30, 26, 18, 0.92);
+      border: 1px solid rgba(114, 214, 150, 0.28);
+      font-size: 11px;
+      color: var(--glass-text);
+    }
+    .sp-account-status {
+      min-width: 0;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+      color: var(--glass-muted);
+    }
+    .sp-account-status strong {
+      color: #a9e5bb;
+      font-weight: 600;
+    }
+    .sp-connect-btn {
+      flex-shrink: 0;
+      border: 1px solid rgba(114, 214, 150, 0.42);
+      background: linear-gradient(180deg, #2d7a4c, #1f5c38);
+      color: #eefcf2;
+      font-size: 11px;
+      font-weight: 600;
+      padding: 5px 10px;
+      border-radius: 8px;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: filter 0.18s ease, transform 0.15s ease;
+    }
+    .sp-connect-btn:hover {
+      filter: brightness(1.1);
+    }
+    .sp-connect-btn.subtle {
+      background: rgba(255, 240, 215, 0.08);
+      border-color: rgba(235, 208, 150, 0.24);
+      color: var(--glass-muted);
+      font-weight: 500;
+    }
+    #spotify-embed-box {
+      position: relative;
+    }
+    #spotify-premium-box {
+      padding: 10px;
+      display: none;
+      flex-direction: column;
+      gap: 8px;
+      background: linear-gradient(180deg, rgba(28, 20, 14, 0.96), rgba(20, 13, 9, 0.98));
+    }
+    .sp-now-row {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .sp-cover-wrap {
+      width: 46px;
+      height: 46px;
+      border-radius: 8px;
+      overflow: hidden;
+      flex-shrink: 0;
+      background: rgba(255, 240, 214, 0.08);
+      border: 1px solid rgba(235, 208, 150, 0.22);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--gold);
+      font-size: 18px;
+    }
+    .sp-cover-wrap img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: none;
+    }
+    .sp-track-meta {
+      min-width: 0;
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+    .sp-track-title {
+      font-size: 12.5px;
+      font-weight: 600;
+      color: var(--glass-text);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .sp-track-artist {
+      font-size: 11px;
+      color: var(--glass-muted);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .sp-controls-row {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .sp-ctrl-btn {
+      flex: 1;
+      height: 30px;
+      border-radius: 8px;
+      border: 1px solid rgba(235, 208, 150, 0.24);
+      background: rgba(255, 242, 220, 0.08);
+      color: var(--glass-text);
+      font-size: 11.5px;
+      font-weight: 500;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      text-decoration: none;
+      transition: background 0.16s ease;
+    }
+    .sp-ctrl-btn:hover {
+      background: rgba(255, 242, 220, 0.16);
+    }
+    .sp-ctrl-btn.primary {
+      flex: 1.5;
+      background: linear-gradient(180deg, rgba(45, 122, 76, 0.92), rgba(31, 92, 56, 0.95));
+      border-color: rgba(114, 214, 150, 0.42);
+      color: #eefcf2;
+      font-weight: 600;
+    }
+    .sp-device-row {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .sp-device-select {
+      flex: 1;
+      min-width: 0;
+      height: 28px;
+      border-radius: 7px;
+      border: 1px solid rgba(235, 208, 150, 0.22);
+      background: rgba(14, 9, 6, 0.72);
+      color: var(--glass-text);
+      font-size: 11px;
+      padding: 0 8px;
+      outline: none;
+    }
+    .sp-icon-btn {
+      width: 28px;
+      height: 28px;
+      flex-shrink: 0;
+      border-radius: 7px;
+      border: 1px solid rgba(235, 208, 150, 0.22);
+      background: rgba(255, 242, 220, 0.08);
+      color: var(--glass-text);
+      font-size: 13px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .sp-icon-btn:hover {
+      background: rgba(255, 242, 220, 0.16);
+    }
+    .sp-open-link {
+      font-size: 10.5px;
+      color: #a9e5bb;
+      text-decoration: underline;
+      cursor: pointer;
+      align-self: flex-end;
+    }
+
+    /* Spotify Premium OAuth + iPad Connect Player */
+    .sp-account-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 8px 10px;
       background: rgba(34, 24, 16, 0.92);
       border-bottom: 1px solid rgba(235, 208, 150, 0.16);
       font-size: 11px;
@@ -2947,92 +3124,6 @@
           </g>
         </g>
 
-        <!-- ==================== 6B. FOREGROUND RIGHT CRT TV STATION (ALWAYS IN FRONT OF BUNNY) ==================== -->
-        <g id="layer-foreground-tv" stroke="#3d281c" stroke-linejoin="round" stroke-linecap="round">
-          <!-- Compact Rounded Cozy Storybook Retro CRT TV & Petite Oak Low Stand facing gently toward Sofa -->
-          <g id="tv-station-group">
-            <!-- Soft rounded ground shadow cleanly clear of Persian rug right edge -->
-            <ellipse cx="1346" cy="908" rx="126" ry="18" transform="rotate(3 1346 908)" fill="#24130a" opacity="0.32" stroke="none" />
-
-            <!-- Petite Rounded Low Oak TV Stand with Tapered Country Legs -->
-            <!-- Tapered Wooden Legs -->
-            <path d="M1238,874 L1252,875 L1246,906 Q1242,911 1236,906 Z" fill="#522f1b" stroke-width="2.2" />
-            <path d="M1398,885 L1412,886 L1410,916 Q1405,921 1399,916 Z" fill="#522f1b" stroke-width="2.2" />
-            <path d="M1444,864 L1456,863 L1458,892 Q1453,897 1447,892 Z" fill="#432514" stroke-width="2.2" />
-
-            <!-- Soft Right Side Panel receding gently back-right -->
-            <path d="M1422,786 L1462,768 Q1468,767 1468,776 L1468,864 Q1468,872 1460,876 L1422,894 Z" fill="#633a21" stroke-width="2.4" />
-            <!-- Front Rounded Cabinet Face (gentle 4deg storybook tilt) -->
-            <path d="M1232,772 L1416,785 Q1424,786 1424,795 L1424,884 Q1424,893 1414,892 L1232,879 Q1222,878 1222,868 L1222,781 Q1222,771 1232,772 Z" fill="url(#wood-furniture)" stroke-width="2.5" />
-            <!-- Softly Rounded Top Oak Slab -->
-            <path d="M1218,768 Q1218,762 1228,762 L1272,748 Q1282,746 1294,747 L1464,760 Q1472,761 1472,768 L1424,788 Q1416,791 1406,790 L1224,777 Q1218,776 1218,768 Z" fill="#ae794c" stroke-width="2.5" />
-            <path d="M1218,770 L1418,784 L1418,793 L1218,779 Z" fill="#865331" stroke-width="2" />
-
-            <!-- Compact Vintage VCR Shelf -->
-            <path d="M1234,792 L1410,804 L1410,836 L1234,824 Z" fill="#3a2214" stroke-width="1.8" />
-            <path d="M1244,799 L1400,810 L1400,830 L1244,819 Z" fill="#413c39" stroke-width="1.8" />
-            <path d="M1254,805 L1318,809 L1318,817 L1254,813 Z" fill="#1e1b1a" stroke-width="1.3" />
-            <path d="M1328,810 L1360,812 L1360,820 L1328,818 Z" fill="#18261f" stroke-width="1.3" />
-            <circle cx="1384" cy="819" r="3.4" fill="#d1624e" stroke-width="1.1" />
-            <!-- Cozy Rounded Lower Drawers -->
-            <path d="M1234,834 L1318,840 L1318,876 L1234,870 Z" fill="#825131" stroke-width="1.8" />
-            <circle cx="1276" cy="856" r="4" fill="url(#brass-grad)" stroke-width="1.4" />
-            <path d="M1324,840 L1410,846 L1410,882 L1324,876 Z" fill="#825131" stroke-width="1.8" />
-            <circle cx="1367" cy="862" r="4" fill="url(#brass-grad)" stroke-width="1.4" />
-
-            <!-- Cute Compact Rounded Retro Storybook CRT Television (click opens YouTube settings + hops bunny) -->
-            <g id="interactive-tv" class="hotspot" role="button" tabindex="0" aria-label="圓潤小巧復古電視，點擊開啟 YouTube 設定">
-              <!-- Petite Brass Rabbit-Ear V-Antenna -->
-              <g stroke="#5e3e26" stroke-width="2.2" fill="none">
-                <ellipse cx="1306" cy="623" rx="10" ry="4" fill="#7d5232" stroke="#3d281c" stroke-width="1.8" />
-                <line x1="1303" y1="621" x2="1282" y2="594" />
-                <line x1="1309" y1="621" x2="1332" y2="592" />
-              </g>
-              <circle cx="1281" cy="593" r="3.5" fill="url(#brass-grad)" stroke-width="1.5" />
-              <circle cx="1333" cy="591" r="3.5" fill="url(#brass-grad)" stroke-width="1.5" />
-
-              <!-- Stubby Rounded Walnut TV Feet -->
-              <ellipse cx="1268" cy="770" rx="12" ry="5" fill="#4d2c19" stroke-width="2" />
-              <ellipse cx="1384" cy="778" rx="12" ry="5" fill="#4d2c19" stroke-width="2" />
-
-              <!-- Soft Pillowed Back-Right Walnut Shell (compact cozy depth, no harsh prism) -->
-              <path d="M1412,644 L1444,630 Q1458,628 1458,648 L1458,744 Q1458,760 1442,766 L1410,777 Z" fill="#6b4026" stroke-width="2.6" />
-              <!-- Soft Top Curved Walnut Hood -->
-              <path d="M1248,630 Q1272,620 1304,619 L1440,628 Q1454,629 1446,635 L1412,646 Q1330,634 1248,630 Z" fill="#b37c4e" stroke-width="2.6" />
-
-              <!-- Plump Rounded Front Walnut Television Frame (exact 4deg slope matching CSS skewY(4deg)) -->
-              <path d="M1250,630 Q1330,633 1408,641 Q1424,644 1424,662 L1424,760 Q1424,777 1406,777 Q1328,774 1250,766 Q1234,763 1234,746 L1234,648 Q1234,630 1250,630 Z" fill="url(#crt-casing)" stroke-width="2.8" />
-              <!-- Warm Vintage Cream Inner Bezel Trim (storybook coziness!) -->
-              <path d="M1254,639 Q1322,642 1384,648 Q1394,650 1394,662 L1394,756 Q1394,766 1383,766 Q1320,763 1254,757 Q1244,755 1244,744 L1244,651 Q1244,639 1254,639 Z" fill="#e8d6b8" stroke-width="2.1" />
-              <!-- Recessed Dark CRT Opening matching #crt-screen-mount (1254,646)->(1386,655.2)->(1386,761.2)->(1254,752) -->
-              <path d="M1259,646 L1381,655 Q1387,656 1387,663 L1387,754 Q1387,761 1381,761 L1259,752 Q1253,751 1253,744 L1253,653 Q1253,646 1259,646 Z" fill="#18201c" stroke="#3d281c" stroke-width="2" />
-
-              <!-- Compact Vintage Right Control Cheek: Cream Dials, Mini Speaker & Power LED -->
-              <circle cx="1408" cy="672" r="7.5" fill="#f0dec0" stroke-width="1.8" />
-              <line x1="1408" y1="666" x2="1408" y2="678" stroke="#523522" stroke-width="2" />
-              <circle cx="1408" cy="696" r="6.5" fill="#e2ca9e" stroke-width="1.8" />
-              <line x1="1404" y1="696" x2="1412" y2="696" stroke="#523522" stroke-width="1.8" />
-              <g stroke="#341e12" stroke-width="1.8">
-                <line x1="1401" y1="718" x2="1415" y2="719" />
-                <line x1="1401" y1="726" x2="1415" y2="727" />
-                <line x1="1401" y1="734" x2="1415" y2="735" />
-              </g>
-              <circle id="tv-power-led" cx="1408" cy="751" r="3.2" fill="#92e39a" stroke-width="1.2" />
-            </g>
-
-            <!-- Glowing Mini Wooden Cottage Model #2 Perched Snugly on Top of Cozy CRT TV -->
-            <g id="mini-cottage-2" transform="translate(1352, 568) scale(0.84)">
-              <circle class="light-glow" cx="38" cy="46" r="48" fill="url(#glow-amber-soft)" stroke="none" />
-              <rect x="14" y="10" width="10" height="22" fill="#7d4a30" stroke-width="2" />
-              <rect x="10" y="34" width="56" height="38" rx="2" fill="#b88252" stroke-width="2.2" />
-              <polygon points="3,37 38,9 73,37" fill="#7a432a" stroke-width="2.4" />
-              <path d="M31,72 L31,53 Q38,46 45,53 L45,72 Z" fill="#61371f" stroke-width="1.8" />
-              <rect class="mini-window-glow" x="15" y="45" width="11" height="12" rx="2" fill="#ffd479" stroke-width="1.5" />
-              <rect class="mini-window-glow" x="50" y="45" width="11" height="12" rx="2" fill="#ffd479" stroke-width="1.5" />
-            </g>
-          </g>
-        </g>
-
         <!-- ==================== 7. FULL-ROOM ATMOSPHERIC LIGHTING TINT ==================== -->
         <rect id="room-ambient-tint" x="0" y="0" width="1600" height="1000" fill="#24162c" opacity="0.22" style="mix-blend-mode:multiply;" />
         <rect id="room-warm-wash" class="light-glow" x="0" y="0" width="1600" height="1000" fill="#ffb852" opacity="0.1" style="mix-blend-mode:screen;" />
@@ -3282,6 +3373,14 @@
           <span>黑膠唱片收藏架</span>
           <button class="panel-close" data-close type="button" aria-label="關閉">×</button>
         </div>
+
+        <!-- Always-visible Spotify Premium Account Connection Bar -->
+        <div id="spotify-account-bar" class="sp-account-bar">
+          <span id="spotify-account-status" class="sp-account-status">Spotify 會員直連（支援 iPad 完整播放）</span>
+          <button id="btn-spotify-connect" class="sp-connect-btn" type="button">連接 Spotify 會員</button>
+          <button id="btn-spotify-disconnect" class="sp-connect-btn subtle" type="button" style="display:none;">登出</button>
+        </div>
+
         <div class="vinyl-now-bar">
           <div class="vinyl-now-info">
             <span id="vinyl-now-dot" class="vinyl-now-dot" style="background:#3b6e52;"></span>
@@ -3312,12 +3411,6 @@
 
         <!-- Active Spotify Player (Premium OAuth SDK + iPad Connect, with Embed Fallback) -->
         <div id="spotify-embed-wrap" style="display:none;">
-          <div id="spotify-account-bar" class="sp-account-bar">
-            <span id="spotify-account-status" class="sp-account-status">連接 Spotify 會員可享完整播放（支援 iPad）</span>
-            <button id="btn-spotify-connect" class="sp-connect-btn" type="button">連接 Spotify 會員</button>
-            <button id="btn-spotify-disconnect" class="sp-connect-btn subtle" type="button" style="display:none;">登出</button>
-          </div>
-
           <div id="spotify-premium-box">
             <div class="sp-now-row">
               <div class="sp-cover-wrap">
@@ -5235,6 +5328,15 @@
       if (event.data.type === 'SPOTIFY_AUTH_SUCCESS') {
         if (typeof event.data.sessionToken === 'string' && event.data.sessionToken) {
           spotifyState.sessionToken = event.data.sessionToken;
+        }
+        // Automatically switch to a Spotify vinyl disc so the user immediately sees their Premium player
+        const curRec = getActiveVinylRecord();
+        if (!curRec || curRec.sourceType !== 'spotify') {
+          const spRec = getAllVinylRecords().find(r => r.sourceType === 'spotify');
+          if (spRec) {
+            state.activeRecordId = spRec.id;
+            saveState();
+          }
         }
         vinylMsg.textContent = 'Spotify 會員連接成功！正在啟動完整黑膠唱盤…';
         checkSpotifyStatus();
