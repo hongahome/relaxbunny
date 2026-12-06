@@ -1714,12 +1714,18 @@
             <stop offset="100%" stop-color="#bc946e" />
           </radialGradient>
 
-          <!-- Clip Paths for Custom Photo Frames -->
+          <!-- Warm Translucent Amber Glass Jar Gradient for Scented Candles -->
+          <linearGradient id="amber-jar-grad" x1="0%" y1="0%" x2="100%" y2="0%">
+            <stop offset="0%" stop-color="#87421b" />
+            <stop offset="28%" stop-color="#cc7931" />
+            <stop offset="52%" stop-color="#e39a48" />
+            <stop offset="82%" stop-color="#a85523" />
+            <stop offset="100%" stop-color="#6e3214" />
+          </linearGradient>
+
+          <!-- Clip Path for Left Wall Custom Photo Frame -->
           <clipPath id="clip-frame-wall">
             <rect x="190" y="284" width="84" height="64" rx="1" />
-          </clipPath>
-          <clipPath id="clip-frame-mantel">
-            <rect x="8" y="8" width="60" height="56" rx="1" />
           </clipPath>
         </defs>
 
@@ -2387,40 +2393,55 @@
               <circle cx="28" cy="6" r="2.8" fill="#e89a78" stroke-width="1.2" />
               <path d="M7,19 L21,19 Q26,32 21,46 L7,46 Q2,32 7,19 Z" fill="#efe2cc" stroke-width="2" />
             </g>
-            <!-- Framed Bunny Portrait (clickable to replace with user photo) -->
-            <g id="mantel-portrait-frame" class="hotspot" transform="translate(1188, 268)" role="button" tabindex="0" aria-label="壁爐木框相框，點擊更換手機或電腦照片">
-              <rect x="0" y="0" width="76" height="72" rx="4" fill="#6d4125" stroke-width="2.4" />
-              <rect x="8" y="8" width="60" height="56" fill="#f7eee0" stroke-width="1.6" />
-              <!-- Default Cute Bunny Portrait -->
-              <g id="frame-default-mantel">
-                <ellipse cx="32" cy="24" rx="4" ry="12" transform="rotate(-8 32 24)" fill="#d6ad82" stroke-width="1.6" />
-                <ellipse cx="44" cy="24" rx="4" ry="12" transform="rotate(8 44 24)" fill="#d6ad82" stroke-width="1.6" />
-                <circle cx="38" cy="40" r="14" fill="#e8c8a2" stroke-width="1.8" />
-                <circle cx="33" cy="39" r="1.7" fill="#3d281c" stroke="none" />
-                <circle cx="43" cy="39" r="1.7" fill="#3d281c" stroke="none" />
-                <ellipse cx="38" cy="43" rx="2.2" ry="1.5" fill="#d97b84" stroke="none" />
-              </g>
-              <!-- User Custom Photo Slot -->
-              <image id="frame-photo-mantel" x="8" y="8" width="60" height="56" preserveAspectRatio="xMidYMid slice" clip-path="url(#clip-frame-mantel)" style="display:none;" />
-              <!-- Subtle Warm Glass Reflection & Inner Rim -->
-              <path d="M9,9 L33,9 L9,33 Z" fill="#fff6e3" opacity="0.16" stroke="none" pointer-events="none" />
-              <rect x="8" y="8" width="60" height="56" fill="none" stroke="#8a6845" stroke-width="1.2" opacity="0.6" pointer-events="none" />
-            </g>
-            <!-- Two Lit Brass Candlesticks -->
+            <!-- Two Amber Warm-Glow Glass Jar Scented Candles with Kraft Labels (Tall & Short) -->
             <g id="mantel-candles">
-              <circle class="light-glow" cx="1316" cy="284" r="46" fill="url(#glow-amber-soft)" stroke="none" />
-              <!-- Tall Candlestick -->
-              <rect x="1296" y="334" width="22" height="6" rx="2" fill="url(#brass-grad)" stroke-width="1.6" />
-              <rect x="1304" y="310" width="6" height="25" fill="url(#brass-grad)" stroke-width="1.6" />
-              <rect x="1302" y="286" width="10" height="25" rx="2" fill="#fbf2e2" stroke-width="1.6" />
-              <path class="candle-flame" d="M1307,270 Q1313,278 1307,285 Q1301,278 1307,270 Z" fill="#ffb83d" stroke="#d46417" stroke-width="1" />
-              <ellipse class="candle-flame" cx="1307" cy="280" rx="2" ry="3.5" fill="#fff7cf" stroke="none" />
-              <!-- Shorter Candlestick -->
-              <rect x="1325" y="334" width="22" height="6" rx="2" fill="url(#brass-grad)" stroke-width="1.6" />
-              <rect x="1333" y="316" width="6" height="19" fill="url(#brass-grad)" stroke-width="1.6" />
-              <rect x="1331" y="296" width="10" height="21" rx="2" fill="#fbf2e2" stroke-width="1.6" />
-              <path class="candle-flame" d="M1336,281 Q1341,288 1336,295 Q1331,288 1336,281 Z" fill="#ffb83d" stroke="#d46417" stroke-width="1" />
-              <ellipse class="candle-flame" cx="1336" cy="291" rx="1.8" ry="3.2" fill="#fff7cf" stroke="none" />
+              <!-- Shared Warm Candlelight Halo -->
+              <circle class="light-glow" cx="1322" cy="298" r="52" fill="url(#glow-amber-soft)" stroke="none" />
+              <!-- Ground Contact Shadows -->
+              <ellipse cx="1309" cy="340" rx="15" ry="3.2" fill="#2e160b" opacity="0.34" stroke="none" />
+              <ellipse cx="1339" cy="340" rx="13" ry="2.8" fill="#2e160b" opacity="0.34" stroke="none" />
+
+              <!-- Tall Amber Glass Scented Candle Jar -->
+              <g id="mantel-candle-tall">
+                <!-- Jar Glass Body -->
+                <path d="M1297,306 L1321,306 Q1323,306 1323,310 L1322,337 Q1322,340 1317,340 L1301,340 Q1296,340 1296,337 L1295,310 Q1295,306 1297,306 Z" fill="url(#amber-jar-grad)" fill-opacity="0.92" stroke-width="1.8" />
+                <!-- Inner Glowing Wax Pool at Rim -->
+                <ellipse cx="1309" cy="306.5" rx="12.5" ry="3.4" fill="#fbe8c2" stroke="#5b3219" stroke-width="1.4" />
+                <ellipse cx="1309" cy="306.8" rx="9" ry="2" fill="#fff5da" opacity="0.82" stroke="none" />
+                <!-- Cotton Wick -->
+                <line x1="1309" y1="306.5" x2="1309" y2="302.5" stroke="#3d281c" stroke-width="1.4" />
+                <!-- Kraft Paper Scent Label -->
+                <rect x="1299.5" y="315" width="19" height="17" rx="1.6" fill="#ebd8b7" stroke="#6b4426" stroke-width="1.2" />
+                <rect x="1301.5" y="317" width="15" height="13" rx="0.8" fill="none" stroke="#9e744c" stroke-width="0.7" opacity="0.75" />
+                <line x1="1304" y1="321.5" x2="1314" y2="321.5" stroke="#5e3b22" stroke-width="1.2" />
+                <line x1="1305.5" y1="325" x2="1312.5" y2="325" stroke="#8a623f" stroke-width="1" />
+                <circle cx="1309" cy="328" r="1.2" fill="#b36b3e" stroke="none" />
+                <!-- Translucent Glass Specular Highlight -->
+                <path d="M1298.5,311 L1298.5,335" fill="none" stroke="#ffeac2" stroke-width="1.7" opacity="0.45" />
+                <!-- Swaying Warm Flame -->
+                <path class="candle-flame" d="M1309,286 Q1315,294.5 1309,303 Q1303,294.5 1309,286 Z" fill="#ffb83d" stroke="#d46417" stroke-width="1" />
+                <ellipse class="candle-flame" cx="1309" cy="297.5" rx="2.1" ry="3.7" fill="#fff7cf" stroke="none" />
+              </g>
+
+              <!-- Short Amber Glass Scented Candle Jar -->
+              <g id="mantel-candle-short">
+                <!-- Jar Glass Body -->
+                <path d="M1329,316 L1349,316 Q1351,316 1351,319.5 L1350,337.5 Q1350,340 1346,340 L1332,340 Q1328,340 1328,337.5 L1327,319.5 Q1327,316 1329,316 Z" fill="url(#amber-jar-grad)" fill-opacity="0.92" stroke-width="1.75" />
+                <!-- Inner Glowing Wax Pool at Rim -->
+                <ellipse cx="1339" cy="316.5" rx="10.8" ry="3" fill="#fbe8c2" stroke="#5b3219" stroke-width="1.35" />
+                <ellipse cx="1339" cy="316.8" rx="7.6" ry="1.7" fill="#fff5da" opacity="0.82" stroke="none" />
+                <!-- Cotton Wick -->
+                <line x1="1339" y1="316.5" x2="1339" y2="313" stroke="#3d281c" stroke-width="1.3" />
+                <!-- Kraft Paper Scent Label -->
+                <rect x="1331" y="323.5" width="16" height="12" rx="1.4" fill="#ebd8b7" stroke="#6b4426" stroke-width="1.15" />
+                <line x1="1334" y1="328" x2="1344" y2="328" stroke="#5e3b22" stroke-width="1.1" />
+                <line x1="1335.5" y1="331.5" x2="1342.5" y2="331.5" stroke="#8a623f" stroke-width="0.95" />
+                <!-- Translucent Glass Specular Highlight -->
+                <path d="M1330,320.5 L1330,336" fill="none" stroke="#ffeac2" stroke-width="1.5" opacity="0.45" />
+                <!-- Swaying Warm Flame -->
+                <path class="candle-flame" d="M1339,298.5 Q1344,306 1339,313.5 Q1334,306 1339,298.5 Z" fill="#ffb83d" stroke="#d46417" stroke-width="1" />
+                <ellipse class="candle-flame" cx="1339" cy="308.5" rx="1.8" ry="3.2" fill="#fff7cf" stroke="none" />
+              </g>
             </g>
 
             <!-- ==================== DYNAMIC SEASONAL & HOLIDAY FIREPLACE DECORATIONS ==================== -->
@@ -2470,6 +2491,49 @@
                 <path d="M-3,54 L-12,76 M3,54 L12,76" fill="none" stroke="#e5d4b7" stroke-width="3.2" />
                 <circle cx="0" cy="53" r="4.5" fill="#f7eedf" stroke-width="1.6" />
               </g>
+              <!-- Everyday Mantel Centerpiece: Mini White Porcelain Bunny & Dried Pinecones -->
+              <g transform="translate(1222, 340)">
+                <ellipse cx="0" cy="0" rx="48" ry="4" fill="#2e160b" opacity="0.28" stroke="none" />
+                <!-- Natural Wood Slice Coaster -->
+                <ellipse cx="-10" cy="-2" rx="24" ry="4.5" fill="#b38252" stroke-width="1.6" />
+                <ellipse cx="-10" cy="-3.2" rx="20" ry="3" fill="#d9b282" stroke="none" />
+                <!-- Dried Eucalyptus Sprig tucked gently behind -->
+                <path d="M-36,-6 Q-10,-10 38,-6" fill="none" stroke="#5d7d59" stroke-width="2" />
+                <g fill="#7fa37d" stroke-width="1.3">
+                  <ellipse cx="-32" cy="-10" rx="6" ry="3.2" transform="rotate(-24 -32 -10)" />
+                  <ellipse cx="16" cy="-10" rx="6" ry="3.2" transform="rotate(18 16 -10)" />
+                  <ellipse cx="36" cy="-11" rx="5.5" ry="3" transform="rotate(-20 36 -11)" />
+                </g>
+                <!-- Mini Glossy White Porcelain Standing-Ear Bunny Figurine -->
+                <g transform="translate(-12, -4)">
+                  <circle cx="-13" cy="-7" r="4.5" fill="#ffffff" stroke-width="1.6" />
+                  <path d="M-11,-2 C-15,-12 -11,-24 0,-24 C10,-24 14,-14 13,-2 C12,2 -9,2 -11,-2 Z" fill="#fbf7f0" stroke-width="1.9" />
+                  <!-- Glaze Highlight -->
+                  <path d="M-6,-18 Q-3,-12 -5,-6" fill="none" stroke="#ffffff" stroke-width="2" opacity="0.85" />
+                  <!-- Standing Porcelain Ears -->
+                  <ellipse cx="-1" cy="-46" rx="3.4" ry="11" transform="rotate(-12 -1 -46)" fill="#fbf7f0" stroke-width="1.7" />
+                  <ellipse cx="7" cy="-46" rx="3.4" ry="11" transform="rotate(10 7 -46)" fill="#fbf7f0" stroke-width="1.7" />
+                  <!-- Porcelain Head -->
+                  <circle cx="3" cy="-30" r="10.5" fill="#fffdf9" stroke-width="1.9" />
+                  <path d="M-2,-36 Q2,-38 6,-35" fill="none" stroke="#ffffff" stroke-width="1.6" opacity="0.9" />
+                  <circle cx="0" cy="-30.5" r="1.2" fill="#4c3528" stroke="none" />
+                  <circle cx="8" cy="-30.5" r="1.2" fill="#4c3528" stroke="none" />
+                  <ellipse cx="4.2" cy="-27.8" rx="1.4" ry="0.9" fill="#d99ca0" stroke="none" />
+                </g>
+                <!-- Two Layered Dried Pinecones beside the Porcelain Bunny -->
+                <g transform="translate(22, -13) rotate(10)">
+                  <ellipse cx="0" cy="0" rx="11" ry="13.5" fill="#7c4e2d" stroke-width="1.8" />
+                  <path d="M-8,-4 Q0,-9 8,-4 M-10,2 Q0,-3 10,2 M-8,8 Q0,4 8,8" fill="none" stroke="#472714" stroke-width="1.5" />
+                  <path d="M-5,-7 Q0,-10 5,-7 M-7,-1 Q0,-4 7,-1 M-6,5 Q0,2 6,5" fill="none" stroke="#b37b4f" stroke-width="1.1" opacity="0.7" />
+                </g>
+                <g transform="translate(38, -8) rotate(26)">
+                  <ellipse cx="0" cy="0" rx="8" ry="9.5" fill="#8b5934" stroke-width="1.6" />
+                  <path d="M-6,-2 Q0,-6 6,-2 M-7,3 Q0,0 7,3" fill="none" stroke="#472714" stroke-width="1.3" />
+                </g>
+                <!-- Tiny Dried Cream Berries -->
+                <circle cx="-35" cy="-4" r="3" fill="#f5e3be" stroke-width="1.1" />
+                <circle cx="-29" cy="-2" r="2.6" fill="#e6b093" stroke-width="1.1" />
+              </g>
             </g>
 
             <!-- 2. LUNAR NEW YEAR (農曆新年：紅金小燈籠與兔兔福字掛飾) -->
@@ -2507,11 +2571,37 @@
                 <rect x="-10" y="16" width="20" height="5" rx="2" fill="#e8bd5a" stroke-width="1.4" />
                 <path d="M-2,21 L-4,38 M2,21 L4,38" stroke="#e8bd5a" stroke-width="2" />
               </g>
-              <!-- Lucky Tangerines on Mantelpiece -->
-              <g transform="translate(1168, 330)">
-                <circle cx="-7" cy="2" r="9" fill="#eb7d26" stroke-width="1.8" />
-                <circle cx="7" cy="3" r="8.5" fill="#f28c2e" stroke-width="1.8" />
-                <ellipse cx="0" cy="-6" rx="5.5" ry="2.8" transform="rotate(-18 0 -6)" fill="#4f8249" stroke-width="1.3" />
+              <!-- Lunar New Year Mantel Centerpiece: Red-Gold Fortune Bowl with Gold Ingots, Plum Blossoms & Tangerines -->
+              <g transform="translate(1222, 340)">
+                <ellipse cx="0" cy="0" rx="52" ry="4" fill="#2e160b" opacity="0.28" stroke="none" />
+                <!-- Lucky Tangerines on Left -->
+                <g transform="translate(-40, -9)">
+                  <circle cx="-5" cy="1" r="9.5" fill="#eb7d26" stroke-width="1.8" />
+                  <circle cx="8" cy="2.5" r="8.5" fill="#f49334" stroke-width="1.8" />
+                  <ellipse cx="1" cy="-7" rx="5.8" ry="2.8" transform="rotate(-18 1 -7)" fill="#4f8249" stroke-width="1.3" />
+                </g>
+                <!-- Delicate Plum Blossom Twigs behind Fortune Bowl -->
+                <path d="M12,-24 Q24,-44 38,-50 M22,-36 Q32,-34 42,-38 M-4,-24 Q-16,-40 -26,-44" fill="none" stroke="#5c3622" stroke-width="2" />
+                <g stroke="#8c2630" stroke-width="0.9">
+                  <circle cx="38" cy="-50" r="4.5" fill="#f28c99" /><circle cx="38" cy="-50" r="1.4" fill="#ffe28a" stroke="none" />
+                  <circle cx="28" cy="-42" r="4" fill="#f7adb7" /><circle cx="28" cy="-42" r="1.2" fill="#ffe28a" stroke="none" />
+                  <circle cx="42" cy="-38" r="3.6" fill="#eb7a88" />
+                  <circle cx="-26" cy="-44" r="4" fill="#f28c99" /><circle cx="-26" cy="-44" r="1.2" fill="#ffe28a" stroke="none" />
+                  <circle cx="-15" cy="-37" r="3.5" fill="#f7adb7" />
+                </g>
+                <!-- Gleaming Gold Ingots (金元寶) brimming in Bowl -->
+                <g transform="translate(6, -24)">
+                  <path d="M-20,2 Q-12,-10 0,-6 Q12,-10 20,2 Z" fill="#f2c44d" stroke-width="1.6" />
+                  <ellipse cx="-10" cy="-4" rx="8" ry="5" fill="#ffd96b" stroke-width="1.5" />
+                  <ellipse cx="10" cy="-4" rx="8" ry="5" fill="#ffd96b" stroke-width="1.5" />
+                  <ellipse cx="0" cy="-8" rx="9" ry="5.5" fill="#ffe487" stroke-width="1.6" />
+                </g>
+                <!-- Red-Gold Ceramic Fortune Bowl (聚寶盆) -->
+                <path d="M-20,-22 L32,-22 Q34,-4 22,-1 L-10,-1 Q-22,-4 -20,-22 Z" fill="#c43025" stroke-width="2" />
+                <rect x="-22" y="-25" width="56" height="5" rx="2.5" fill="#e8bd5a" stroke-width="1.6" />
+                <rect x="-8" y="-2" width="28" height="3.5" rx="1.5" fill="#d9a843" stroke-width="1.4" />
+                <circle cx="6" cy="-12" r="6" fill="#e8bd5a" stroke="#7d2219" stroke-width="1.2" />
+                <rect x="4" y="-14" width="4" height="4" fill="#c43025" stroke="none" />
               </g>
             </g>
 
@@ -2537,12 +2627,40 @@
                 <path d="M2,48 Q24,38 25,56 Q20,68 2,56 Z" fill="#f4d67c" stroke-width="1.8" />
                 <circle cx="0" cy="53" r="5" fill="#fae296" stroke-width="1.6" />
               </g>
-              <!-- Pastel Easter Eggs in Mini Nest on Mantelpiece -->
-              <g transform="translate(1166, 332)">
-                <ellipse cx="0" cy="6" rx="22" ry="6" fill="#9c7044" stroke-width="1.8" />
-                <ellipse cx="-9" cy="-1" rx="6.5" ry="9" transform="rotate(-12 -9 -1)" fill="#a8dec6" stroke-width="1.6" />
-                <ellipse cx="1" cy="-3" rx="6.8" ry="9.5" fill="#f7c5cf" stroke-width="1.6" />
-                <ellipse cx="10" cy="-1" rx="6.5" ry="9" transform="rotate(14 10 -1)" fill="#f7df8d" stroke-width="1.6" />
+              <!-- Spring / Easter Mantel Centerpiece: Woven Basket of Pastel Patterned Easter Eggs & Daisies -->
+              <g transform="translate(1222, 340)">
+                <ellipse cx="0" cy="0" rx="46" ry="4" fill="#2e160b" opacity="0.28" stroke="none" />
+                <!-- Arched Woven Basket Handle -->
+                <path d="M-26,-22 Q0,-64 26,-22" fill="none" stroke="#9e6d3d" stroke-width="4.2" />
+                <path d="M-26,-22 Q0,-64 26,-22" fill="none" stroke="#c9955d" stroke-width="1.8" stroke-dasharray="6 5" />
+                <!-- Tender Spring Leaves behind Eggs -->
+                <g fill="#74a865" stroke-width="1.4">
+                  <ellipse cx="-26" cy="-24" rx="8" ry="4" transform="rotate(-35 -26 -24)" />
+                  <ellipse cx="26" cy="-24" rx="8" ry="4" transform="rotate(35 26 -24)" />
+                  <ellipse cx="0" cy="-35" rx="7" ry="3.8" />
+                </g>
+                <!-- Pastel Painted Easter Eggs -->
+                <g stroke-width="1.6">
+                  <ellipse cx="-16" cy="-25" rx="8.5" ry="12" transform="rotate(-16 -16 -25)" fill="#a8dec6" />
+                  <path d="M-23,-25 Q-16,-22 -9,-27" fill="none" stroke="#ffffff" stroke-width="1.8" opacity="0.85" />
+                  <ellipse cx="0" cy="-28" rx="9" ry="13" fill="#f7c5cf" />
+                  <circle cx="-3" cy="-29" r="1.6" fill="#fff8ea" stroke="none" />
+                  <circle cx="3" cy="-25" r="1.6" fill="#fff8ea" stroke="none" />
+                  <circle cx="0" cy="-33" r="1.5" fill="#f7df8d" stroke="none" />
+                  <ellipse cx="16" cy="-25" rx="8.5" ry="12" transform="rotate(15 16 -25)" fill="#f7df8d" />
+                  <path d="M9,-27 Q16,-22 23,-25" fill="none" stroke="#d8a2e0" stroke-width="1.8" opacity="0.85" />
+                </g>
+                <!-- Woven Willow Basket Body -->
+                <path d="M-30,-22 L30,-22 L23,-1 Q0,2 -23,-1 Z" fill="#b8844e" stroke-width="2" />
+                <path d="M-28,-15 L28,-15 M-26,-8 L26,-8 M-14,-22 L-11,-1 M0,-22 L0,-1 M14,-22 L11,-1" fill="none" stroke="#7d522a" stroke-width="1.3" opacity="0.7" />
+                <rect x="-32" y="-25" width="64" height="5.5" rx="2.5" fill="#cf9c63" stroke-width="1.8" />
+                <!-- Tiny Spring Daisies at Base -->
+                <g transform="translate(-34, -5)">
+                  <circle cx="0" cy="0" r="5" fill="#fffaf0" stroke-width="1.2" /><circle cx="0" cy="0" r="2" fill="#f2c453" stroke="none" />
+                </g>
+                <g transform="translate(34, -6)">
+                  <circle cx="0" cy="0" r="5.5" fill="#fad2db" stroke-width="1.2" /><circle cx="0" cy="0" r="2" fill="#f7df7c" stroke="none" />
+                </g>
               </g>
             </g>
 
@@ -2571,11 +2689,33 @@
                   <circle cx="32" cy="40" r="3.2" />
                 </g>
               </g>
-              <!-- Plump Pomelos (小柚子) on Mantelpiece -->
-              <g transform="translate(1168, 328)">
-                <path d="M-12,10 Q-14,-4 -4,-10 Q6,-4 4,10 Q-4,13 -12,10 Z" fill="#9bc26b" stroke-width="1.8" />
-                <path d="M2,10 Q0,-2 9,-7 Q18,-2 16,10 Q9,13 2,10 Z" fill="#b4d47b" stroke-width="1.8" />
-                <ellipse cx="12" cy="-9" rx="5.5" ry="2.6" transform="rotate(-20 12 -9)" fill="#4d7a44" stroke-width="1.3" />
+              <!-- Mid-Autumn Mantel Centerpiece: Wooden Tea Tray with Mooncakes, Celadon Teacup & Plump Pomelos -->
+              <g transform="translate(1222, 340)">
+                <ellipse cx="0" cy="0" rx="52" ry="4" fill="#2e160b" opacity="0.28" stroke="none" />
+                <!-- Plump Green Pomelos on Left -->
+                <g transform="translate(-38, -11)">
+                  <path d="M-12,10 Q-14,-4 -4,-10 Q6,-4 4,10 Q-4,13 -12,10 Z" fill="#9bc26b" stroke-width="1.8" />
+                  <path d="M2,10 Q0,-2 9,-7 Q18,-2 16,10 Q9,13 2,10 Z" fill="#b4d47b" stroke-width="1.8" />
+                  <ellipse cx="12" cy="-9" rx="5.5" ry="2.6" transform="rotate(-20 12 -9)" fill="#4d7a44" stroke-width="1.3" />
+                </g>
+                <!-- Carved Wooden Tea Tray -->
+                <path d="M-16,-6 L48,-6 L44,0 L-12,0 Z" fill="#824f2c" stroke-width="1.8" />
+                <rect x="-18" y="-8" width="68" height="4" rx="2" fill="#a66c41" stroke-width="1.6" />
+                <!-- Golden Scalloped Mooncake Stack -->
+                <g transform="translate(4, -14)">
+                  <rect x="-12" y="-5" width="24" height="12" rx="4" fill="#d48c3b" stroke-width="1.8" />
+                  <ellipse cx="0" cy="-5" rx="12" ry="4.2" fill="#eab059" stroke-width="1.6" />
+                  <ellipse cx="0" cy="-5" rx="8" ry="2.5" fill="none" stroke="#9e5d20" stroke-width="1.1" />
+                  <!-- Second Leaning Mooncake behind -->
+                  <circle cx="14" cy="-1" r="8.5" fill="#de9a45" stroke-width="1.6" />
+                  <circle cx="14" cy="-1" r="5.5" fill="none" stroke="#9e5d20" stroke-width="1" />
+                </g>
+                <!-- Petite Celadon Teacup with Gentle Aroma Wisp -->
+                <g transform="translate(34, -13)">
+                  <path d="M-8,-6 L8,-6 Q8,5 0,6 Q-8,5 -8,-6 Z" fill="#9ab8a4" stroke-width="1.7" />
+                  <ellipse cx="0" cy="-6" rx="8" ry="2.4" fill="#e6cfa0" stroke-width="1.3" />
+                  <path d="M-2,-11 Q-5,-17 -1,-22 M3,-12 Q6,-18 2,-23" fill="none" stroke="#fff4de" stroke-width="1.4" opacity="0.68" />
+                </g>
               </g>
             </g>
 
@@ -2598,19 +2738,39 @@
                 <path d="M-64,-34 Q-54,-46 -46,-36 Q-38,-46 -28,-34 Q-40,-30 -46,-24 Q-52,-30 -64,-34 Z" fill="#3d281c" stroke="none" />
                 <path d="M32,-38 Q40,-48 48,-38 Q56,-48 64,-38 Q54,-34 48,-28 Q42,-34 32,-38 Z" fill="#3d281c" stroke="none" />
               </g>
-              <!-- Cozy Smiling Mini Pumpkins on Mantelpiece -->
-              <g transform="translate(1168, 328)">
-                <ellipse cx="0" cy="3" rx="15" ry="11" fill="#e67925" stroke-width="2" />
-                <ellipse cx="0" cy="3" rx="7" ry="11" fill="#f08c32" stroke-width="1.5" />
-                <path d="M-2,-8 Q0,-15 4,-14" fill="none" stroke="#4f753d" stroke-width="3" />
-                <circle cx="-4.5" cy="1" r="1.6" fill="#fff1a6" stroke="none" />
-                <circle cx="4.5" cy="1" r="1.6" fill="#fff1a6" stroke="none" />
-                <path d="M-4,6 Q0,9 4,6" fill="none" stroke="#fff1a6" stroke-width="1.6" />
-              </g>
-              <g transform="translate(1278, 330)">
-                <ellipse cx="0" cy="2" rx="12" ry="9" fill="#d96b1f" stroke-width="1.8" />
-                <ellipse cx="0" cy="2" rx="5.5" ry="9" fill="#eb822d" stroke-width="1.4" />
-                <path d="M-1,-7 Q0,-12 3,-12" fill="none" stroke="#4f753d" stroke-width="2.4" />
+              <!-- Halloween Mantel Centerpiece: Glowing Witch-Hat Jack-o'-Lantern, Mini Pumpkin & Friendly Little Ghost -->
+              <g transform="translate(1222, 340)">
+                <ellipse cx="0" cy="0" rx="52" ry="4" fill="#2e160b" opacity="0.28" stroke="none" />
+                <!-- Friendly Blushing Mini Ghost Figurine on Left -->
+                <g transform="translate(-34, -14)">
+                  <path d="M-11,13 L-11,-3 Q-11,-17 0,-17 Q11,-17 11,-3 L11,13 Q6,9 0,13 Q-6,9 -11,13 Z" fill="#fffaf0" stroke-width="1.8" />
+                  <circle cx="-3.5" cy="-5" r="1.7" fill="#3d281c" stroke="none" />
+                  <circle cx="3.5" cy="-5" r="1.7" fill="#3d281c" stroke="none" />
+                  <ellipse cx="-6.8" cy="-1" rx="2.2" ry="1.3" fill="#f4a8b0" stroke="none" />
+                  <ellipse cx="6.8" cy="-1" rx="2.2" ry="1.3" fill="#f4a8b0" stroke="none" />
+                </g>
+                <!-- Glowing Main Smiling Jack-o'-Lantern with Tilted Witch Hat -->
+                <g transform="translate(2, -16)">
+                  <circle class="light-glow" cx="0" cy="2" r="24" fill="url(#glow-amber-soft)" opacity="0.65" stroke="none" />
+                  <ellipse cx="0" cy="3" rx="20" ry="15" fill="#e67925" stroke-width="2" />
+                  <ellipse cx="0" cy="3" rx="10" ry="15" fill="#f08c32" stroke-width="1.5" />
+                  <!-- Warm Glowing Jack-o'-Lantern Face -->
+                  <polygon points="-7,-1 -3,2 -9,3" fill="#fff1a6" stroke="none" />
+                  <polygon points="7,-1 3,2 9,3" fill="#fff1a6" stroke="none" />
+                  <path d="M-7,7 Q0,12 7,7" fill="none" stroke="#fff1a6" stroke-width="2" />
+                  <!-- Cozy Mini Witch Hat perched on top -->
+                  <g transform="translate(-2, -12) rotate(-10)">
+                    <ellipse cx="0" cy="1" rx="18" ry="4" fill="#46324d" stroke-width="1.7" />
+                    <path d="M-10,0 L-1,-22 L10,0 Z" fill="#523b59" stroke-width="1.7" />
+                    <path d="M-9,-2 Q0,1 9,-2" fill="none" stroke="#e6a73c" stroke-width="2.4" />
+                  </g>
+                </g>
+                <!-- Petite Companion Pumpkin on Right -->
+                <g transform="translate(34, -10)">
+                  <ellipse cx="0" cy="1" rx="13" ry="10" fill="#d96b1f" stroke-width="1.8" />
+                  <ellipse cx="0" cy="1" rx="6" ry="10" fill="#eb822d" stroke-width="1.4" />
+                  <path d="M-1,-9 Q1,-14 4,-13" fill="none" stroke="#4f753d" stroke-width="2.4" />
+                </g>
               </g>
             </g>
 
@@ -2654,6 +2814,44 @@
                 <circle class="holiday-bulb" cx="1262" cy="372" r="4.5" fill="#ffbe5c" filter="url(#soft-glow)" style="--bdel:0.8s" />
                 <circle class="holiday-bulb" cx="1298" cy="378" r="4.5" fill="#ffe699" filter="url(#soft-glow)" style="--bdel:0.2s" />
                 <circle class="holiday-bulb" cx="1334" cy="371" r="4.5" fill="#ffd978" filter="url(#soft-glow)" style="--bdel:1.2s" />
+              </g>
+              <!-- Christmas Mantel Centerpiece: Tabletop Frosted Mini Pine Tree with Star & Wrapped Gift Boxes -->
+              <g transform="translate(1222, 340)">
+                <ellipse cx="0" cy="0" rx="52" ry="4" fill="#2e160b" opacity="0.28" stroke="none" />
+                <!-- Left Mini Wrapped Gift Box (Cream with Red Ribbon) -->
+                <g transform="translate(-34, -10)">
+                  <rect x="-11" y="-8" width="22" height="18" rx="2" fill="#f7ebd4" stroke-width="1.7" />
+                  <rect x="-2.2" y="-8" width="4.4" height="18" fill="#c93c31" stroke="none" />
+                  <rect x="-11" y="-1" width="22" height="4" fill="#c93c31" stroke="none" />
+                  <path d="M0,-8 C-6,-14 -10,-10 -5,-8 M0,-8 C6,-14 10,-10 5,-8" fill="none" stroke="#c93c31" stroke-width="1.8" />
+                </g>
+                <!-- Tabletop Miniature Snow-Dusted Christmas Tree -->
+                <g transform="translate(2, 0)">
+                  <!-- Mini Red-Terracotta Pot -->
+                  <path d="M-11,-12 L11,-12 L9,0 L-9,0 Z" fill="#a84331" stroke-width="1.8" />
+                  <rect x="-13" y="-15" width="26" height="4" rx="1.8" fill="#bf523d" stroke-width="1.6" />
+                  <!-- Layered Pine Boughs -->
+                  <path d="M-24,-15 L0,-44 L24,-15 Q0,-11 -24,-15 Z" fill="#2f5c37" stroke-width="1.9" />
+                  <path d="M-19,-30 L0,-56 L19,-30 Q0,-26 -19,-30 Z" fill="#3b7042" stroke-width="1.9" />
+                  <path d="M-13,-44 L0,-66 L13,-44 Q0,-41 -13,-44 Z" fill="#49824f" stroke-width="1.9" />
+                  <!-- Soft Snow Dusting on Branch Tips -->
+                  <path d="M-20,-17 Q-12,-14 -6,-17 M6,-17 Q14,-14 20,-17 M-15,-32 Q-8,-29 -2,-32 M5,-32 Q11,-29 16,-32 M-9,-46 Q0,-43 9,-46" fill="none" stroke="#fff8ec" stroke-width="2" opacity="0.82" />
+                  <!-- Tiny Festive Ornaments -->
+                  <circle cx="-8" cy="-22" r="2.6" fill="#d94538" stroke-width="0.9" />
+                  <circle cx="9" cy="-21" r="2.6" fill="#f5cf6b" stroke-width="0.9" />
+                  <circle cx="1" cy="-34" r="2.6" fill="#d94538" stroke-width="0.9" />
+                  <circle cx="-7" cy="-38" r="2.3" fill="#f5cf6b" stroke-width="0.9" />
+                  <circle cx="6" cy="-48" r="2.2" fill="#f5cf6b" stroke-width="0.9" />
+                  <!-- Glowing Gold Star Topper -->
+                  <polygon points="0,-74 2.2,-68.5 8,-68.2 3.4,-64.6 5,-59 0,-62.4 -5,-59 -3.4,-64.6 -8,-68.2 -2.2,-68.5" fill="#ffe17d" stroke="#9e6d20" stroke-width="1.2" />
+                </g>
+                <!-- Right Mini Gift Box (Forest Green with Gold Ribbon) -->
+                <g transform="translate(36, -8)">
+                  <rect x="-10" y="-6" width="20" height="14" rx="2" fill="#3a6647" stroke-width="1.7" />
+                  <rect x="-2" y="-6" width="4" height="14" fill="#f0c869" stroke="none" />
+                  <rect x="-10" y="-1" width="20" height="3.5" fill="#f0c869" stroke="none" />
+                  <path d="M0,-6 C-5,-11 -8,-8 -4,-6 M0,-6 C5,-11 8,-8 4,-6" fill="none" stroke="#f0c869" stroke-width="1.6" />
+                </g>
               </g>
               <!-- Knitted Red & Cream Christmas Stockings hanging from Mantel Edges -->
               <g transform="translate(1106, 366)">
@@ -3577,12 +3775,8 @@
       <!-- ==================== POPOVER 5: CUSTOM PHOTO FRAME PICKER ==================== -->
       <div id="panel-photo" class="wood-panel" role="dialog" aria-label="自訂木框相片設定">
         <div class="panel-title">
-          <span id="photo-panel-heading">自訂木框相片</span>
+          <span id="photo-panel-heading">左牆木框掛畫</span>
           <button class="panel-close" data-close type="button" aria-label="關閉">×</button>
-        </div>
-        <div class="chip-row" style="margin-bottom:6px;">
-          <button class="chip-btn active" data-photo-slot="wall" type="button">左牆掛畫</button>
-          <button class="chip-btn" data-photo-slot="mantel" type="button">壁爐相框</button>
         </div>
         <div class="photo-preview-box">
           <img id="photo-preview-img" alt="相框照片預覽" />
@@ -3652,7 +3846,7 @@
       activeRecordId: 'rec-lofi',
       customVinylRecords: [],
       holidayOverride: 'auto',
-      framePhotos: { wall: null, mantel: null },
+      framePhotos: { wall: null },
       audioVol: { fire: 0.55, rain: 0.45, vinyl: 0.38 }
     };
 
@@ -6261,8 +6455,7 @@
       document.getElementById('btn-tool-breath').classList.remove('active');
     }
 
-    /* ==================== 10B. CUSTOM PHOTO FRAMES (MOBILE & DESKTOP) ==================== */
-    let activePhotoSlot = 'wall'; // 'wall' | 'mantel'
+    /* ==================== 10B. CUSTOM PHOTO FRAME (LEFT WALL PAINTING, MOBILE & DESKTOP) ==================== */
     const photoPanelHeading = document.getElementById('photo-panel-heading');
     const photoPreviewImg = document.getElementById('photo-preview-img');
     const photoPreviewEmpty = document.getElementById('photo-preview-empty');
@@ -6276,10 +6469,10 @@
     }
 
     function applyFramePhotos() {
-      ['wall', 'mantel'].forEach(slot => {
-        const imgEl = document.getElementById('frame-photo-' + slot);
-        const defEl = document.getElementById('frame-default-' + slot);
-        const dataUrl = state.framePhotos && isSafeDataImage(state.framePhotos[slot]) ? state.framePhotos[slot] : null;
+      const imgEl = document.getElementById('frame-photo-wall');
+      const defEl = document.getElementById('frame-default-wall');
+      const dataUrl = state.framePhotos && isSafeDataImage(state.framePhotos.wall) ? state.framePhotos.wall : null;
+      if (imgEl && defEl) {
         if (dataUrl) {
           imgEl.setAttribute('href', dataUrl);
           imgEl.setAttributeNS('http://www.w3.org/1999/xlink', 'xlink:href', dataUrl);
@@ -6291,18 +6484,14 @@
           imgEl.style.display = 'none';
           defEl.style.display = 'block';
         }
-      });
+      }
       refreshPhotoPanelUI();
     }
 
     function refreshPhotoPanelUI() {
-      const slotName = activePhotoSlot === 'wall' ? '左牆木框掛畫' : '壁爐木框相框';
-      photoPanelHeading.textContent = slotName;
-      document.querySelectorAll('[data-photo-slot]').forEach(btn => {
-        btn.classList.toggle('active', btn.dataset.photoSlot === activePhotoSlot);
-      });
-      const currentUrl = state.framePhotos && isSafeDataImage(state.framePhotos[activePhotoSlot])
-        ? state.framePhotos[activePhotoSlot]
+      photoPanelHeading.textContent = '左牆木框掛畫';
+      const currentUrl = state.framePhotos && isSafeDataImage(state.framePhotos.wall)
+        ? state.framePhotos.wall
         : null;
       if (currentUrl) {
         photoPreviewImg.src = currentUrl;
@@ -6353,8 +6542,7 @@
       });
     }
 
-    function openPhotoFrameEditor(slot) {
-      activePhotoSlot = slot === 'mantel' ? 'mantel' : 'wall';
+    function openPhotoFrameEditor() {
       photoMsg.textContent = '照片會自動壓縮並只保存在此裝置瀏覽器中';
       refreshPhotoPanelUI();
       openPanel('photo');
@@ -6430,22 +6618,10 @@
       applySceneAtmosphere();
     });
 
-    // Clickable Wooden Picture Frames (Left Wall & Fireplace Mantelpiece)
+    // Clickable Left Wall Wooden Picture Frame
     document.getElementById('bunny-painting').addEventListener('click', e => {
       e.stopPropagation();
-      openPhotoFrameEditor('wall');
-    });
-    document.getElementById('mantel-portrait-frame').addEventListener('click', e => {
-      e.stopPropagation();
-      openPhotoFrameEditor('mantel');
-    });
-
-    document.querySelectorAll('[data-photo-slot]').forEach(btn => {
-      btn.addEventListener('click', () => {
-        activePhotoSlot = btn.dataset.photoSlot === 'mantel' ? 'mantel' : 'wall';
-        photoMsg.textContent = '照片會自動壓縮並只保存在此裝置瀏覽器中';
-        refreshPhotoPanelUI();
-      });
+      openPhotoFrameEditor();
     });
 
     photoUploadBtn.addEventListener('click', () => {
@@ -6459,7 +6635,7 @@
       photoMsg.textContent = '正在將照片放進木框裡…';
       try {
         const dataUrl = await compressPhotoFile(file, 480);
-        state.framePhotos[activePhotoSlot] = dataUrl;
+        state.framePhotos.wall = dataUrl;
         const saved = saveState();
         applyFramePhotos();
         photoMsg.textContent = saved
@@ -6471,7 +6647,7 @@
     });
 
     photoResetBtn.addEventListener('click', () => {
-      state.framePhotos[activePhotoSlot] = null;
+      state.framePhotos.wall = null;
       saveState();
       applyFramePhotos();
       photoMsg.textContent = '已恢復原本的兔兔插畫';
