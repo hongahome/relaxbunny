@@ -1102,6 +1102,181 @@
       margin-top: 6px;
     }
 
+    /* Spotify Premium OAuth + iPad Connect Player */
+    .sp-account-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 8px 10px;
+      background: rgba(34, 24, 16, 0.92);
+      border-bottom: 1px solid rgba(235, 208, 150, 0.16);
+      font-size: 11px;
+      color: var(--glass-text);
+    }
+    .sp-account-status {
+      min-width: 0;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+      color: var(--glass-muted);
+    }
+    .sp-account-status strong {
+      color: #a9e5bb;
+      font-weight: 600;
+    }
+    .sp-connect-btn {
+      flex-shrink: 0;
+      border: 1px solid rgba(114, 214, 150, 0.42);
+      background: linear-gradient(180deg, #2d7a4c, #1f5c38);
+      color: #eefcf2;
+      font-size: 11px;
+      font-weight: 600;
+      padding: 5px 10px;
+      border-radius: 8px;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: filter 0.18s ease, transform 0.15s ease;
+    }
+    .sp-connect-btn:hover {
+      filter: brightness(1.1);
+    }
+    .sp-connect-btn.subtle {
+      background: rgba(255, 240, 215, 0.08);
+      border-color: rgba(235, 208, 150, 0.24);
+      color: var(--glass-muted);
+      font-weight: 500;
+    }
+    #spotify-embed-box {
+      position: relative;
+    }
+    #spotify-premium-box {
+      padding: 10px;
+      display: none;
+      flex-direction: column;
+      gap: 8px;
+      background: linear-gradient(180deg, rgba(28, 20, 14, 0.96), rgba(20, 13, 9, 0.98));
+    }
+    .sp-now-row {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .sp-cover-wrap {
+      width: 46px;
+      height: 46px;
+      border-radius: 8px;
+      overflow: hidden;
+      flex-shrink: 0;
+      background: rgba(255, 240, 214, 0.08);
+      border: 1px solid rgba(235, 208, 150, 0.22);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--gold);
+      font-size: 18px;
+    }
+    .sp-cover-wrap img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: none;
+    }
+    .sp-track-meta {
+      min-width: 0;
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+    .sp-track-title {
+      font-size: 12.5px;
+      font-weight: 600;
+      color: var(--glass-text);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .sp-track-artist {
+      font-size: 11px;
+      color: var(--glass-muted);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .sp-controls-row {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .sp-ctrl-btn {
+      flex: 1;
+      height: 30px;
+      border-radius: 8px;
+      border: 1px solid rgba(235, 208, 150, 0.24);
+      background: rgba(255, 242, 220, 0.08);
+      color: var(--glass-text);
+      font-size: 11.5px;
+      font-weight: 500;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      text-decoration: none;
+      transition: background 0.16s ease;
+    }
+    .sp-ctrl-btn:hover {
+      background: rgba(255, 242, 220, 0.16);
+    }
+    .sp-ctrl-btn.primary {
+      flex: 1.5;
+      background: linear-gradient(180deg, rgba(45, 122, 76, 0.92), rgba(31, 92, 56, 0.95));
+      border-color: rgba(114, 214, 150, 0.42);
+      color: #eefcf2;
+      font-weight: 600;
+    }
+    .sp-device-row {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .sp-device-select {
+      flex: 1;
+      min-width: 0;
+      height: 28px;
+      border-radius: 7px;
+      border: 1px solid rgba(235, 208, 150, 0.22);
+      background: rgba(14, 9, 6, 0.72);
+      color: var(--glass-text);
+      font-size: 11px;
+      padding: 0 8px;
+      outline: none;
+    }
+    .sp-icon-btn {
+      width: 28px;
+      height: 28px;
+      flex-shrink: 0;
+      border-radius: 7px;
+      border: 1px solid rgba(235, 208, 150, 0.22);
+      background: rgba(255, 242, 220, 0.08);
+      color: var(--glass-text);
+      font-size: 13px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .sp-icon-btn:hover {
+      background: rgba(255, 242, 220, 0.16);
+    }
+    .sp-open-link {
+      font-size: 10.5px;
+      color: #a9e5bb;
+      text-decoration: underline;
+      cursor: pointer;
+      align-self: flex-end;
+    }
+
     /* Mindful Tea Breathing 4-4-6 Overlay */
     #breathing-overlay {
       position: absolute;
@@ -2772,6 +2947,92 @@
           </g>
         </g>
 
+        <!-- ==================== 6B. FOREGROUND RIGHT CRT TV STATION (ALWAYS IN FRONT OF BUNNY) ==================== -->
+        <g id="layer-foreground-tv" stroke="#3d281c" stroke-linejoin="round" stroke-linecap="round">
+          <!-- Compact Rounded Cozy Storybook Retro CRT TV & Petite Oak Low Stand facing gently toward Sofa -->
+          <g id="tv-station-group">
+            <!-- Soft rounded ground shadow cleanly clear of Persian rug right edge -->
+            <ellipse cx="1346" cy="908" rx="126" ry="18" transform="rotate(3 1346 908)" fill="#24130a" opacity="0.32" stroke="none" />
+
+            <!-- Petite Rounded Low Oak TV Stand with Tapered Country Legs -->
+            <!-- Tapered Wooden Legs -->
+            <path d="M1238,874 L1252,875 L1246,906 Q1242,911 1236,906 Z" fill="#522f1b" stroke-width="2.2" />
+            <path d="M1398,885 L1412,886 L1410,916 Q1405,921 1399,916 Z" fill="#522f1b" stroke-width="2.2" />
+            <path d="M1444,864 L1456,863 L1458,892 Q1453,897 1447,892 Z" fill="#432514" stroke-width="2.2" />
+
+            <!-- Soft Right Side Panel receding gently back-right -->
+            <path d="M1422,786 L1462,768 Q1468,767 1468,776 L1468,864 Q1468,872 1460,876 L1422,894 Z" fill="#633a21" stroke-width="2.4" />
+            <!-- Front Rounded Cabinet Face (gentle 4deg storybook tilt) -->
+            <path d="M1232,772 L1416,785 Q1424,786 1424,795 L1424,884 Q1424,893 1414,892 L1232,879 Q1222,878 1222,868 L1222,781 Q1222,771 1232,772 Z" fill="url(#wood-furniture)" stroke-width="2.5" />
+            <!-- Softly Rounded Top Oak Slab -->
+            <path d="M1218,768 Q1218,762 1228,762 L1272,748 Q1282,746 1294,747 L1464,760 Q1472,761 1472,768 L1424,788 Q1416,791 1406,790 L1224,777 Q1218,776 1218,768 Z" fill="#ae794c" stroke-width="2.5" />
+            <path d="M1218,770 L1418,784 L1418,793 L1218,779 Z" fill="#865331" stroke-width="2" />
+
+            <!-- Compact Vintage VCR Shelf -->
+            <path d="M1234,792 L1410,804 L1410,836 L1234,824 Z" fill="#3a2214" stroke-width="1.8" />
+            <path d="M1244,799 L1400,810 L1400,830 L1244,819 Z" fill="#413c39" stroke-width="1.8" />
+            <path d="M1254,805 L1318,809 L1318,817 L1254,813 Z" fill="#1e1b1a" stroke-width="1.3" />
+            <path d="M1328,810 L1360,812 L1360,820 L1328,818 Z" fill="#18261f" stroke-width="1.3" />
+            <circle cx="1384" cy="819" r="3.4" fill="#d1624e" stroke-width="1.1" />
+            <!-- Cozy Rounded Lower Drawers -->
+            <path d="M1234,834 L1318,840 L1318,876 L1234,870 Z" fill="#825131" stroke-width="1.8" />
+            <circle cx="1276" cy="856" r="4" fill="url(#brass-grad)" stroke-width="1.4" />
+            <path d="M1324,840 L1410,846 L1410,882 L1324,876 Z" fill="#825131" stroke-width="1.8" />
+            <circle cx="1367" cy="862" r="4" fill="url(#brass-grad)" stroke-width="1.4" />
+
+            <!-- Cute Compact Rounded Retro Storybook CRT Television (click opens YouTube settings + hops bunny) -->
+            <g id="interactive-tv" class="hotspot" role="button" tabindex="0" aria-label="圓潤小巧復古電視，點擊開啟 YouTube 設定">
+              <!-- Petite Brass Rabbit-Ear V-Antenna -->
+              <g stroke="#5e3e26" stroke-width="2.2" fill="none">
+                <ellipse cx="1306" cy="623" rx="10" ry="4" fill="#7d5232" stroke="#3d281c" stroke-width="1.8" />
+                <line x1="1303" y1="621" x2="1282" y2="594" />
+                <line x1="1309" y1="621" x2="1332" y2="592" />
+              </g>
+              <circle cx="1281" cy="593" r="3.5" fill="url(#brass-grad)" stroke-width="1.5" />
+              <circle cx="1333" cy="591" r="3.5" fill="url(#brass-grad)" stroke-width="1.5" />
+
+              <!-- Stubby Rounded Walnut TV Feet -->
+              <ellipse cx="1268" cy="770" rx="12" ry="5" fill="#4d2c19" stroke-width="2" />
+              <ellipse cx="1384" cy="778" rx="12" ry="5" fill="#4d2c19" stroke-width="2" />
+
+              <!-- Soft Pillowed Back-Right Walnut Shell (compact cozy depth, no harsh prism) -->
+              <path d="M1412,644 L1444,630 Q1458,628 1458,648 L1458,744 Q1458,760 1442,766 L1410,777 Z" fill="#6b4026" stroke-width="2.6" />
+              <!-- Soft Top Curved Walnut Hood -->
+              <path d="M1248,630 Q1272,620 1304,619 L1440,628 Q1454,629 1446,635 L1412,646 Q1330,634 1248,630 Z" fill="#b37c4e" stroke-width="2.6" />
+
+              <!-- Plump Rounded Front Walnut Television Frame (exact 4deg slope matching CSS skewY(4deg)) -->
+              <path d="M1250,630 Q1330,633 1408,641 Q1424,644 1424,662 L1424,760 Q1424,777 1406,777 Q1328,774 1250,766 Q1234,763 1234,746 L1234,648 Q1234,630 1250,630 Z" fill="url(#crt-casing)" stroke-width="2.8" />
+              <!-- Warm Vintage Cream Inner Bezel Trim (storybook coziness!) -->
+              <path d="M1254,639 Q1322,642 1384,648 Q1394,650 1394,662 L1394,756 Q1394,766 1383,766 Q1320,763 1254,757 Q1244,755 1244,744 L1244,651 Q1244,639 1254,639 Z" fill="#e8d6b8" stroke-width="2.1" />
+              <!-- Recessed Dark CRT Opening matching #crt-screen-mount (1254,646)->(1386,655.2)->(1386,761.2)->(1254,752) -->
+              <path d="M1259,646 L1381,655 Q1387,656 1387,663 L1387,754 Q1387,761 1381,761 L1259,752 Q1253,751 1253,744 L1253,653 Q1253,646 1259,646 Z" fill="#18201c" stroke="#3d281c" stroke-width="2" />
+
+              <!-- Compact Vintage Right Control Cheek: Cream Dials, Mini Speaker & Power LED -->
+              <circle cx="1408" cy="672" r="7.5" fill="#f0dec0" stroke-width="1.8" />
+              <line x1="1408" y1="666" x2="1408" y2="678" stroke="#523522" stroke-width="2" />
+              <circle cx="1408" cy="696" r="6.5" fill="#e2ca9e" stroke-width="1.8" />
+              <line x1="1404" y1="696" x2="1412" y2="696" stroke="#523522" stroke-width="1.8" />
+              <g stroke="#341e12" stroke-width="1.8">
+                <line x1="1401" y1="718" x2="1415" y2="719" />
+                <line x1="1401" y1="726" x2="1415" y2="727" />
+                <line x1="1401" y1="734" x2="1415" y2="735" />
+              </g>
+              <circle id="tv-power-led" cx="1408" cy="751" r="3.2" fill="#92e39a" stroke-width="1.2" />
+            </g>
+
+            <!-- Glowing Mini Wooden Cottage Model #2 Perched Snugly on Top of Cozy CRT TV -->
+            <g id="mini-cottage-2" transform="translate(1352, 568) scale(0.84)">
+              <circle class="light-glow" cx="38" cy="46" r="48" fill="url(#glow-amber-soft)" stroke="none" />
+              <rect x="14" y="10" width="10" height="22" fill="#7d4a30" stroke-width="2" />
+              <rect x="10" y="34" width="56" height="38" rx="2" fill="#b88252" stroke-width="2.2" />
+              <polygon points="3,37 38,9 73,37" fill="#7a432a" stroke-width="2.4" />
+              <path d="M31,72 L31,53 Q38,46 45,53 L45,72 Z" fill="#61371f" stroke-width="1.8" />
+              <rect class="mini-window-glow" x="15" y="45" width="11" height="12" rx="2" fill="#ffd479" stroke-width="1.5" />
+              <rect class="mini-window-glow" x="50" y="45" width="11" height="12" rx="2" fill="#ffd479" stroke-width="1.5" />
+            </g>
+          </g>
+        </g>
+
         <!-- ==================== 7. FULL-ROOM ATMOSPHERIC LIGHTING TINT ==================== -->
         <rect id="room-ambient-tint" x="0" y="0" width="1600" height="1000" fill="#24162c" opacity="0.22" style="mix-blend-mode:multiply;" />
         <rect id="room-warm-wash" class="light-glow" x="0" y="0" width="1600" height="1000" fill="#ffb852" opacity="0.1" style="mix-blend-mode:screen;" />
@@ -3049,16 +3310,49 @@
           </div>
         </div>
 
-        <!-- Active Spotify Embed Player (unloaded cleanly on tonearm lift to guarantee silence) -->
+        <!-- Active Spotify Player (Premium OAuth SDK + iPad Connect, with Embed Fallback) -->
         <div id="spotify-embed-wrap" style="display:none;">
-          <iframe
-            id="spotify-frame"
-            title="Spotify 音樂播放器"
-            allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture"
-          ></iframe>
-          <div id="spotify-stopped-cover" class="player-idle-cover">
-            <strong>唱針已抬起・Spotify 已停止</strong>
-            <span>點擊上方「放下唱針・開始播放」重新載入播放器</span>
+          <div id="spotify-account-bar" class="sp-account-bar">
+            <span id="spotify-account-status" class="sp-account-status">連接 Spotify 會員可享完整播放（支援 iPad）</span>
+            <button id="btn-spotify-connect" class="sp-connect-btn" type="button">連接 Spotify 會員</button>
+            <button id="btn-spotify-disconnect" class="sp-connect-btn subtle" type="button" style="display:none;">登出</button>
+          </div>
+
+          <div id="spotify-premium-box">
+            <div class="sp-now-row">
+              <div class="sp-cover-wrap">
+                <span id="sp-cover-fallback">♪</span>
+                <img id="sp-cover-img" alt="專輯封面" />
+              </div>
+              <div class="sp-track-meta">
+                <div id="sp-track-title" class="sp-track-title">準備播放 Spotify 會員完整歌單</div>
+                <div id="sp-track-artist" class="sp-track-artist">點上方「放下唱針」或下方播放鍵開始</div>
+              </div>
+            </div>
+            <div class="sp-controls-row">
+              <button id="sp-btn-prev" class="sp-ctrl-btn" type="button" aria-label="上一首">⏮</button>
+              <button id="sp-btn-toggle" class="sp-ctrl-btn primary" type="button">播放</button>
+              <button id="sp-btn-next" class="sp-ctrl-btn" type="button" aria-label="下一首">⏭</button>
+            </div>
+            <div class="sp-device-row">
+              <select id="sp-device-select" class="sp-device-select" aria-label="選擇 Spotify 播放裝置">
+                <option value="">正在偵測本網頁與 iPad Spotify 裝置…</option>
+              </select>
+              <button id="sp-btn-refresh-dev" class="sp-icon-btn" type="button" title="重新掃描 Spotify 裝置" aria-label="重新掃描裝置">↻</button>
+            </div>
+            <a id="sp-btn-open-app" class="sp-open-link" href="https://open.spotify.com" target="_blank" rel="noopener noreferrer">在 Spotify App 開啟目前歌單 ↗</a>
+          </div>
+
+          <div id="spotify-embed-box">
+            <iframe
+              id="spotify-frame"
+              title="Spotify 音樂播放器"
+              allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture"
+            ></iframe>
+            <div id="spotify-stopped-cover" class="player-idle-cover">
+              <strong>唱針已抬起・Spotify 已停止</strong>
+              <span>點擊上方「放下唱針・開始播放」重新載入播放器</span>
+            </div>
           </div>
         </div>
         <div id="vinyl-mode-note" class="vinyl-hint-note"></div>
@@ -3298,6 +3592,22 @@
     const vinylYtFrame = document.getElementById('vinyl-yt-frame');
     const vinylYtIdle = document.getElementById('vinyl-yt-idle');
     const spotifyEmbedWrap = document.getElementById('spotify-embed-wrap');
+    const spotifyAccountBar = document.getElementById('spotify-account-bar');
+    const spotifyAccountStatus = document.getElementById('spotify-account-status');
+    const btnSpotifyConnect = document.getElementById('btn-spotify-connect');
+    const btnSpotifyDisconnect = document.getElementById('btn-spotify-disconnect');
+    const spotifyPremiumBox = document.getElementById('spotify-premium-box');
+    const spotifyEmbedBox = document.getElementById('spotify-embed-box');
+    const spCoverImg = document.getElementById('sp-cover-img');
+    const spCoverFallback = document.getElementById('sp-cover-fallback');
+    const spTrackTitle = document.getElementById('sp-track-title');
+    const spTrackArtist = document.getElementById('sp-track-artist');
+    const spBtnPrev = document.getElementById('sp-btn-prev');
+    const spBtnToggle = document.getElementById('sp-btn-toggle');
+    const spBtnNext = document.getElementById('sp-btn-next');
+    const spDeviceSelect = document.getElementById('sp-device-select');
+    const spBtnRefreshDev = document.getElementById('sp-btn-refresh-dev');
+    const spBtnOpenApp = document.getElementById('sp-btn-open-app');
     const spotifyFrame = document.getElementById('spotify-frame');
     const spotifyStoppedCover = document.getElementById('spotify-stopped-cover');
     const vinylModeNote = document.getElementById('vinyl-mode-note');
@@ -4464,7 +4774,476 @@
       });
     }
 
-    /* ==================== 9. MULTI-DISC VINYL CRATE (YOUTUBE MUSIC + SPOTIFY HARD-STOP) ==================== */
+    /* ==================== 9. MULTI-DISC VINYL CRATE (YOUTUBE MUSIC + SPOTIFY PREMIUM OAUTH & IPAD CONNECT) ==================== */
+    // Memory-only Spotify session state (never stored in localStorage)
+    const spotifyState = {
+      backendAvailable: false,
+      configured: false,
+      connected: false,
+      redirectUri: '',
+      pendingAuthUrl: '',
+      sessionToken: '',
+      user: null,
+      sdkLoaded: false,
+      sdkReady: false,
+      sdkPlayer: null,
+      sdkDeviceId: '',
+      devices: [],
+      selectedDeviceId: '',
+      isPlaying: false,
+      activeUri: '',
+      pollTimer: null
+    };
+
+    function isSpotifyPremiumActive() {
+      return Boolean(spotifyState.connected && spotifyState.user && spotifyState.user.isPremium);
+    }
+
+    function spotifyApiHeaders(hasJsonBody = false) {
+      const headers = { 'X-Requested-With': 'XMLHttpRequest' };
+      if (spotifyState.sessionToken) {
+        headers.Authorization = 'Bearer ' + spotifyState.sessionToken;
+      }
+      if (hasJsonBody) {
+        headers['Content-Type'] = 'application/json';
+      }
+      return headers;
+    }
+
+    function parseSpotifyResource(raw) {
+      const str = (raw || '').trim();
+      if (!str) return null;
+      const uriMatch = str.match(/^spotify:(playlist|album|track|episode|show):([A-Za-z0-9]+)$/i);
+      if (uriMatch) {
+        const type = uriMatch[1].toLowerCase();
+        const id = uriMatch[2];
+        return {
+          type,
+          id,
+          uri: `spotify:${type}:${id}`,
+          webUrl: `https://open.spotify.com/${type}/${id}`,
+          embedUrl: `https://open.spotify.com/embed/${type}/${id}?utm_source=generator&theme=0`
+        };
+      }
+      const m = str.match(/open\.spotify\.com\/(?:intl-[a-z-]+\/)?(?:embed\/)?(playlist|album|track|episode|show)\/([A-Za-z0-9]+)/i);
+      if (!m) return null;
+      const type = m[1].toLowerCase();
+      const id = m[2];
+      return {
+        type,
+        id,
+        uri: `spotify:${type}:${id}`,
+        webUrl: `https://open.spotify.com/${type}/${id}`,
+        embedUrl: `https://open.spotify.com/embed/${type}/${id}?utm_source=generator&theme=0`
+      };
+    }
+
+    function parseSpotifyEmbedUrl(raw) {
+      const res = parseSpotifyResource(raw);
+      return res ? res.embedUrl : null;
+    }
+
+    function getRecordSpotifyResource(rec) {
+      if (!rec || rec.sourceType !== 'spotify') return null;
+      return parseSpotifyResource(rec.spotifyUri || rec.spotifyEmbed || '');
+    }
+
+    function unlockSpotifyAudioForIpad() {
+      if (spotifyState.sdkPlayer && typeof spotifyState.sdkPlayer.activateElement === 'function') {
+        try {
+          spotifyState.sdkPlayer.activateElement().catch(() => {});
+        } catch {
+          // ignore WebKit gesture errors
+        }
+      }
+    }
+
+    function updateSpotifyTrackDisplay(track) {
+      if (track && track.name) {
+        spTrackTitle.textContent = track.name;
+        spTrackArtist.textContent = track.artists || 'Spotify Premium';
+        if (track.cover && /^https:\/\//i.test(track.cover)) {
+          spCoverImg.src = track.cover;
+          spCoverImg.style.display = 'block';
+          spCoverFallback.style.display = 'none';
+        } else {
+          spCoverImg.style.display = 'none';
+          spCoverFallback.style.display = 'inline';
+        }
+      } else {
+        const rec = getActiveVinylRecord();
+        spTrackTitle.textContent = rec && rec.sourceType === 'spotify' ? rec.title : '準備播放 Spotify 會員完整歌單';
+        spTrackArtist.textContent = spotifyState.sdkReady
+          ? '本網頁唱盤已就緒，點「播放」開始完整收聽'
+          : '可選本網頁或 iPad 的 Spotify App 作為播放裝置';
+        spCoverImg.style.display = 'none';
+        spCoverFallback.style.display = 'inline';
+      }
+      spBtnToggle.textContent = spotifyState.isPlaying ? '暫停' : '播放';
+    }
+
+    function renderSpotifyDeviceOptions() {
+      spDeviceSelect.innerHTML = '';
+      const combined = [];
+      if (spotifyState.sdkDeviceId) {
+        combined.push({
+          id: spotifyState.sdkDeviceId,
+          name: '月光兔兔黑膠唱盤（本網頁）',
+          isSdk: true
+        });
+      }
+      spotifyState.devices.forEach(d => {
+        if (!d || !d.id || d.id === spotifyState.sdkDeviceId) return;
+        const suffix = d.is_active ? '・使用中' : '';
+        combined.push({
+          id: d.id,
+          name: `${d.name || 'Spotify 裝置'}（${d.type || 'App'}${suffix}）`,
+          isSdk: false,
+          isActive: Boolean(d.is_active)
+        });
+      });
+
+      if (combined.length === 0) {
+        const opt = document.createElement('option');
+        opt.value = '';
+        opt.textContent = '尚未偵測到裝置（請在 iPad 先開一下 Spotify App 再點 ↻）';
+        spDeviceSelect.appendChild(opt);
+        spotifyState.selectedDeviceId = '';
+        return;
+      }
+
+      if (!combined.some(d => d.id === spotifyState.selectedDeviceId)) {
+        const activeExternal = combined.find(d => d.isActive);
+        spotifyState.selectedDeviceId = (activeExternal && activeExternal.id) || combined[0].id;
+      }
+
+      combined.forEach(d => {
+        const opt = document.createElement('option');
+        opt.value = d.id;
+        opt.textContent = d.name;
+        spDeviceSelect.appendChild(opt);
+      });
+      spDeviceSelect.value = spotifyState.selectedDeviceId;
+    }
+
+    async function refreshSpotifyDevices() {
+      if (!isSpotifyPremiumActive()) return;
+      try {
+        const resp = await fetch('/api/spotify/devices', {
+          credentials: 'include',
+          headers: spotifyApiHeaders(false)
+        });
+        if (!resp.ok) return;
+        const data = await resp.json();
+        spotifyState.devices = Array.isArray(data.devices) ? data.devices : [];
+        renderSpotifyDeviceOptions();
+      } catch {
+        // ignore transient network errors
+      }
+    }
+
+    async function pollSpotifyConnectState() {
+      if (!isSpotifyPremiumActive()) return;
+      const rec = getActiveVinylRecord();
+      if (!rec || rec.sourceType !== 'spotify') return;
+      try {
+        const resp = await fetch('/api/spotify/state', {
+          credentials: 'include',
+          headers: spotifyApiHeaders(false)
+        });
+        if (!resp.ok) return;
+        const data = await resp.json();
+        if (data && data.active) {
+          spotifyState.isPlaying = Boolean(data.isPlaying);
+          manualVinylPlay = spotifyState.isPlaying;
+          updateSpotifyTrackDisplay(data.track);
+          applyVinylVisualState();
+        }
+      } catch {
+        // ignore polling hiccups
+      }
+    }
+
+    async function fetchFreshSpotifyAccessToken() {
+      const resp = await fetch('/api/spotify/token', {
+        credentials: 'include',
+        headers: spotifyApiHeaders(false)
+      });
+      if (!resp.ok) return null;
+      const data = await resp.json();
+      return data && data.accessToken ? data.accessToken : null;
+    }
+
+    function initSpotifyWebPlaybackSdk() {
+      if (!isSpotifyPremiumActive() || spotifyState.sdkPlayer) return;
+
+      const bootPlayer = () => {
+        if (!window.Spotify || !window.Spotify.Player || spotifyState.sdkPlayer) return;
+        const player = new window.Spotify.Player({
+          name: '月光兔兔黑膠唱盤',
+          getOAuthToken: cb => {
+            fetchFreshSpotifyAccessToken()
+              .then(token => { if (token) cb(token); })
+              .catch(() => {});
+          },
+          volume: 0.78
+        });
+
+        player.addListener('ready', ({ device_id }) => {
+          spotifyState.sdkReady = true;
+          spotifyState.sdkDeviceId = device_id;
+          if (!spotifyState.selectedDeviceId) {
+            spotifyState.selectedDeviceId = device_id;
+          }
+          renderSpotifyDeviceOptions();
+          updateSpotifyTrackDisplay(null);
+          refreshSpotifyDevices();
+        });
+
+        player.addListener('not_ready', () => {
+          spotifyState.sdkReady = false;
+        });
+
+        player.addListener('initialization_error', () => {
+          // On iPadOS builds where browser EME is restricted, gracefully fall back to Spotify Connect App device
+          spotifyState.sdkReady = false;
+          spotifyState.sdkDeviceId = '';
+          refreshSpotifyDevices();
+        });
+
+        player.addListener('playback_error', () => {
+          vinylMsg.textContent = '若 iPad 瀏覽器阻擋直接播放，請在上方切換成 iPad 的 Spotify App 裝置即可完整播放！';
+        });
+
+        player.addListener('player_state_changed', st => {
+          if (!st) return;
+          const rec = getActiveVinylRecord();
+          if (!rec || rec.sourceType !== 'spotify') return;
+          spotifyState.isPlaying = !st.paused;
+          manualVinylPlay = !st.paused;
+          const cur = st.track_window && st.track_window.current_track;
+          if (cur) {
+            updateSpotifyTrackDisplay({
+              name: cur.name,
+              artists: Array.isArray(cur.artists) ? cur.artists.map(a => a.name).join(', ') : '',
+              cover: cur.album && cur.album.images && cur.album.images[0] ? cur.album.images[0].url : ''
+            });
+          }
+          applyVinylVisualState();
+        });
+
+        player.connect();
+        spotifyState.sdkPlayer = player;
+      };
+
+      if (window.Spotify && window.Spotify.Player) {
+        bootPlayer();
+        return;
+      }
+
+      if (!spotifyState.sdkLoaded) {
+        spotifyState.sdkLoaded = true;
+        window.onSpotifyWebPlaybackSDKReady = bootPlayer;
+        const script = document.createElement('script');
+        script.src = 'https://sdk.scdn.co/spotify-player.js';
+        script.async = true;
+        document.body.appendChild(script);
+      }
+    }
+
+    async function prefetchSpotifyAuthUrl() {
+      if (!spotifyState.configured || spotifyState.connected) {
+        spotifyState.pendingAuthUrl = '';
+        return;
+      }
+      try {
+        const resp = await fetch('/api/spotify/auth-url', { cache: 'no-store' });
+        if (!resp.ok) return;
+        const data = await resp.json();
+        if (data && data.url) {
+          spotifyState.pendingAuthUrl = data.url;
+        }
+      } catch {
+        // ignore
+      }
+    }
+
+    function updateSpotifyAccountBarUI() {
+      if (!spotifyState.backendAvailable) {
+        spotifyAccountBar.style.display = 'none';
+        return;
+      }
+      spotifyAccountBar.style.display = 'flex';
+      if (spotifyState.connected && spotifyState.user) {
+        spotifyAccountStatus.textContent = '';
+        const strong = document.createElement('strong');
+        strong.textContent = `✓ ${spotifyState.user.displayName}`;
+        const suffix = document.createTextNode(spotifyState.user.isPremium ? '（Premium 完整播放）' : '（Free 帳號・僅限試聽）');
+        spotifyAccountStatus.appendChild(strong);
+        spotifyAccountStatus.appendChild(suffix);
+        btnSpotifyConnect.style.display = 'none';
+        btnSpotifyDisconnect.style.display = 'inline-flex';
+      } else if (spotifyState.configured) {
+        spotifyAccountStatus.textContent = '連接 Spotify 會員可享完整播放（支援 iPad）';
+        btnSpotifyConnect.textContent = '連接 Spotify 會員';
+        btnSpotifyConnect.style.display = 'inline-flex';
+        btnSpotifyDisconnect.style.display = 'none';
+      } else {
+        spotifyAccountStatus.textContent = '尚未設定 Spotify Client ID（請至 Secrets 設定）';
+        btnSpotifyConnect.textContent = '連接 Spotify 會員';
+        btnSpotifyConnect.style.display = 'inline-flex';
+        btnSpotifyDisconnect.style.display = 'none';
+      }
+    }
+
+    async function checkSpotifyStatus() {
+      if (window.location && window.location.protocol === 'file:') {
+        spotifyState.backendAvailable = false;
+        updateSpotifyAccountBarUI();
+        return;
+      }
+      try {
+        const resp = await fetch('/api/spotify/status', {
+          credentials: 'include',
+          headers: spotifyApiHeaders(false),
+          cache: 'no-store'
+        });
+        if (!resp.ok) {
+          spotifyState.backendAvailable = false;
+          updateSpotifyAccountBarUI();
+          return;
+        }
+        const data = await resp.json();
+        spotifyState.backendAvailable = true;
+        spotifyState.configured = Boolean(data.configured);
+        spotifyState.connected = Boolean(data.connected);
+        spotifyState.redirectUri = data.redirectUri || '';
+        spotifyState.user = data.user || null;
+
+        updateSpotifyAccountBarUI();
+        if (isSpotifyPremiumActive()) {
+          initSpotifyWebPlaybackSdk();
+          await refreshSpotifyDevices();
+          if (!spotifyState.pollTimer) {
+            spotifyState.pollTimer = setInterval(pollSpotifyConnectState, 5000);
+          }
+        } else if (spotifyState.configured) {
+          prefetchSpotifyAuthUrl();
+        }
+        syncVinylPlayers(false);
+      } catch {
+        spotifyState.backendAvailable = false;
+        updateSpotifyAccountBarUI();
+      }
+    }
+
+    async function startSpotifyPremiumPlayback(rec, resumeOnly = false) {
+      if (!isSpotifyPremiumActive()) return false;
+      const res = getRecordSpotifyResource(rec);
+      if (!res) return false;
+
+      unlockSpotifyAudioForIpad();
+      let deviceId = spotifyState.selectedDeviceId || spotifyState.sdkDeviceId || '';
+      if (!deviceId) {
+        await refreshSpotifyDevices();
+        deviceId = spotifyState.selectedDeviceId || spotifyState.sdkDeviceId || '';
+      }
+
+      try {
+        const resp = await fetch('/api/spotify/play', {
+          method: 'POST',
+          credentials: 'include',
+          headers: spotifyApiHeaders(true),
+          body: JSON.stringify({
+            uri: res.uri,
+            deviceId: deviceId || undefined,
+            resumeOnly: Boolean(resumeOnly && spotifyState.activeUri === res.uri)
+          })
+        });
+
+        if (resp.ok) {
+          spotifyState.isPlaying = true;
+          spotifyState.activeUri = res.uri;
+          manualVinylPlay = true;
+          vinylMsg.textContent = `正在以 Spotify 會員完整播放「${rec.title}」`;
+          applyVinylVisualState();
+          setTimeout(pollSpotifyConnectState, 900);
+          return true;
+        }
+
+        const errData = await resp.json().catch(() => ({}));
+        if (errData.code === 'NO_ACTIVE_DEVICE') {
+          vinylMsg.textContent = '找不到播放裝置：請在 iPad 先點開 Spotify App 喚醒，再點「↻」重整裝置後按播放！';
+        } else {
+          vinylMsg.textContent = errData.error || 'Spotify 播放尚未啟動，請再點一次播放鍵';
+        }
+        spotifyState.isPlaying = false;
+        manualVinylPlay = false;
+        applyVinylVisualState();
+        return false;
+      } catch {
+        vinylMsg.textContent = '無法連線至 Spotify 播放服務';
+        return false;
+      }
+    }
+
+    async function pauseSpotifyPremiumPlayback() {
+      if (!isSpotifyPremiumActive()) return;
+      spotifyState.isPlaying = false;
+      if (spotifyState.sdkPlayer && spotifyState.selectedDeviceId === spotifyState.sdkDeviceId) {
+        try {
+          await spotifyState.sdkPlayer.pause();
+        } catch {
+          // fall through to API pause
+        }
+      }
+      try {
+        await fetch('/api/spotify/pause', {
+          method: 'POST',
+          credentials: 'include',
+          headers: spotifyApiHeaders(true),
+          body: JSON.stringify({ deviceId: spotifyState.selectedDeviceId || undefined })
+        });
+      } catch {
+        // ignore
+      }
+      updateSpotifyTrackDisplay(null);
+    }
+
+    async function stepSpotifyTrack(direction) {
+      if (!isSpotifyPremiumActive()) return;
+      unlockSpotifyAudioForIpad();
+      const endpoint = direction === 'prev' ? '/api/spotify/previous' : '/api/spotify/next';
+      try {
+        await fetch(endpoint, {
+          method: 'POST',
+          credentials: 'include',
+          headers: spotifyApiHeaders(true),
+          body: JSON.stringify({ deviceId: spotifyState.selectedDeviceId || undefined })
+        });
+        setTimeout(pollSpotifyConnectState, 650);
+      } catch {
+        // ignore
+      }
+    }
+
+    // Listen for Spotify OAuth popup completion
+    window.addEventListener('message', event => {
+      const origin = event.origin || '';
+      const allowed = origin === window.location.origin || origin.endsWith('.run.app') || origin.includes('localhost');
+      if (!allowed || !event.data || typeof event.data !== 'object') return;
+      if (event.data.type === 'SPOTIFY_AUTH_SUCCESS') {
+        if (typeof event.data.sessionToken === 'string' && event.data.sessionToken) {
+          spotifyState.sessionToken = event.data.sessionToken;
+        }
+        vinylMsg.textContent = 'Spotify 會員連接成功！正在啟動完整黑膠唱盤…';
+        checkSpotifyStatus();
+      } else if (event.data.type === 'SPOTIFY_AUTH_ERROR') {
+        vinylMsg.textContent = event.data.message || 'Spotify 連接未完成，請再試一次';
+        prefetchSpotifyAuthUrl();
+      }
+    });
+
     function getAllVinylRecords() {
       return [...DEFAULT_VINYL_RECORDS, ...state.customVinylRecords];
     }
@@ -4488,22 +5267,23 @@
       if (rec) {
         vinylNowDot.style.background = rec.color;
         vinylNowTitle.textContent = rec.title;
-        vinylNowType.textContent = rec.sourceType === 'spotify' ? 'Spotify 嵌入' : 'YouTube 完整播放';
+        if (rec.sourceType === 'spotify') {
+          vinylNowType.textContent = isSpotifyPremiumActive() ? 'Spotify 會員完整播放' : 'Spotify 嵌入';
+        } else {
+          vinylNowType.textContent = 'YouTube 完整播放';
+        }
       }
       if (spinning) {
-        vinylPlayBtn.textContent = rec && rec.sourceType === 'spotify' ? '抬起唱針・停止 Spotify' : '抬起唱針・暫停播放';
+        vinylPlayBtn.textContent = (rec && rec.sourceType === 'spotify' && !isSpotifyPremiumActive())
+          ? '抬起唱針・停止 Spotify'
+          : '抬起唱針・暫停播放';
       } else {
         vinylPlayBtn.textContent = '放下唱針・開始播放';
       }
       vinylPlayBtn.classList.toggle('selected', spinning);
-    }
-
-    function parseSpotifyEmbedUrl(raw) {
-      const str = (raw || '').trim();
-      if (!str) return null;
-      const m = str.match(/open\.spotify\.com\/(?:intl-[a-z-]+\/)?(?:embed\/)?(playlist|album|track|episode|show)\/([A-Za-z0-9]+)/i);
-      if (!m) return null;
-      return `https://open.spotify.com/embed/${m[1].toLowerCase()}/${m[2]}?utm_source=generator&theme=0`;
+      if (spBtnToggle) {
+        spBtnToggle.textContent = spotifyState.isPlaying ? '暫停' : '播放';
+      }
     }
 
     function stopAllVinylAudio() {
@@ -4511,7 +5291,11 @@
       if (vinylYtLoadedUrl) {
         sendYouTubeCommand(vinylYtFrame, 'pauseVideo');
       }
-      // Hard-unload Spotify iframe so audio is 100% guaranteed to stop
+      // Pause real Spotify Premium SDK / Connect if connected
+      if (isSpotifyPremiumActive() && spotifyState.isPlaying) {
+        pauseSpotifyPremiumPlayback();
+      }
+      // Hard-unload Spotify embed iframe so audio is 100% guaranteed to stop
       if (spotifyFrame.src && spotifyFrame.src !== 'about:blank') {
         spotifyFrame.src = 'about:blank';
       }
@@ -4531,21 +5315,53 @@
         }
         vinylYtWrap.style.display = 'none';
         spotifyEmbedWrap.style.display = 'block';
-        vinylModeNote.textContent = 'Spotify 嵌入若受瀏覽器擋 Cookie 僅能試聽 30 秒；抬起唱針會強制停止聲音，建議切換上方 YouTube 唱片享完整播放。';
+        updateSpotifyAccountBarUI();
 
-        if (manualVinylPlay || startPlaying) {
-          spotifyStoppedCover.style.display = 'none';
-          if (spotifyFrame.src !== rec.spotifyEmbed) {
-            spotifyFrame.src = rec.spotifyEmbed;
-          }
-        } else {
+        const spRes = getRecordSpotifyResource(rec);
+        if (spBtnOpenApp && spRes) {
+          spBtnOpenApp.href = spRes.webUrl;
+        }
+
+        if (isSpotifyPremiumActive()) {
+          // Real Spotify Premium SDK + iPad Spotify Connect mode!
           if (spotifyFrame.src && spotifyFrame.src !== 'about:blank') {
             spotifyFrame.src = 'about:blank';
           }
-          spotifyStoppedCover.style.display = 'flex';
+          spotifyEmbedBox.style.display = 'none';
+          spotifyPremiumBox.style.display = 'flex';
+          renderSpotifyDeviceOptions();
+          vinylModeNote.textContent = '已連接 Spotify 會員！iPad 可直接在本網頁播放，或在裝置選單切換成 iPad 的 Spotify App 背景完整播放。';
+
+          if (startPlaying) {
+            startSpotifyPremiumPlayback(rec, false);
+          } else if (!manualVinylPlay && spotifyState.isPlaying) {
+            pauseSpotifyPremiumPlayback();
+          } else {
+            updateSpotifyTrackDisplay(null);
+          }
+        } else {
+          // Unauthenticated Embed fallback
+          spotifyPremiumBox.style.display = 'none';
+          spotifyEmbedBox.style.display = 'block';
+          vinylModeNote.textContent = '未登入直連時，iPad/Safari 內嵌會受限為 30 秒試聽；點上方「連接 Spotify 會員」即可解除試聽限制，或改聽 YouTube 完整唱片。';
+
+          if (manualVinylPlay || startPlaying) {
+            spotifyStoppedCover.style.display = 'none';
+            if (spotifyFrame.src !== rec.spotifyEmbed) {
+              spotifyFrame.src = rec.spotifyEmbed;
+            }
+          } else {
+            if (spotifyFrame.src && spotifyFrame.src !== 'about:blank') {
+              spotifyFrame.src = 'about:blank';
+            }
+            spotifyStoppedCover.style.display = 'flex';
+          }
         }
       } else {
         // YouTube Music Mode (full songs & playlists + real play/pause)
+        if (isSpotifyPremiumActive() && spotifyState.isPlaying) {
+          pauseSpotifyPremiumPlayback();
+        }
         if (spotifyFrame.src && spotifyFrame.src !== 'about:blank') {
           spotifyFrame.src = 'about:blank';
         }
@@ -4585,6 +5401,9 @@
     function selectVinylRecord(recId, autoStart = true) {
       const rec = getAllVinylRecords().find(r => r.id === recId);
       if (!rec) return;
+      if (rec.sourceType === 'spotify' && autoStart) {
+        unlockSpotifyAudioForIpad();
+      }
       const changed = state.activeRecordId !== rec.id;
       state.activeRecordId = rec.id;
       saveState();
@@ -5076,8 +5895,12 @@
       if (e.key === 'Enter') tvCustomAdd.click();
     });
 
-    // Vinyl Crate & Dual Audio (YouTube Music real pause + Spotify hard-stop) Controls
+    // Vinyl Crate & Dual Audio (YouTube Music real pause + Spotify Premium OAuth / Embed) Controls
     vinylPlayBtn.addEventListener('click', () => {
+      const rec = getActiveVinylRecord();
+      if (rec && rec.sourceType === 'spotify') {
+        unlockSpotifyAudioForIpad();
+      }
       if (isVinylSpinning()) {
         manualVinylPlay = false;
         stopAllVinylAudio();
@@ -5090,6 +5913,111 @@
         manualVinylPlay = true;
         syncVinylPlayers(true);
       }
+    });
+
+    // Spotify Premium OAuth Connect / Disconnect & iPad Transport Controls
+    btnSpotifyConnect.addEventListener('click', async () => {
+      if (!spotifyState.configured) {
+        vinylMsg.textContent = '請先在 AI Studio 的 Secrets 設定 SPOTIFY_CLIENT_ID 與 SPOTIFY_CLIENT_SECRET，並將 Callback URL 填入 Spotify Developer 後台。';
+        return;
+      }
+      // Open pre-fetched Spotify OAuth URL synchronously for iPad Safari popup compatibility
+      let authUrl = spotifyState.pendingAuthUrl;
+      if (authUrl) {
+        spotifyState.pendingAuthUrl = '';
+        const popup = window.open(authUrl, 'spotify_oauth', 'width=520,height=720');
+        if (!popup) {
+          if (window.top === window.self) {
+            window.location.href = authUrl;
+          } else {
+            vinylMsg.textContent = '瀏覽器擋住了登入彈窗，請允許此網站開啟彈窗後再點一次。';
+          }
+        }
+        prefetchSpotifyAuthUrl();
+        return;
+      }
+      try {
+        const resp = await fetch('/api/spotify/auth-url', { cache: 'no-store' });
+        const data = await resp.json();
+        if (!resp.ok || !data.url) {
+          vinylMsg.textContent = data.error || '無法取得 Spotify 登入連結';
+          return;
+        }
+        const popup = window.open(data.url, 'spotify_oauth', 'width=520,height=720');
+        if (!popup) {
+          if (window.top === window.self) {
+            window.location.href = data.url;
+          } else {
+            vinylMsg.textContent = '瀏覽器擋住了登入彈窗，請允許彈窗後再點一次「連接 Spotify 會員」。';
+          }
+        }
+      } catch {
+        vinylMsg.textContent = '無法連線至 Spotify 授權服務';
+      }
+    });
+
+    btnSpotifyDisconnect.addEventListener('click', async () => {
+      await pauseSpotifyPremiumPlayback();
+      if (spotifyState.sdkPlayer) {
+        try { spotifyState.sdkPlayer.disconnect(); } catch {}
+        spotifyState.sdkPlayer = null;
+      }
+      if (spotifyState.pollTimer) {
+        clearInterval(spotifyState.pollTimer);
+        spotifyState.pollTimer = null;
+      }
+      try {
+        await fetch('/api/spotify/logout', {
+          method: 'POST',
+          credentials: 'include',
+          headers: spotifyApiHeaders(false)
+        });
+      } catch {}
+      spotifyState.connected = false;
+      spotifyState.user = null;
+      spotifyState.sessionToken = '';
+      spotifyState.sdkReady = false;
+      spotifyState.sdkDeviceId = '';
+      spotifyState.devices = [];
+      spotifyState.selectedDeviceId = '';
+      spotifyState.isPlaying = false;
+      manualVinylPlay = false;
+      vinylMsg.textContent = '已登出 Spotify 會員帳號';
+      updateSpotifyAccountBarUI();
+      prefetchSpotifyAuthUrl();
+      syncVinylPlayers(false);
+    });
+
+    spBtnToggle.addEventListener('click', () => {
+      const rec = getActiveVinylRecord();
+      if (!rec || rec.sourceType !== 'spotify') return;
+      unlockSpotifyAudioForIpad();
+      if (spotifyState.isPlaying) {
+        manualVinylPlay = false;
+        pauseSpotifyPremiumPlayback();
+        applyVinylVisualState();
+      } else {
+        manualVinylPlay = true;
+        startSpotifyPremiumPlayback(rec, true);
+      }
+    });
+    spBtnPrev.addEventListener('click', () => stepSpotifyTrack('prev'));
+    spBtnNext.addEventListener('click', () => stepSpotifyTrack('next'));
+    spDeviceSelect.addEventListener('change', () => {
+      spotifyState.selectedDeviceId = spDeviceSelect.value;
+      if (spotifyState.isPlaying) {
+        const rec = getActiveVinylRecord();
+        if (rec && rec.sourceType === 'spotify') {
+          startSpotifyPremiumPlayback(rec, false);
+        }
+      }
+    });
+    spBtnRefreshDev.addEventListener('click', async () => {
+      vinylMsg.textContent = '正在重新掃描你的 Spotify 裝置…';
+      await refreshSpotifyDevices();
+      vinylMsg.textContent = spotifyState.devices.length > 0 || spotifyState.sdkDeviceId
+        ? '已更新可用播放裝置列表'
+        : '尚未偵測到其他裝置，請在 iPad 先開一下 Spotify App 後再點 ↻';
     });
 
     vinylToggleAddBtn.addEventListener('click', () => {
@@ -5107,21 +6035,22 @@
     vinylAddBtn.addEventListener('click', () => {
       const rawUrl = (vinylNewUrl.value || '').trim();
       const yt = parseYouTubeSource(rawUrl);
-      const sp = parseSpotifyEmbedUrl(rawUrl);
-      if (!yt && !sp) {
+      const spRes = parseSpotifyResource(rawUrl);
+      if (!yt && !spRes) {
         vinylMsg.textContent = '請貼上有效的 YouTube 影片／播放清單 或 Spotify 歌單連結';
         return;
       }
       const customTitle = (vinylNewTitle.value || '').trim() ||
-        (sp ? `自訂 Spotify 唱片 ${state.customVinylRecords.length + 1}` : `自訂黑膠唱片 ${state.customVinylRecords.length + 1}`);
+        (spRes ? `自訂 Spotify 唱片 ${state.customVinylRecords.length + 1}` : `自訂黑膠唱片 ${state.customVinylRecords.length + 1}`);
       const newRec = {
         id: 'rec-custom-' + Date.now().toString(36),
         title: customTitle.slice(0, 22),
         color: selectedNewDiscColor,
-        sourceType: sp ? 'spotify' : 'youtube',
+        sourceType: spRes ? 'spotify' : 'youtube',
         videoId: yt ? yt.videoId : null,
         playlistId: yt ? yt.playlistId : null,
-        spotifyEmbed: sp || null,
+        spotifyEmbed: spRes ? spRes.embedUrl : null,
+        spotifyUri: spRes ? spRes.uri : null,
         builtin: false
       };
       state.customVinylRecords.push(newRec);
@@ -5155,6 +6084,7 @@
     syncCrtIframeScale();
     applyTvScreen(false);
     syncVinylPlayers(false);
+    checkSpotifyStatus();
     applyFramePhotos();
     updateClockAndAtmosphere();
     applySceneAtmosphere();
