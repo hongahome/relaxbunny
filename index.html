@@ -4885,8 +4885,196 @@
       selectedDeviceId: '',
       isPlaying: false,
       activeUri: '',
-      pollTimer: null
+      pollTimer: null,
+      mode: 'none', // 'backend' | 'pkce' | 'none'
+      pkceAccessToken: '',
+      pkceRefreshToken: '',
+      pkceExpiresAt: 0
     };
+
+    // Dynamically stamped with ONLY the public OAuth Client ID when downloaded for GitHub Pages PKCE (never a secret)
+    const SPOTIFY_PUBLIC_CLIENT_ID = 'afaa6bbb080d450db23dd2d1c6efa1b0';
+    const SPOTIFY_PKCE_SCOPES = 'streaming user-read-email user-read-private user-read-playback-state user-modify-playback-state';
+    const SPOTIFY_PKCE_STORAGE_KEY = 'bunny_cottage_sp_pkce_v1';
+
+    function getPkceClientId() {
+      return /^[A-Za-z0-9]{16,64}$/.test(SPOTIFY_PUBLIC_CLIENT_ID) ? SPOTIFY_PUBLIC_CLIENT_ID : '';
+    }
+
+    function getPkceRedirectUri() {
+      return window.location.origin + window.location.pathname;
+    }
+
+    function base64UrlEncode(bytes) {
+      let binary = '';
+      for (let i = 0; i < bytes.length; i++) binary += String.fromCharCode(bytes[i]);
+      return btoa(binary).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
+    }
+
+    async function generatePkceChallenge() {
+      const verifierBytes = new Uint8Array(48);
+      const stateBytes = new Uint8Array(16);
+      window.crypto.getRandomValues(verifierBytes);
+      window.crypto.getRandomValues(stateBytes);
+      const verifier = base64UrlEncode(verifierBytes);
+      const stateToken = base64UrlEncode(stateBytes);
+      const data = new TextEncoder().encode(verifier);
+      const digest = await window.crypto.subtle.digest('SHA-256', data);
+      const challenge = base64UrlEncode(new Uint8Array(digest));
+      return { verifier, challenge, stateToken };
+    }
+
+    async function startSpotifyPkceLogin() {
+      const clientId = getPkceClientId();
+      if (!clientId) {
+        vinylMsg.textContent = '請先在 AI Studio Secrets 設定 SPOTIFY_CLIENT_ID 後，再重新點右上角「下載 HTML」上傳至 GitHub。';
+        return;
+      }
+      if (!window.crypto || !window.crypto.subtle) {
+        vinylMsg.textContent = 'Spotify 會員登入需要在 https:// 網址下使用（如 GitHub Pages）。';
+        return;
+      }
+      const { verifier, challenge, stateToken } = await generatePkceChallenge();
+      const redirectUri = getPkceRedirectUri();
+      try {
+        sessionStorage.setItem(SPOTIFY_PKCE_STORAGE_KEY, JSON.stringify({
+          verifier,
+          state: stateToken,
+          redirectUri
+        }));
+      } catch {
+        vinylMsg.textContent = '瀏覽器不允許暫存驗證碼，請關閉無痕模式後再試一次。';
+        return;
+      }
+      const params = new URLSearchParams({
+        client_id: clientId,
+        response_type: 'code',
+        redirect_uri: redirectUri,
+        scope: SPOTIFY_PKCE_SCOPES,
+        state: stateToken,
+        code_challenge_method: 'S256',
+        code_challenge: challenge,
+        show_dialog: 'true'
+      });
+      window.location.href = 'https://accounts.spotify.com/authorize?' + params.toString();
+    }
+
+    async function refreshSpotifyPkceToken() {
+      const clientId = getPkceClientId();
+      if (!clientId || !spotifyState.pkceRefreshToken) return null;
+      try {
+        const resp = await fetch('https://accounts.spotify.com/api/token', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+          body: new URLSearchParams({
+            client_id: clientId,
+            grant_type: 'refresh_token',
+            refresh_token: spotifyState.pkceRefreshToken
+          }).toString()
+        });
+        if (!resp.ok) return null;
+        const data = await resp.json();
+        if (!data.access_token) return null;
+        spotifyState.pkceAccessToken = data.access_token;
+        if (data.refresh_token) spotifyState.pkceRefreshToken = data.refresh_token;
+        spotifyState.pkceExpiresAt = Date.now() + (Number(data.expires_in) || 3600) * 1000;
+        return spotifyState.pkceAccessToken;
+      } catch {
+        return null;
+      }
+    }
+
+    async function handleSpotifyPkceCallback() {
+      const params = new URLSearchParams(window.location.search);
+      const code = params.get('code');
+      const returnedState = params.get('state');
+      const oauthError = params.get('error');
+      if (!code && !oauthError) return false;
+
+      // Clean URL immediately so authorization code is never reused on refresh
+      try {
+        window.history.replaceState({}, document.title, window.location.pathname + window.location.hash);
+      } catch {}
+
+      let stored = null;
+      try {
+        const raw = sessionStorage.getItem(SPOTIFY_PKCE_STORAGE_KEY);
+        sessionStorage.removeItem(SPOTIFY_PKCE_STORAGE_KEY);
+        if (raw) stored = JSON.parse(raw);
+      } catch {}
+
+      if (oauthError) {
+        vinylMsg.textContent = '已取消 Spotify 會員連接。';
+        return false;
+      }
+      const clientId = getPkceClientId();
+      if (!clientId || !code || !stored || !stored.verifier || stored.state !== returnedState) {
+        vinylMsg.textContent = 'Spotify 授權驗證已逾時，請再點一次「連接 Spotify 會員」。';
+        return false;
+      }
+
+      try {
+        const tokenResp = await fetch('https://accounts.spotify.com/api/token', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+          body: new URLSearchParams({
+            client_id: clientId,
+            grant_type: 'authorization_code',
+            code,
+            redirect_uri: stored.redirectUri || getPkceRedirectUri(),
+            code_verifier: stored.verifier
+          }).toString()
+        });
+        if (!tokenResp.ok) {
+          vinylMsg.textContent = 'Spotify 登入失敗：請確認 Spotify 後台已加入此網址為 Redirect URI：' + getPkceRedirectUri();
+          return false;
+        }
+        const tokenData = await tokenResp.json();
+        if (!tokenData.access_token) return false;
+
+        spotifyState.pkceAccessToken = tokenData.access_token;
+        spotifyState.pkceRefreshToken = tokenData.refresh_token || '';
+        spotifyState.pkceExpiresAt = Date.now() + (Number(tokenData.expires_in) || 3600) * 1000;
+
+        const meResp = await fetch('https://api.spotify.com/v1/me', {
+          headers: { Authorization: 'Bearer ' + spotifyState.pkceAccessToken }
+        });
+        let user = { id: 'spotify-user', displayName: 'Spotify 會員', product: 'free', isPremium: false };
+        if (meResp.ok) {
+          const me = await meResp.json();
+          const product = String(me.product || 'free').toLowerCase();
+          user = {
+            id: String(me.id || 'spotify-user'),
+            displayName: String(me.display_name || 'Spotify 會員'),
+            product,
+            isPremium: product === 'premium'
+          };
+        }
+        spotifyState.mode = 'pkce';
+        spotifyState.backendAvailable = true;
+        spotifyState.configured = true;
+        spotifyState.connected = true;
+        spotifyState.user = user;
+
+        // Auto-select Spotify vinyl disc and open drawer so user can play right away
+        const curRec = getActiveVinylRecord();
+        if (!curRec || curRec.sourceType !== 'spotify') {
+          const spRec = getAllVinylRecords().find(r => r.sourceType === 'spotify');
+          if (spRec) {
+            state.activeRecordId = spRec.id;
+            saveState();
+          }
+        }
+        vinylMsg.textContent = user.isPremium
+          ? 'Spotify Premium 連接成功！點下方播放鍵即可在 iPad 完整收聽'
+          : '已連接 Spotify，但完整播放功能需要 Premium 會員帳號';
+        openPanel('vinyl');
+        return true;
+      } catch {
+        vinylMsg.textContent = '無法完成 Spotify 登入，請稍後再試。';
+        return false;
+      }
+    }
 
     function isSpotifyPremiumActive() {
       return Boolean(spotifyState.connected && spotifyState.user && spotifyState.user.isPremium);
@@ -5022,10 +5210,19 @@
     async function refreshSpotifyDevices() {
       if (!isSpotifyPremiumActive()) return;
       try {
-        const resp = await fetch('/api/spotify/devices', {
-          credentials: 'include',
-          headers: spotifyApiHeaders(false)
-        });
+        let resp;
+        if (spotifyState.mode === 'pkce') {
+          const token = await fetchFreshSpotifyAccessToken();
+          if (!token) return;
+          resp = await fetch('https://api.spotify.com/v1/me/player/devices', {
+            headers: { Authorization: 'Bearer ' + token }
+          });
+        } else {
+          resp = await fetch('/api/spotify/devices', {
+            credentials: 'include',
+            headers: spotifyApiHeaders(false)
+          });
+        }
         if (!resp.ok) return;
         const data = await resp.json();
         spotifyState.devices = Array.isArray(data.devices) ? data.devices : [];
@@ -5040,6 +5237,27 @@
       const rec = getActiveVinylRecord();
       if (!rec || rec.sourceType !== 'spotify') return;
       try {
+        if (spotifyState.mode === 'pkce') {
+          const token = await fetchFreshSpotifyAccessToken();
+          if (!token) return;
+          const resp = await fetch('https://api.spotify.com/v1/me/player', {
+            headers: { Authorization: 'Bearer ' + token }
+          });
+          if (resp.status === 204 || !resp.ok) return;
+          const raw = await resp.json();
+          spotifyState.isPlaying = Boolean(raw.is_playing);
+          manualVinylPlay = spotifyState.isPlaying;
+          const item = raw.item;
+          if (item) {
+            updateSpotifyTrackDisplay({
+              name: item.name || '',
+              artists: Array.isArray(item.artists) ? item.artists.map(a => a.name).filter(Boolean).join(', ') : '',
+              cover: item.album && item.album.images && item.album.images[0] ? item.album.images[0].url : ''
+            });
+          }
+          applyVinylVisualState();
+          return;
+        }
         const resp = await fetch('/api/spotify/state', {
           credentials: 'include',
           headers: spotifyApiHeaders(false)
@@ -5058,6 +5276,12 @@
     }
 
     async function fetchFreshSpotifyAccessToken() {
+      if (spotifyState.mode === 'pkce') {
+        if (spotifyState.pkceAccessToken && Date.now() < spotifyState.pkceExpiresAt - 60_000) {
+          return spotifyState.pkceAccessToken;
+        }
+        return await refreshSpotifyPkceToken();
+      }
       const resp = await fetch('/api/spotify/token', {
         credentials: 'include',
         headers: spotifyApiHeaders(false)
@@ -5192,39 +5416,71 @@
     async function checkSpotifyStatus() {
       if (window.location && window.location.protocol === 'file:') {
         spotifyState.backendAvailable = false;
+        spotifyState.mode = 'none';
         updateSpotifyAccountBarUI();
         return;
       }
+
+      // First check if we just returned from a GitHub Pages PKCE Spotify OAuth redirect
+      const pkceClientId = getPkceClientId();
+      if (pkceClientId && (window.location.search.includes('code=') || window.location.search.includes('error='))) {
+        const handled = await handleSpotifyPkceCallback();
+        if (handled) {
+          updateSpotifyAccountBarUI();
+          if (isSpotifyPremiumActive()) {
+            initSpotifyWebPlaybackSdk();
+            await refreshSpotifyDevices();
+            if (!spotifyState.pollTimer) {
+              spotifyState.pollTimer = setInterval(pollSpotifyConnectState, 5000);
+            }
+          }
+          syncVinylPlayers(false);
+          return;
+        }
+      }
+
       try {
         const resp = await fetch('/api/spotify/status', {
           credentials: 'include',
           headers: spotifyApiHeaders(false),
           cache: 'no-store'
         });
-        if (!resp.ok) {
-          spotifyState.backendAvailable = false;
+        if (resp.ok) {
+          const data = await resp.json();
+          spotifyState.mode = 'backend';
+          spotifyState.backendAvailable = true;
+          spotifyState.configured = Boolean(data.configured);
+          spotifyState.connected = Boolean(data.connected);
+          spotifyState.redirectUri = data.redirectUri || '';
+          spotifyState.user = data.user || null;
+
           updateSpotifyAccountBarUI();
+          if (isSpotifyPremiumActive()) {
+            initSpotifyWebPlaybackSdk();
+            await refreshSpotifyDevices();
+            if (!spotifyState.pollTimer) {
+              spotifyState.pollTimer = setInterval(pollSpotifyConnectState, 5000);
+            }
+          } else if (spotifyState.configured) {
+            prefetchSpotifyAuthUrl();
+          }
+          syncVinylPlayers(false);
           return;
         }
-        const data = await resp.json();
-        spotifyState.backendAvailable = true;
-        spotifyState.configured = Boolean(data.configured);
-        spotifyState.connected = Boolean(data.connected);
-        spotifyState.redirectUri = data.redirectUri || '';
-        spotifyState.user = data.user || null;
-
-        updateSpotifyAccountBarUI();
-        if (isSpotifyPremiumActive()) {
-          initSpotifyWebPlaybackSdk();
-          await refreshSpotifyDevices();
-          if (!spotifyState.pollTimer) {
-            spotifyState.pollTimer = setInterval(pollSpotifyConnectState, 5000);
-          }
-        } else if (spotifyState.configured) {
-          prefetchSpotifyAuthUrl();
-        }
-        syncVinylPlayers(false);
       } catch {
+        // Static host (e.g. GitHub Pages) has no /api/spotify/status route; fall through to PKCE mode
+      }
+
+      // Static Host PKCE Mode (GitHub Pages / Netlify / Vercel static)
+      if (pkceClientId) {
+        spotifyState.mode = 'pkce';
+        spotifyState.backendAvailable = true;
+        spotifyState.configured = true;
+        spotifyState.redirectUri = getPkceRedirectUri();
+        updateSpotifyAccountBarUI();
+        syncVinylPlayers(false);
+      } else {
+        spotifyState.mode = 'none';
         spotifyState.backendAvailable = false;
         updateSpotifyAccountBarUI();
       }
@@ -5243,18 +5499,44 @@
       }
 
       try {
-        const resp = await fetch('/api/spotify/play', {
-          method: 'POST',
-          credentials: 'include',
-          headers: spotifyApiHeaders(true),
-          body: JSON.stringify({
-            uri: res.uri,
-            deviceId: deviceId || undefined,
-            resumeOnly: Boolean(resumeOnly && spotifyState.activeUri === res.uri)
-          })
-        });
+        let resp;
+        if (spotifyState.mode === 'pkce') {
+          const token = await fetchFreshSpotifyAccessToken();
+          if (!token) {
+            vinylMsg.textContent = 'Spotify 登入已過期，請重新點「連接 Spotify 會員」';
+            return false;
+          }
+          const endpoint = deviceId
+            ? 'https://api.spotify.com/v1/me/player/play?device_id=' + encodeURIComponent(deviceId)
+            : 'https://api.spotify.com/v1/me/player/play';
+          let payload;
+          if (!(resumeOnly && spotifyState.activeUri === res.uri)) {
+            payload = (res.uri.startsWith('spotify:track:') || res.uri.startsWith('spotify:episode:'))
+              ? { uris: [res.uri] }
+              : { context_uri: res.uri };
+          }
+          resp = await fetch(endpoint, {
+            method: 'PUT',
+            headers: {
+              Authorization: 'Bearer ' + token,
+              'Content-Type': 'application/json'
+            },
+            body: payload ? JSON.stringify(payload) : undefined
+          });
+        } else {
+          resp = await fetch('/api/spotify/play', {
+            method: 'POST',
+            credentials: 'include',
+            headers: spotifyApiHeaders(true),
+            body: JSON.stringify({
+              uri: res.uri,
+              deviceId: deviceId || undefined,
+              resumeOnly: Boolean(resumeOnly && spotifyState.activeUri === res.uri)
+            })
+          });
+        }
 
-        if (resp.ok) {
+        if (resp.status === 204 || resp.ok) {
           spotifyState.isPlaying = true;
           spotifyState.activeUri = res.uri;
           manualVinylPlay = true;
@@ -5265,8 +5547,10 @@
         }
 
         const errData = await resp.json().catch(() => ({}));
-        if (errData.code === 'NO_ACTIVE_DEVICE') {
+        if (resp.status === 404 || errData.code === 'NO_ACTIVE_DEVICE') {
           vinylMsg.textContent = '找不到播放裝置：請在 iPad 先點開 Spotify App 喚醒，再點「↻」重整裝置後按播放！';
+        } else if (resp.status === 403 || errData.code === 'PREMIUM_REQUIRED') {
+          vinylMsg.textContent = 'Spotify 完整控制功能需要 Premium 會員帳號';
         } else {
           vinylMsg.textContent = errData.error || 'Spotify 播放尚未啟動，請再點一次播放鍵';
         }
@@ -5291,12 +5575,22 @@
         }
       }
       try {
-        await fetch('/api/spotify/pause', {
-          method: 'POST',
-          credentials: 'include',
-          headers: spotifyApiHeaders(true),
-          body: JSON.stringify({ deviceId: spotifyState.selectedDeviceId || undefined })
-        });
+        if (spotifyState.mode === 'pkce') {
+          const token = await fetchFreshSpotifyAccessToken();
+          if (token) {
+            const endpoint = spotifyState.selectedDeviceId
+              ? 'https://api.spotify.com/v1/me/player/pause?device_id=' + encodeURIComponent(spotifyState.selectedDeviceId)
+              : 'https://api.spotify.com/v1/me/player/pause';
+            await fetch(endpoint, { method: 'PUT', headers: { Authorization: 'Bearer ' + token } });
+          }
+        } else {
+          await fetch('/api/spotify/pause', {
+            method: 'POST',
+            credentials: 'include',
+            headers: spotifyApiHeaders(true),
+            body: JSON.stringify({ deviceId: spotifyState.selectedDeviceId || undefined })
+          });
+        }
       } catch {
         // ignore
       }
@@ -5306,14 +5600,24 @@
     async function stepSpotifyTrack(direction) {
       if (!isSpotifyPremiumActive()) return;
       unlockSpotifyAudioForIpad();
-      const endpoint = direction === 'prev' ? '/api/spotify/previous' : '/api/spotify/next';
       try {
-        await fetch(endpoint, {
-          method: 'POST',
-          credentials: 'include',
-          headers: spotifyApiHeaders(true),
-          body: JSON.stringify({ deviceId: spotifyState.selectedDeviceId || undefined })
-        });
+        if (spotifyState.mode === 'pkce') {
+          const token = await fetchFreshSpotifyAccessToken();
+          if (!token) return;
+          const spPath = direction === 'prev' ? 'previous' : 'next';
+          const endpoint = spotifyState.selectedDeviceId
+            ? `https://api.spotify.com/v1/me/player/${spPath}?device_id=${encodeURIComponent(spotifyState.selectedDeviceId)}`
+            : `https://api.spotify.com/v1/me/player/${spPath}`;
+          await fetch(endpoint, { method: 'POST', headers: { Authorization: 'Bearer ' + token } });
+        } else {
+          const endpoint = direction === 'prev' ? '/api/spotify/previous' : '/api/spotify/next';
+          await fetch(endpoint, {
+            method: 'POST',
+            credentials: 'include',
+            headers: spotifyApiHeaders(true),
+            body: JSON.stringify({ deviceId: spotifyState.selectedDeviceId || undefined })
+          });
+        }
         setTimeout(pollSpotifyConnectState, 650);
       } catch {
         // ignore
@@ -6019,6 +6323,10 @@
 
     // Spotify Premium OAuth Connect / Disconnect & iPad Transport Controls
     btnSpotifyConnect.addEventListener('click', async () => {
+      if (spotifyState.mode === 'pkce') {
+        await startSpotifyPkceLogin();
+        return;
+      }
       if (!spotifyState.configured) {
         vinylMsg.textContent = '請先在 AI Studio 的 Secrets 設定 SPOTIFY_CLIENT_ID 與 SPOTIFY_CLIENT_SECRET，並將 Callback URL 填入 Spotify Developer 後台。';
         return;
@@ -6068,16 +6376,21 @@
         clearInterval(spotifyState.pollTimer);
         spotifyState.pollTimer = null;
       }
-      try {
-        await fetch('/api/spotify/logout', {
-          method: 'POST',
-          credentials: 'include',
-          headers: spotifyApiHeaders(false)
-        });
-      } catch {}
+      if (spotifyState.mode === 'backend') {
+        try {
+          await fetch('/api/spotify/logout', {
+            method: 'POST',
+            credentials: 'include',
+            headers: spotifyApiHeaders(false)
+          });
+        } catch {}
+      }
       spotifyState.connected = false;
       spotifyState.user = null;
       spotifyState.sessionToken = '';
+      spotifyState.pkceAccessToken = '';
+      spotifyState.pkceRefreshToken = '';
+      spotifyState.pkceExpiresAt = 0;
       spotifyState.sdkReady = false;
       spotifyState.sdkDeviceId = '';
       spotifyState.devices = [];
@@ -6086,7 +6399,7 @@
       manualVinylPlay = false;
       vinylMsg.textContent = '已登出 Spotify 會員帳號';
       updateSpotifyAccountBarUI();
-      prefetchSpotifyAuthUrl();
+      if (spotifyState.mode === 'backend') prefetchSpotifyAuthUrl();
       syncVinylPlayers(false);
     });
 
