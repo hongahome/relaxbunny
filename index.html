@@ -352,12 +352,23 @@
 
     #crt-youtube-frame {
       position: absolute;
-      inset: -1px;
-      width: calc(100% + 2px);
-      height: calc(100% + 2px);
+      top: 0;
+      left: 0;
+      width: 360px;
+      height: 288px;
+      transform-origin: 0 0;
       border: 0;
       display: none;
       background: #0e100f;
+    }
+
+    #crt-youtube-shield {
+      position: absolute;
+      inset: 0;
+      z-index: 4;
+      display: none;
+      cursor: pointer;
+      background: transparent;
     }
 
     #crt-off-screen {
@@ -477,15 +488,16 @@
       background: rgba(84, 51, 31, 0.9);
     }
 
-    /* Top-right minimal location button */
+    /* Top-right minimal location & download buttons */
     #ui-top-right {
       position: absolute;
       top: 14px;
       right: 16px;
       z-index: 30;
       display: flex;
-      flex-direction: column;
-      align-items: flex-end;
+      flex-direction: row;
+      align-items: center;
+      gap: 8px;
     }
     #location-pill {
       height: 36px;
@@ -496,6 +508,7 @@
       font-weight: 500;
       letter-spacing: 0.02em;
       white-space: nowrap;
+      text-decoration: none;
     }
     #location-pill svg {
       width: 14px;
@@ -584,8 +597,23 @@
       max-height: calc(100% - 92px);
       overflow-y: auto;
     }
+    /* Keep #panel-vinyl mounted when hidden so YouTube/Spotify background playback is never killed by display:none */
     #panel-vinyl {
-      width: min(340px, calc(100% - 32px));
+      width: min(352px, calc(100% - 32px));
+      display: block;
+      visibility: hidden;
+      opacity: 0;
+      pointer-events: none;
+      transform: translateY(8px) scale(0.97);
+      transition: opacity 0.2s cubic-bezier(0.16, 1, 0.3, 1), transform 0.2s cubic-bezier(0.16, 1, 0.3, 1), visibility 0s linear 0.2s;
+      animation: none;
+    }
+    #panel-vinyl.open {
+      visibility: visible;
+      opacity: 1;
+      pointer-events: auto;
+      transform: translateY(0) scale(1);
+      transition: opacity 0.2s cubic-bezier(0.16, 1, 0.3, 1), transform 0.2s cubic-bezier(0.16, 1, 0.3, 1), visibility 0s;
     }
     #panel-photo {
       bottom: 68px;
@@ -870,19 +898,208 @@
       margin-top: 2px;
     }
 
-    /* Spotify iframe container */
-    #spotify-embed-wrap {
-      margin-top: 10px;
+    /* Vinyl Record Crate & Dual Audio Players (YouTube Music + Spotify) */
+    .vinyl-now-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 8px;
+      font-size: 11.5px;
+      color: var(--glass-muted);
+    }
+    .vinyl-now-info {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      min-width: 0;
+    }
+    .vinyl-now-dot {
+      width: 11px;
+      height: 11px;
+      border-radius: 50%;
+      flex-shrink: 0;
+      border: 1.5px solid rgba(255, 240, 210, 0.75);
+    }
+    .vinyl-now-title {
+      color: var(--glass-text);
+      font-weight: 600;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+    .vinyl-crate-list {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 7px;
+      margin-bottom: 10px;
+      max-height: 152px;
+      overflow-y: auto;
+      padding-right: 2px;
+    }
+    .vinyl-disc-card {
+      position: relative;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding: 7px 8px;
+      border-radius: 11px;
+      border: 1.2px solid rgba(235, 208, 150, 0.2);
+      background: rgba(255, 244, 224, 0.05);
+      color: var(--glass-text);
+      cursor: pointer;
+      text-align: left;
+      transition: background 0.16s ease, border-color 0.16s ease, transform 0.14s ease;
+    }
+    .vinyl-disc-card:hover {
+      background: rgba(255, 244, 224, 0.11);
+      border-color: rgba(242, 207, 131, 0.45);
+    }
+    .vinyl-disc-card.active {
+      background: rgba(217, 155, 76, 0.22);
+      border-color: #f2cf83;
+    }
+    .mini-disc-icon {
+      width: 30px;
+      height: 30px;
+      border-radius: 50%;
+      flex-shrink: 0;
+      background: radial-gradient(circle, #2a2422 0 42%, #191514 43% 56%, #2c2624 57% 66%, #171312 67% 100%);
+      border: 1.5px solid rgba(255, 232, 194, 0.28);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.4);
+    }
+    .mini-disc-label {
+      width: 12px;
+      height: 12px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border: 1px solid rgba(30, 18, 10, 0.65);
+    }
+    .mini-disc-label::after {
+      content: '';
+      width: 3px;
+      height: 3px;
+      border-radius: 50%;
+      background: #f5dfb0;
+    }
+    .vinyl-disc-meta {
+      min-width: 0;
+      flex: 1;
+    }
+    .vinyl-disc-name {
+      display: block;
+      font-size: 11.5px;
+      font-weight: 600;
+      line-height: 1.25;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+    .vinyl-disc-src {
+      display: block;
+      font-size: 10px;
+      color: var(--glass-muted);
+      margin-top: 2px;
+    }
+    .vinyl-disc-del {
+      position: absolute;
+      top: 3px;
+      right: 4px;
+      border: none;
+      background: none;
+      color: var(--glass-muted);
+      font-size: 13px;
+      line-height: 1;
+      cursor: pointer;
+      padding: 1px 4px;
+      border-radius: 4px;
+    }
+    .vinyl-disc-del:hover {
+      color: #ffd0c4;
+      background: rgba(0, 0, 0, 0.28);
+    }
+    .color-swatch-row {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      margin: 6px 0 8px;
+    }
+    .color-swatch-btn {
+      width: 22px;
+      height: 22px;
+      border-radius: 50%;
+      border: 2px solid rgba(255, 240, 210, 0.3);
+      cursor: pointer;
+      transition: transform 0.14s ease, border-color 0.14s ease;
+      padding: 0;
+    }
+    .color-swatch-btn.active {
+      border-color: #fff6dc;
+      transform: scale(1.14);
+      box-shadow: 0 0 0 2px rgba(242, 207, 131, 0.45);
+    }
+    #vinyl-add-form {
+      display: none;
+      margin-top: 8px;
+      padding-top: 8px;
+      border-top: 1px solid rgba(235, 208, 150, 0.18);
+    }
+    #vinyl-add-form.open {
+      display: block;
+    }
+
+    /* YouTube Music & Spotify Embed Containers */
+    #vinyl-yt-wrap, #spotify-embed-wrap {
+      margin-top: 8px;
       border-radius: 12px;
       overflow: hidden;
-      background: rgba(18, 11, 7, 0.72);
-      border: 1px solid rgba(235, 208, 150, 0.2);
+      background: rgba(18, 11, 7, 0.78);
+      border: 1px solid rgba(235, 208, 150, 0.22);
+      position: relative;
+    }
+    #vinyl-yt-frame {
+      width: 100%;
+      height: 162px;
+      border: 0;
+      display: block;
+      background: #120d0a;
     }
     #spotify-frame {
       width: 100%;
       height: 152px;
       border: 0;
       display: block;
+    }
+    .player-idle-cover {
+      position: absolute;
+      inset: 0;
+      background: rgba(26, 16, 11, 0.9);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 12px;
+      font-size: 11.5px;
+      color: var(--glass-muted);
+      line-height: 1.5;
+      gap: 4px;
+      cursor: pointer;
+    }
+    .player-idle-cover strong {
+      color: var(--gold);
+      font-size: 12px;
+    }
+    .vinyl-hint-note {
+      font-size: 10.5px;
+      color: var(--glass-muted);
+      line-height: 1.45;
+      margin-top: 6px;
     }
 
     /* Mindful Tea Breathing 4-4-6 Overlay */
@@ -2234,8 +2451,8 @@
                 <!-- Specular Rotating Sheen Wedges -->
                 <path d="M0,0 L-22,-44 A50,50 0 0,1 12,-48 Z" fill="#ffffff" opacity="0.16" stroke="none" />
                 <path d="M0,0 L22,44 A50,50 0 0,1 -12,48 Z" fill="#ffffff" opacity="0.14" stroke="none" />
-                <!-- Center Classic Red Label -->
-                <circle cx="0" cy="0" r="17" fill="#c94332" stroke="#3d281c" stroke-width="2" />
+                <!-- Center Colored Record Label (syncs with selected vinyl disc) -->
+                <circle id="vinyl-label-circle" cx="0" cy="0" r="17" fill="#3b6e52" stroke="#3d281c" stroke-width="2" style="transition:fill 0.35s ease;" />
                 <path d="M-11,-3 A12,12 0 0,1 11,-3" fill="none" stroke="#f5dfa8" stroke-width="2" />
                 <circle cx="0" cy="0" r="3.6" fill="#e8c882" stroke="#3d281c" stroke-width="1.4" />
               </g>
@@ -2253,89 +2470,6 @@
               <text class="vinyl-note" x="1418" y="432" style="--ndel:0s;--ndx:-16px">♪</text>
               <text class="vinyl-note" x="1446" y="424" style="--ndel:1.2s;--ndx:14px">♫</text>
               <text class="vinyl-note" x="1430" y="428" style="--ndel:2.4s;--ndx:-6px">♪</text>
-            </g>
-          </g>
-
-          <!-- Compact Rounded Cozy Storybook Retro CRT TV & Petite Oak Low Stand facing gently toward Sofa -->
-          <g id="tv-station-group">
-            <!-- Soft rounded ground shadow cleanly clear of Persian rug right edge -->
-            <ellipse cx="1346" cy="908" rx="126" ry="18" transform="rotate(3 1346 908)" fill="#24130a" opacity="0.32" stroke="none" />
-
-            <!-- Petite Rounded Low Oak TV Stand with Tapered Country Legs -->
-            <!-- Tapered Wooden Legs -->
-            <path d="M1238,874 L1252,875 L1246,906 Q1242,911 1236,906 Z" fill="#522f1b" stroke-width="2.2" />
-            <path d="M1398,885 L1412,886 L1410,916 Q1405,921 1399,916 Z" fill="#522f1b" stroke-width="2.2" />
-            <path d="M1444,864 L1456,863 L1458,892 Q1453,897 1447,892 Z" fill="#432514" stroke-width="2.2" />
-
-            <!-- Soft Right Side Panel receding gently back-right -->
-            <path d="M1422,786 L1462,768 Q1468,767 1468,776 L1468,864 Q1468,872 1460,876 L1422,894 Z" fill="#633a21" stroke-width="2.4" />
-            <!-- Front Rounded Cabinet Face (gentle 4deg storybook tilt) -->
-            <path d="M1232,772 L1416,785 Q1424,786 1424,795 L1424,884 Q1424,893 1414,892 L1232,879 Q1222,878 1222,868 L1222,781 Q1222,771 1232,772 Z" fill="url(#wood-furniture)" stroke-width="2.5" />
-            <!-- Softly Rounded Top Oak Slab -->
-            <path d="M1218,768 Q1218,762 1228,762 L1272,748 Q1282,746 1294,747 L1464,760 Q1472,761 1472,768 L1424,788 Q1416,791 1406,790 L1224,777 Q1218,776 1218,768 Z" fill="#ae794c" stroke-width="2.5" />
-            <path d="M1218,770 L1418,784 L1418,793 L1218,779 Z" fill="#865331" stroke-width="2" />
-
-            <!-- Compact Vintage VCR Shelf -->
-            <path d="M1234,792 L1410,804 L1410,836 L1234,824 Z" fill="#3a2214" stroke-width="1.8" />
-            <path d="M1244,799 L1400,810 L1400,830 L1244,819 Z" fill="#413c39" stroke-width="1.8" />
-            <path d="M1254,805 L1318,809 L1318,817 L1254,813 Z" fill="#1e1b1a" stroke-width="1.3" />
-            <path d="M1328,810 L1360,812 L1360,820 L1328,818 Z" fill="#18261f" stroke-width="1.3" />
-            <circle cx="1384" cy="819" r="3.4" fill="#d1624e" stroke-width="1.1" />
-            <!-- Cozy Rounded Lower Drawers -->
-            <path d="M1234,834 L1318,840 L1318,876 L1234,870 Z" fill="#825131" stroke-width="1.8" />
-            <circle cx="1276" cy="856" r="4" fill="url(#brass-grad)" stroke-width="1.4" />
-            <path d="M1324,840 L1410,846 L1410,882 L1324,876 Z" fill="#825131" stroke-width="1.8" />
-            <circle cx="1367" cy="862" r="4" fill="url(#brass-grad)" stroke-width="1.4" />
-
-            <!-- Cute Compact Rounded Retro Storybook CRT Television (click opens YouTube settings + hops bunny) -->
-            <g id="interactive-tv" class="hotspot" role="button" tabindex="0" aria-label="圓潤小巧復古電視，點擊開啟 YouTube 設定">
-              <!-- Petite Brass Rabbit-Ear V-Antenna -->
-              <g stroke="#5e3e26" stroke-width="2.2" fill="none">
-                <ellipse cx="1306" cy="623" rx="10" ry="4" fill="#7d5232" stroke="#3d281c" stroke-width="1.8" />
-                <line x1="1303" y1="621" x2="1282" y2="594" />
-                <line x1="1309" y1="621" x2="1332" y2="592" />
-              </g>
-              <circle cx="1281" cy="593" r="3.5" fill="url(#brass-grad)" stroke-width="1.5" />
-              <circle cx="1333" cy="591" r="3.5" fill="url(#brass-grad)" stroke-width="1.5" />
-
-              <!-- Stubby Rounded Walnut TV Feet -->
-              <ellipse cx="1268" cy="770" rx="12" ry="5" fill="#4d2c19" stroke-width="2" />
-              <ellipse cx="1384" cy="778" rx="12" ry="5" fill="#4d2c19" stroke-width="2" />
-
-              <!-- Soft Pillowed Back-Right Walnut Shell (compact cozy depth, no harsh prism) -->
-              <path d="M1412,644 L1444,630 Q1458,628 1458,648 L1458,744 Q1458,760 1442,766 L1410,777 Z" fill="#6b4026" stroke-width="2.6" />
-              <!-- Soft Top Curved Walnut Hood -->
-              <path d="M1248,630 Q1272,620 1304,619 L1440,628 Q1454,629 1446,635 L1412,646 Q1330,634 1248,630 Z" fill="#b37c4e" stroke-width="2.6" />
-
-              <!-- Plump Rounded Front Walnut Television Frame (exact 4deg slope matching CSS skewY(4deg)) -->
-              <path d="M1250,630 Q1330,633 1408,641 Q1424,644 1424,662 L1424,760 Q1424,777 1406,777 Q1328,774 1250,766 Q1234,763 1234,746 L1234,648 Q1234,630 1250,630 Z" fill="url(#crt-casing)" stroke-width="2.8" />
-              <!-- Warm Vintage Cream Inner Bezel Trim (storybook coziness!) -->
-              <path d="M1254,639 Q1322,642 1384,648 Q1394,650 1394,662 L1394,756 Q1394,766 1383,766 Q1320,763 1254,757 Q1244,755 1244,744 L1244,651 Q1244,639 1254,639 Z" fill="#e8d6b8" stroke-width="2.1" />
-              <!-- Recessed Dark CRT Opening matching #crt-screen-mount (1254,646)->(1386,655.2)->(1386,761.2)->(1254,752) -->
-              <path d="M1259,646 L1381,655 Q1387,656 1387,663 L1387,754 Q1387,761 1381,761 L1259,752 Q1253,751 1253,744 L1253,653 Q1253,646 1259,646 Z" fill="#18201c" stroke="#3d281c" stroke-width="2" />
-
-              <!-- Compact Vintage Right Control Cheek: Cream Dials, Mini Speaker & Power LED -->
-              <circle cx="1408" cy="672" r="7.5" fill="#f0dec0" stroke-width="1.8" />
-              <line x1="1408" y1="666" x2="1408" y2="678" stroke="#523522" stroke-width="2" />
-              <circle cx="1408" cy="696" r="6.5" fill="#e2ca9e" stroke-width="1.8" />
-              <line x1="1404" y1="696" x2="1412" y2="696" stroke="#523522" stroke-width="1.8" />
-              <g stroke="#341e12" stroke-width="1.8">
-                <line x1="1401" y1="718" x2="1415" y2="719" />
-                <line x1="1401" y1="726" x2="1415" y2="727" />
-                <line x1="1401" y1="734" x2="1415" y2="735" />
-              </g>
-              <circle id="tv-power-led" cx="1408" cy="751" r="3.2" fill="#92e39a" stroke-width="1.2" />
-            </g>
-
-            <!-- Glowing Mini Wooden Cottage Model #2 Perched Snugly on Top of Cozy CRT TV -->
-            <g id="mini-cottage-2" transform="translate(1352, 568) scale(0.84)">
-              <circle class="light-glow" cx="38" cy="46" r="48" fill="url(#glow-amber-soft)" stroke="none" />
-              <rect x="14" y="10" width="10" height="22" fill="#7d4a30" stroke-width="2" />
-              <rect x="10" y="34" width="56" height="38" rx="2" fill="#b88252" stroke-width="2.2" />
-              <polygon points="3,37 38,9 73,37" fill="#7a432a" stroke-width="2.4" />
-              <path d="M31,72 L31,53 Q38,46 45,53 L45,72 Z" fill="#61371f" stroke-width="1.8" />
-              <rect class="mini-window-glow" x="15" y="45" width="11" height="12" rx="2" fill="#ffd479" stroke-width="1.5" />
-              <rect class="mini-window-glow" x="50" y="45" width="11" height="12" rx="2" fill="#ffd479" stroke-width="1.5" />
             </g>
           </g>
         </g>
@@ -2552,6 +2686,92 @@
           </g>
         </g>
 
+        <!-- ==================== 6B. FOREGROUND RIGHT CRT TV STATION (ALWAYS IN FRONT OF BUNNY) ==================== -->
+        <g id="layer-foreground-tv" stroke="#3d281c" stroke-linejoin="round" stroke-linecap="round">
+          <!-- Compact Rounded Cozy Storybook Retro CRT TV & Petite Oak Low Stand facing gently toward Sofa -->
+          <g id="tv-station-group">
+            <!-- Soft rounded ground shadow cleanly clear of Persian rug right edge -->
+            <ellipse cx="1346" cy="908" rx="126" ry="18" transform="rotate(3 1346 908)" fill="#24130a" opacity="0.32" stroke="none" />
+
+            <!-- Petite Rounded Low Oak TV Stand with Tapered Country Legs -->
+            <!-- Tapered Wooden Legs -->
+            <path d="M1238,874 L1252,875 L1246,906 Q1242,911 1236,906 Z" fill="#522f1b" stroke-width="2.2" />
+            <path d="M1398,885 L1412,886 L1410,916 Q1405,921 1399,916 Z" fill="#522f1b" stroke-width="2.2" />
+            <path d="M1444,864 L1456,863 L1458,892 Q1453,897 1447,892 Z" fill="#432514" stroke-width="2.2" />
+
+            <!-- Soft Right Side Panel receding gently back-right -->
+            <path d="M1422,786 L1462,768 Q1468,767 1468,776 L1468,864 Q1468,872 1460,876 L1422,894 Z" fill="#633a21" stroke-width="2.4" />
+            <!-- Front Rounded Cabinet Face (gentle 4deg storybook tilt) -->
+            <path d="M1232,772 L1416,785 Q1424,786 1424,795 L1424,884 Q1424,893 1414,892 L1232,879 Q1222,878 1222,868 L1222,781 Q1222,771 1232,772 Z" fill="url(#wood-furniture)" stroke-width="2.5" />
+            <!-- Softly Rounded Top Oak Slab -->
+            <path d="M1218,768 Q1218,762 1228,762 L1272,748 Q1282,746 1294,747 L1464,760 Q1472,761 1472,768 L1424,788 Q1416,791 1406,790 L1224,777 Q1218,776 1218,768 Z" fill="#ae794c" stroke-width="2.5" />
+            <path d="M1218,770 L1418,784 L1418,793 L1218,779 Z" fill="#865331" stroke-width="2" />
+
+            <!-- Compact Vintage VCR Shelf -->
+            <path d="M1234,792 L1410,804 L1410,836 L1234,824 Z" fill="#3a2214" stroke-width="1.8" />
+            <path d="M1244,799 L1400,810 L1400,830 L1244,819 Z" fill="#413c39" stroke-width="1.8" />
+            <path d="M1254,805 L1318,809 L1318,817 L1254,813 Z" fill="#1e1b1a" stroke-width="1.3" />
+            <path d="M1328,810 L1360,812 L1360,820 L1328,818 Z" fill="#18261f" stroke-width="1.3" />
+            <circle cx="1384" cy="819" r="3.4" fill="#d1624e" stroke-width="1.1" />
+            <!-- Cozy Rounded Lower Drawers -->
+            <path d="M1234,834 L1318,840 L1318,876 L1234,870 Z" fill="#825131" stroke-width="1.8" />
+            <circle cx="1276" cy="856" r="4" fill="url(#brass-grad)" stroke-width="1.4" />
+            <path d="M1324,840 L1410,846 L1410,882 L1324,876 Z" fill="#825131" stroke-width="1.8" />
+            <circle cx="1367" cy="862" r="4" fill="url(#brass-grad)" stroke-width="1.4" />
+
+            <!-- Cute Compact Rounded Retro Storybook CRT Television (click opens YouTube settings + hops bunny) -->
+            <g id="interactive-tv" class="hotspot" role="button" tabindex="0" aria-label="圓潤小巧復古電視，點擊開啟 YouTube 設定">
+              <!-- Petite Brass Rabbit-Ear V-Antenna -->
+              <g stroke="#5e3e26" stroke-width="2.2" fill="none">
+                <ellipse cx="1306" cy="623" rx="10" ry="4" fill="#7d5232" stroke="#3d281c" stroke-width="1.8" />
+                <line x1="1303" y1="621" x2="1282" y2="594" />
+                <line x1="1309" y1="621" x2="1332" y2="592" />
+              </g>
+              <circle cx="1281" cy="593" r="3.5" fill="url(#brass-grad)" stroke-width="1.5" />
+              <circle cx="1333" cy="591" r="3.5" fill="url(#brass-grad)" stroke-width="1.5" />
+
+              <!-- Stubby Rounded Walnut TV Feet -->
+              <ellipse cx="1268" cy="770" rx="12" ry="5" fill="#4d2c19" stroke-width="2" />
+              <ellipse cx="1384" cy="778" rx="12" ry="5" fill="#4d2c19" stroke-width="2" />
+
+              <!-- Soft Pillowed Back-Right Walnut Shell (compact cozy depth, no harsh prism) -->
+              <path d="M1412,644 L1444,630 Q1458,628 1458,648 L1458,744 Q1458,760 1442,766 L1410,777 Z" fill="#6b4026" stroke-width="2.6" />
+              <!-- Soft Top Curved Walnut Hood -->
+              <path d="M1248,630 Q1272,620 1304,619 L1440,628 Q1454,629 1446,635 L1412,646 Q1330,634 1248,630 Z" fill="#b37c4e" stroke-width="2.6" />
+
+              <!-- Plump Rounded Front Walnut Television Frame (exact 4deg slope matching CSS skewY(4deg)) -->
+              <path d="M1250,630 Q1330,633 1408,641 Q1424,644 1424,662 L1424,760 Q1424,777 1406,777 Q1328,774 1250,766 Q1234,763 1234,746 L1234,648 Q1234,630 1250,630 Z" fill="url(#crt-casing)" stroke-width="2.8" />
+              <!-- Warm Vintage Cream Inner Bezel Trim (storybook coziness!) -->
+              <path d="M1254,639 Q1322,642 1384,648 Q1394,650 1394,662 L1394,756 Q1394,766 1383,766 Q1320,763 1254,757 Q1244,755 1244,744 L1244,651 Q1244,639 1254,639 Z" fill="#e8d6b8" stroke-width="2.1" />
+              <!-- Recessed Dark CRT Opening matching #crt-screen-mount (1254,646)->(1386,655.2)->(1386,761.2)->(1254,752) -->
+              <path d="M1259,646 L1381,655 Q1387,656 1387,663 L1387,754 Q1387,761 1381,761 L1259,752 Q1253,751 1253,744 L1253,653 Q1253,646 1259,646 Z" fill="#18201c" stroke="#3d281c" stroke-width="2" />
+
+              <!-- Compact Vintage Right Control Cheek: Cream Dials, Mini Speaker & Power LED -->
+              <circle cx="1408" cy="672" r="7.5" fill="#f0dec0" stroke-width="1.8" />
+              <line x1="1408" y1="666" x2="1408" y2="678" stroke="#523522" stroke-width="2" />
+              <circle cx="1408" cy="696" r="6.5" fill="#e2ca9e" stroke-width="1.8" />
+              <line x1="1404" y1="696" x2="1412" y2="696" stroke="#523522" stroke-width="1.8" />
+              <g stroke="#341e12" stroke-width="1.8">
+                <line x1="1401" y1="718" x2="1415" y2="719" />
+                <line x1="1401" y1="726" x2="1415" y2="727" />
+                <line x1="1401" y1="734" x2="1415" y2="735" />
+              </g>
+              <circle id="tv-power-led" cx="1408" cy="751" r="3.2" fill="#92e39a" stroke-width="1.2" />
+            </g>
+
+            <!-- Glowing Mini Wooden Cottage Model #2 Perched Snugly on Top of Cozy CRT TV -->
+            <g id="mini-cottage-2" transform="translate(1352, 568) scale(0.84)">
+              <circle class="light-glow" cx="38" cy="46" r="48" fill="url(#glow-amber-soft)" stroke="none" />
+              <rect x="14" y="10" width="10" height="22" fill="#7d4a30" stroke-width="2" />
+              <rect x="10" y="34" width="56" height="38" rx="2" fill="#b88252" stroke-width="2.2" />
+              <polygon points="3,37 38,9 73,37" fill="#7a432a" stroke-width="2.4" />
+              <path d="M31,72 L31,53 Q38,46 45,53 L45,72 Z" fill="#61371f" stroke-width="1.8" />
+              <rect class="mini-window-glow" x="15" y="45" width="11" height="12" rx="2" fill="#ffd479" stroke-width="1.5" />
+              <rect class="mini-window-glow" x="50" y="45" width="11" height="12" rx="2" fill="#ffd479" stroke-width="1.5" />
+            </g>
+          </g>
+        </g>
+
         <!-- ==================== 7. FULL-ROOM ATMOSPHERIC LIGHTING TINT ==================== -->
         <rect id="room-ambient-tint" x="0" y="0" width="1600" height="1000" fill="#24162c" opacity="0.22" style="mix-blend-mode:multiply;" />
         <rect id="room-warm-wash" class="light-glow" x="0" y="0" width="1600" height="1000" fill="#ffb852" opacity="0.1" style="mix-blend-mode:screen;" />
@@ -2601,14 +2821,15 @@
           </g>
         </svg>
 
-        <!-- Real Embedded YouTube Player -->
+        <!-- Real Embedded YouTube Player (360x288 logical player scaled to CRT frame to satisfy YouTube >=200px embed requirement) -->
         <iframe
           id="crt-youtube-frame"
           title="復古電視 YouTube 播放器"
-          allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
-          allowfullscreen
+          allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
           referrerpolicy="strict-origin-when-cross-origin"
         ></iframe>
+        <!-- Transparent Click Shield prevents accidental click-outs to YouTube; clicking opens TV remote & calls bunny -->
+        <div id="crt-youtube-shield" title="點擊開啟復古電視遙控器"></div>
 
         <!-- Powered-Off Phosphor Glass -->
         <div id="crt-off-screen"></div>
@@ -2778,45 +2999,93 @@
           <button class="panel-close" data-close type="button" aria-label="關閉">×</button>
         </div>
         <div class="panel-row" style="margin-bottom:8px;">
-          <button id="tv-btn-meadow" class="panel-action-btn subtle selected" type="button" style="flex:1;">小兔草原待機</button>
+          <button id="tv-btn-meadow" class="panel-action-btn subtle selected" type="button" style="flex:1;">小兔待機</button>
+          <button id="tv-btn-playpause" class="panel-action-btn subtle" type="button" style="display:none;">暫停</button>
           <button id="tv-btn-mute" class="panel-action-btn subtle" type="button">靜音</button>
           <button id="tv-btn-power" class="panel-action-btn subtle" type="button">關機</button>
         </div>
         <span class="section-label">純自然風景與雨聲溪流頻道</span>
         <div id="tv-channel-list" class="tv-list"></div>
         <div class="panel-divider"></div>
-        <span class="section-label">貼上任意 YouTube 網址或影片 ID</span>
+        <span class="section-label">貼上任意 YouTube 影片或播放清單網址</span>
         <div class="panel-row" style="margin-bottom:4px;">
-          <input id="tv-custom-input" class="panel-input" type="text" placeholder="https://youtu.be/... 或 11 碼 ID" />
+          <input id="tv-custom-input" class="panel-input" type="text" placeholder="YouTube 影片 / 清單網址或 11 碼 ID" />
           <button id="tv-custom-add" class="panel-action-btn" type="button">播放</button>
         </div>
         <div id="tv-msg" class="panel-msg"></div>
       </div>
 
-      <!-- ==================== POPOVER 4: VINYL & SPOTIFY RECORD SHELF ==================== -->
-      <div id="panel-vinyl" class="wood-panel" role="dialog" aria-label="黑膠與 Spotify 唱片架">
+      <!-- ==================== POPOVER 4: MULTI-DISC VINYL CRATE (YOUTUBE MUSIC + SPOTIFY) ==================== -->
+      <div id="panel-vinyl" class="wood-panel" role="dialog" aria-label="黑膠唱片收藏架">
         <div class="panel-title">
-          <span>黑膠與 Spotify 唱片架</span>
+          <span>黑膠唱片收藏架</span>
           <button class="panel-close" data-close type="button" aria-label="關閉">×</button>
         </div>
-        <div class="panel-row">
+        <div class="vinyl-now-bar">
+          <div class="vinyl-now-info">
+            <span id="vinyl-now-dot" class="vinyl-now-dot" style="background:#3b6e52;"></span>
+            <span id="vinyl-now-title" class="vinyl-now-title">微雨 Lo-Fi 書房</span>
+          </div>
+          <span id="vinyl-now-type">YouTube 完整播放</span>
+        </div>
+        <div class="panel-row" style="margin-bottom:8px;">
           <button id="vinyl-play-btn" class="panel-action-btn" type="button" style="flex:1;">放下唱針・開始播放</button>
         </div>
-        <div class="panel-divider"></div>
-        <span class="section-label">嵌入個人 Spotify 歌單或專輯連結</span>
-        <div class="panel-row" style="margin-bottom:4px;">
-          <input id="spotify-url-input" class="panel-input" type="text" placeholder="貼上 open.spotify.com 連結" />
-          <button id="spotify-apply-btn" class="panel-action-btn" type="button">載入</button>
+
+        <span class="section-label">選擇黑膠唱片（點選即時換片與換碟心色標）</span>
+        <div id="vinyl-crate-list" class="vinyl-crate-list"></div>
+
+        <!-- Active YouTube Music Player (full-length playback + real play/pause) -->
+        <div id="vinyl-yt-wrap">
+          <iframe
+            id="vinyl-yt-frame"
+            title="黑膠 YouTube 音樂播放器"
+            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+            referrerpolicy="strict-origin-when-cross-origin"
+          ></iframe>
+          <div id="vinyl-yt-idle" class="player-idle-cover">
+            <strong>唱針已抬起・音樂待機中</strong>
+            <span>點擊上方「放下唱針・開始播放」或任一張唱片即可聆聽完整歌單</span>
+          </div>
         </div>
-        <div id="spotify-msg" class="panel-msg"></div>
-        <div id="spotify-embed-wrap">
+
+        <!-- Active Spotify Embed Player (unloaded cleanly on tonearm lift to guarantee silence) -->
+        <div id="spotify-embed-wrap" style="display:none;">
           <iframe
             id="spotify-frame"
             title="Spotify 音樂播放器"
             allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture"
-            loading="lazy"
           ></iframe>
+          <div id="spotify-stopped-cover" class="player-idle-cover">
+            <strong>唱針已抬起・Spotify 已停止</strong>
+            <span>點擊上方「放下唱針・開始播放」重新載入播放器</span>
+          </div>
         </div>
+        <div id="vinyl-mode-note" class="vinyl-hint-note"></div>
+
+        <div class="panel-divider"></div>
+        <div class="panel-row" style="margin-bottom:0;">
+          <button id="vinyl-toggle-add-btn" class="panel-action-btn subtle" type="button" style="flex:1;">＋ 收藏新黑膠唱片（貼上歌單連結）</button>
+        </div>
+        <div id="vinyl-add-form">
+          <div class="panel-row" style="margin-bottom:6px;">
+            <input id="vinyl-new-title" class="panel-input" type="text" placeholder="唱片名稱（如：下班放鬆爵士）" />
+          </div>
+          <span class="section-label" style="margin-bottom:2px;">選擇碟心標籤顏色</span>
+          <div id="vinyl-color-swatches" class="color-swatch-row">
+            <button class="color-swatch-btn active" data-disc-color="#c94332" type="button" style="background:#c94332;" aria-label="經典紅磚"></button>
+            <button class="color-swatch-btn" data-disc-color="#3b6e52" type="button" style="background:#3b6e52;" aria-label="森林綠"></button>
+            <button class="color-swatch-btn" data-disc-color="#c98a36" type="button" style="background:#c98a36;" aria-label="暖金琥珀"></button>
+            <button class="color-swatch-btn" data-disc-color="#3e5c78" type="button" style="background:#3e5c78;" aria-label="深海靛藍"></button>
+            <button class="color-swatch-btn" data-disc-color="#745a8c" type="button" style="background:#745a8c;" aria-label="薰衣草紫"></button>
+            <button class="color-swatch-btn" data-disc-color="#b85c6e" type="button" style="background:#b85c6e;" aria-label="乾燥玫瑰"></button>
+          </div>
+          <div class="panel-row" style="margin-bottom:4px;">
+            <input id="vinyl-new-url" class="panel-input" type="text" placeholder="貼上 YouTube 歌單/影片 或 Spotify 連結" />
+            <button id="vinyl-add-btn" class="panel-action-btn" type="button">收藏</button>
+          </div>
+        </div>
+        <div id="vinyl-msg" class="panel-msg"></div>
       </div>
 
       <!-- ==================== POPOVER 5: CUSTOM PHOTO FRAME PICKER ==================== -->
@@ -2874,6 +3143,13 @@
 
     const DEFAULT_SPOTIFY_EMBED = 'https://open.spotify.com/embed/playlist/37i9dQZF1DX4WYpdgoIcn6?utm_source=generator&theme=0';
 
+    const DEFAULT_VINYL_RECORDS = [
+      { id: 'rec-lofi',    title: '微雨 Lo-Fi 書房', color: '#3b6e52', sourceType: 'youtube', videoId: 'jfKfPfyJRdk', playlistId: null, builtin: true },
+      { id: 'rec-piano',   title: '月光鋼琴獨奏',    color: '#c98a36', sourceType: 'youtube', videoId: '4oStw0r33so', playlistId: null, builtin: true },
+      { id: 'rec-sleep',   title: '深夜舒眠慢調',    color: '#c94332', sourceType: 'youtube', videoId: 'rUxyKA_-grg', playlistId: null, builtin: true },
+      { id: 'rec-spotify', title: 'Spotify 精選歌單', color: '#745a8c', sourceType: 'spotify', spotifyEmbed: DEFAULT_SPOTIFY_EMBED, builtin: true }
+    ];
+
     const DEFAULT_STATE = {
       breed: 'white', // 'white' | 'lop'
       location: {
@@ -2886,8 +3162,10 @@
       customChannels: [],
       tvMode: 'meadow', // 'meadow' | 'youtube' | 'off'
       tvVideoId: null,
+      tvPlaylistId: null,
       tvMuted: false,
-      spotifyEmbed: DEFAULT_SPOTIFY_EMBED,
+      activeRecordId: 'rec-lofi',
+      customVinylRecords: [],
       holidayOverride: 'auto',
       framePhotos: { wall: null, mantel: null },
       audioVol: { fire: 0.55, rain: 0.45, vinyl: 0.38 }
@@ -2898,13 +3176,26 @@
         const raw = localStorage.getItem(STORAGE_KEY);
         if (!raw) return structuredClone(DEFAULT_STATE);
         const parsed = JSON.parse(raw);
+        const migratedCustomRecords = Array.isArray(parsed.customVinylRecords) ? parsed.customVinylRecords : [];
+        // Migrate legacy saved custom Spotify playlist if present and different from default
+        if (!parsed.customVinylRecords && parsed.spotifyEmbed && parsed.spotifyEmbed !== DEFAULT_SPOTIFY_EMBED) {
+          migratedCustomRecords.push({
+            id: 'rec-custom-legacy',
+            title: '我的 Spotify 歌單',
+            color: '#b85c6e',
+            sourceType: 'spotify',
+            spotifyEmbed: parsed.spotifyEmbed,
+            builtin: false
+          });
+        }
         return {
           ...structuredClone(DEFAULT_STATE),
           ...parsed,
           location: { ...DEFAULT_STATE.location, ...(parsed.location || {}) },
           framePhotos: { ...DEFAULT_STATE.framePhotos, ...(parsed.framePhotos || {}) },
           audioVol: { ...DEFAULT_STATE.audioVol, ...(parsed.audioVol || {}) },
-          customChannels: Array.isArray(parsed.customChannels) ? parsed.customChannels : []
+          customChannels: Array.isArray(parsed.customChannels) ? parsed.customChannels : [],
+          customVinylRecords: migratedCustomRecords
         };
       } catch {
         return structuredClone(DEFAULT_STATE);
@@ -2919,8 +3210,10 @@
           customChannels: state.customChannels,
           tvMode: state.tvMode,
           tvVideoId: state.tvVideoId,
+          tvPlaylistId: state.tvPlaylistId,
           tvMuted: state.tvMuted,
-          spotifyEmbed: state.spotifyEmbed,
+          activeRecordId: state.activeRecordId,
+          customVinylRecords: state.customVinylRecords,
           holidayOverride: state.holidayOverride,
           framePhotos: state.framePhotos,
           audioVol: state.audioVol
@@ -2934,6 +3227,10 @@
     const state = loadState();
     // Always start turntable silent & stationary on fresh page load until user plays music or vinyl crackle
     let manualVinylPlay = false;
+    let tvPlaying = true;
+    let tvLoadedUrl = '';
+    let vinylYtLoadedUrl = '';
+    let selectedNewDiscColor = '#c94332';
     let realTimePhase = 'night';
     let realWeatherKind = 'clear';
     let timeOverride = 'auto'; // 'auto' | 'dawn' | 'day' | 'dusk' | 'night'
@@ -2976,23 +3273,40 @@
     const bunnyBubble = document.getElementById('bunny-bubble');
     const heartsLayer = document.getElementById('hearts-layer');
 
+    const crtScreenMount = document.getElementById('crt-screen-mount');
     const crtMeadow = document.getElementById('crt-meadow-scene');
     const crtIframe = document.getElementById('crt-youtube-frame');
+    const crtShield = document.getElementById('crt-youtube-shield');
     const crtOff = document.getElementById('crt-off-screen');
     const tvPowerLed = document.getElementById('tv-power-led');
     const tvChannelList = document.getElementById('tv-channel-list');
     const tvCustomInput = document.getElementById('tv-custom-input');
     const tvCustomAdd = document.getElementById('tv-custom-add');
     const tvBtnMeadow = document.getElementById('tv-btn-meadow');
+    const tvBtnPlayPause = document.getElementById('tv-btn-playpause');
     const tvBtnMute = document.getElementById('tv-btn-mute');
     const tvBtnPower = document.getElementById('tv-btn-power');
     const tvMsg = document.getElementById('tv-msg');
 
+    const vinylLabelCircle = document.getElementById('vinyl-label-circle');
+    const vinylNowDot = document.getElementById('vinyl-now-dot');
+    const vinylNowTitle = document.getElementById('vinyl-now-title');
+    const vinylNowType = document.getElementById('vinyl-now-type');
     const vinylPlayBtn = document.getElementById('vinyl-play-btn');
-    const spotifyUrlInput = document.getElementById('spotify-url-input');
-    const spotifyApplyBtn = document.getElementById('spotify-apply-btn');
+    const vinylCrateList = document.getElementById('vinyl-crate-list');
+    const vinylYtWrap = document.getElementById('vinyl-yt-wrap');
+    const vinylYtFrame = document.getElementById('vinyl-yt-frame');
+    const vinylYtIdle = document.getElementById('vinyl-yt-idle');
+    const spotifyEmbedWrap = document.getElementById('spotify-embed-wrap');
     const spotifyFrame = document.getElementById('spotify-frame');
-    const spotifyMsg = document.getElementById('spotify-msg');
+    const spotifyStoppedCover = document.getElementById('spotify-stopped-cover');
+    const vinylModeNote = document.getElementById('vinyl-mode-note');
+    const vinylToggleAddBtn = document.getElementById('vinyl-toggle-add-btn');
+    const vinylAddForm = document.getElementById('vinyl-add-form');
+    const vinylNewTitle = document.getElementById('vinyl-new-title');
+    const vinylNewUrl = document.getElementById('vinyl-new-url');
+    const vinylAddBtn = document.getElementById('vinyl-add-btn');
+    const vinylMsg = document.getElementById('vinyl-msg');
 
     const breathingOverlay = document.getElementById('breathing-overlay');
     const breathHaloOuter = document.getElementById('breath-halo-outer');
@@ -3635,8 +3949,8 @@
       table:     { x: 688, y: 830, face: -1, sleep: false, line: '草莓鮮奶油蛋糕香香的！分你一口好不好？' },
       sofa:      { x: 324, y: 714, face: 1,  sleep: false, line: '靠在毛毯沙發上放空，今天的疲憊都交給我吧' },
       fireplace: { x: 1126, y: 696, face: 1, sleep: false, line: '壁爐的火光暖呼呼的，手腳都跟著暖起來了呢' },
-      vinyl:     { x: 1324, y: 726, face: 1, sleep: false, line: '選一張喜歡的唱片或歌單吧，我在旁邊陪你聽～' },
-      tv:        { x: 1168, y: 818, face: 1, sleep: false, line: '陪你窩在小電視前挑一部放鬆影片，什麼都不用想喔' }
+      vinyl:     { x: 1160, y: 748, face: 1, sleep: false, line: '選一張喜歡的唱片或歌單吧，我在旁邊陪你聽～' },
+      tv:        { x: 1144, y: 834, face: 1, sleep: false, line: '陪你窩在小電視前挑一部放鬆影片，什麼都不用想喔' }
     };
 
     const BUNNY_CLICK_LINES = [
@@ -3886,28 +4200,170 @@
       setTimeout(() => el.classList.remove('twitching'), 220);
     }, 5200);
 
-    /* ==================== 8. RETRO CRT TV CONTROLLER ==================== */
-    function parseYouTubeId(input) {
+    /* ==================== 8. RETRO CRT TV CONTROLLER (SCALED LEGAL YOUTUBE PLAYER) ==================== */
+    function parseYouTubeSource(input) {
       const str = (input || '').trim();
       if (!str) return null;
-      if (/^[A-Za-z0-9_-]{11}$/.test(str)) return str;
+      if (/^[A-Za-z0-9_-]{11}$/.test(str)) {
+        return { videoId: str, playlistId: null, key: 'v:' + str };
+      }
       try {
         const u = new URL(str.startsWith('http') ? str : 'https://' + str);
+        if (!/youtube\.com|youtu\.be|youtube-nocookie\.com/i.test(u.hostname)) return null;
+        let videoId = null;
         if (u.hostname.includes('youtu.be')) {
           const id = u.pathname.replace(/^\//, '').split('/')[0];
-          if (/^[A-Za-z0-9_-]{11}$/.test(id)) return id;
+          if (/^[A-Za-z0-9_-]{11}$/.test(id)) videoId = id;
         }
         const v = u.searchParams.get('v');
-        if (v && /^[A-Za-z0-9_-]{11}$/.test(v)) return v;
-        const m = u.pathname.match(/\/(?:embed|shorts|live)\/([A-Za-z0-9_-]{11})/);
-        if (m) return m[1];
+        if (!videoId && v && /^[A-Za-z0-9_-]{11}$/.test(v)) videoId = v;
+        if (!videoId) {
+          const m = u.pathname.match(/\/(?:embed|shorts|live)\/([A-Za-z0-9_-]{11})/);
+          if (m) videoId = m[1];
+        }
+        const listParam = u.searchParams.get('list');
+        const playlistId = listParam && /^[A-Za-z0-9_-]{10,}$/.test(listParam) ? listParam : null;
+        if (!videoId && !playlistId) return null;
+        return { videoId, playlistId, key: (videoId ? 'v:' + videoId : '') + (playlistId ? '|l:' + playlistId : '') };
       } catch {
         return null;
       }
-      return null;
     }
 
-    function applyTvScreen() {
+    function buildYouTubeEmbedUrl({ videoId, playlistId, autoplay = true, mute = false, controls = false }) {
+      const params = new URLSearchParams({
+        enablejsapi: '1',
+        playsinline: '1',
+        rel: '0',
+        modestbranding: '1',
+        fs: '0',
+        autoplay: autoplay ? '1' : '0',
+        mute: mute ? '1' : '0',
+        controls: controls ? '1' : '0'
+      });
+      if (window.location && /^https?:$/i.test(window.location.protocol)) {
+        params.set('origin', window.location.origin);
+      }
+      if (playlistId && !videoId) {
+        params.set('listType', 'playlist');
+        params.set('list', playlistId);
+        return `https://www.youtube.com/embed/videoseries?${params.toString()}`;
+      }
+      if (playlistId) {
+        params.set('list', playlistId);
+      } else {
+        params.set('loop', '1');
+        params.set('playlist', videoId);
+      }
+      return `https://www.youtube.com/embed/${videoId}?${params.toString()}`;
+    }
+
+    function sendYouTubeCommand(iframeEl, func, args = []) {
+      if (!iframeEl || !iframeEl.contentWindow) return;
+      try {
+        iframeEl.contentWindow.postMessage(JSON.stringify({ event: 'command', func, args }), '*');
+      } catch {
+        /* ignore cross-origin postMessage errors */
+      }
+    }
+
+    function registerYouTubeListener(iframeEl, playerId) {
+      if (!iframeEl || !iframeEl.contentWindow) return;
+      try {
+        iframeEl.contentWindow.postMessage(JSON.stringify({ event: 'listening', id: playerId, channel: 'widget' }), '*');
+      } catch {
+        /* ignore */
+      }
+    }
+
+    function syncCrtIframeScale() {
+      const w = crtScreenMount.clientWidth || 132;
+      const h = crtScreenMount.clientHeight || 106;
+      crtIframe.style.transform = `scale(${(w / 360).toFixed(4)}, ${(h / 288).toFixed(4)})`;
+    }
+
+    if (typeof ResizeObserver !== 'undefined') {
+      new ResizeObserver(() => syncCrtIframeScale()).observe(crtScreenMount);
+    }
+    window.addEventListener('resize', syncCrtIframeScale);
+
+    crtIframe.addEventListener('load', () => {
+      if (crtIframe.src && crtIframe.src.includes('youtube.com/embed')) {
+        registerYouTubeListener(crtIframe, 'crt-tv');
+        if (state.tvMode === 'youtube' && tvPlaying) {
+          setTimeout(() => sendYouTubeCommand(crtIframe, 'playVideo'), 260);
+        }
+      }
+    });
+    vinylYtFrame.addEventListener('load', () => {
+      if (vinylYtFrame.src && vinylYtFrame.src.includes('youtube.com/embed')) {
+        registerYouTubeListener(vinylYtFrame, 'vinyl-yt');
+        if (manualVinylPlay) {
+          setTimeout(() => sendYouTubeCommand(vinylYtFrame, 'playVideo'), 260);
+        }
+      }
+    });
+    const startVinylFromCover = () => {
+      manualVinylPlay = true;
+      syncVinylPlayers(true);
+    };
+    vinylYtIdle.addEventListener('click', startVinylFromCover);
+    spotifyStoppedCover.addEventListener('click', startVinylFromCover);
+
+    // Listen to YouTube IFrame postMessage state & embed-error events for both TV and Vinyl Music
+    window.addEventListener('message', e => {
+      if (!e.origin || !e.origin.includes('youtube.com')) return;
+      let data = null;
+      try {
+        data = typeof e.data === 'string' ? JSON.parse(e.data) : e.data;
+      } catch {
+        return;
+      }
+      if (!data) return;
+
+      const isTvMsg = e.source === crtIframe.contentWindow;
+      const isVinylMsg = e.source === vinylYtFrame.contentWindow;
+
+      if (data.event === 'onError') {
+        const code = Number(data.info);
+        if (code === 101 || code === 150 || code === 153) {
+          if (isTvMsg) {
+            tvMsg.textContent = '這支影片被原作者關閉嵌入播放，請換貼其他 YouTube 影片或清單';
+          } else if (isVinylMsg) {
+            vinylMsg.textContent = '這支音樂影片被原作者關閉嵌入，請換貼其他 YouTube 歌單或影片';
+            manualVinylPlay = false;
+            applyVinylVisualState();
+          }
+        }
+      } else if (data.event === 'onStateChange' || (data.event === 'infoDelivery' && data.info && typeof data.info.playerState === 'number')) {
+        const pState = data.event === 'onStateChange' ? Number(data.info) : Number(data.info.playerState);
+        if (isTvMsg) {
+          if (pState === 1) {
+            tvPlaying = true;
+            tvBtnPlayPause.textContent = '暫停';
+            tvBtnPlayPause.classList.remove('selected');
+          } else if (pState === 2 || pState === 0) {
+            tvPlaying = false;
+            tvBtnPlayPause.textContent = '播放';
+            tvBtnPlayPause.classList.add('selected');
+          }
+        } else if (isVinylMsg) {
+          const rec = getActiveVinylRecord();
+          if (rec && rec.sourceType === 'youtube') {
+            if (pState === 1) {
+              manualVinylPlay = true;
+              vinylYtIdle.style.display = 'none';
+              applyVinylVisualState();
+            } else if (pState === 2 || pState === 0) {
+              manualVinylPlay = false;
+              applyVinylVisualState();
+            }
+          }
+        }
+      }
+    });
+
+    function applyTvScreen(forceReload = false) {
       tvBtnMeadow.classList.toggle('selected', state.tvMode === 'meadow');
       tvBtnPower.classList.toggle('selected', state.tvMode === 'off');
       tvBtnMute.classList.toggle('selected', state.tvMuted);
@@ -3915,24 +4371,48 @@
       tvBtnPower.textContent = state.tvMode === 'off' ? '開機' : '關機';
       tvPowerLed.setAttribute('fill', state.tvMode === 'off' ? '#5e453b' : '#92e39a');
 
+      const hasYouTube = state.tvMode === 'youtube' && (state.tvVideoId || state.tvPlaylistId);
+      tvBtnPlayPause.style.display = hasYouTube ? 'inline-flex' : 'none';
+      tvBtnPlayPause.textContent = tvPlaying ? '暫停' : '播放';
+      tvBtnPlayPause.classList.toggle('selected', !tvPlaying);
+
       if (state.tvMode === 'off') {
         crtMeadow.style.display = 'none';
         crtIframe.style.display = 'none';
+        crtShield.style.display = 'none';
         crtIframe.src = 'about:blank';
+        tvLoadedUrl = '';
         crtOff.style.display = 'flex';
-      } else if (state.tvMode === 'youtube' && state.tvVideoId) {
+      } else if (hasYouTube) {
         crtMeadow.style.display = 'none';
         crtOff.style.display = 'none';
         crtIframe.style.display = 'block';
-        const embedUrl = `https://www.youtube.com/embed/${state.tvVideoId}?autoplay=1&rel=0&modestbranding=1&playsinline=1&mute=${state.tvMuted ? 1 : 0}`;
-        if (crtIframe.src !== embedUrl) {
+        crtShield.style.display = 'block';
+        syncCrtIframeScale();
+        const embedUrl = buildYouTubeEmbedUrl({
+          videoId: state.tvVideoId,
+          playlistId: state.tvPlaylistId,
+          autoplay: true,
+          mute: state.tvMuted,
+          controls: false
+        });
+        if (forceReload || tvLoadedUrl !== embedUrl) {
+          tvLoadedUrl = embedUrl;
           crtIframe.src = embedUrl;
+          tvPlaying = true;
+          tvBtnPlayPause.textContent = '暫停';
+          tvBtnPlayPause.classList.remove('selected');
+        }
+        if (window.location && window.location.protocol === 'file:') {
+          tvMsg.textContent = '提示：本機檔案開啟時 YouTube 會阻擋內嵌，請透過線上網址使用電視功能';
         }
       } else {
         state.tvMode = 'meadow';
         crtOff.style.display = 'none';
         crtIframe.style.display = 'none';
+        crtShield.style.display = 'none';
         crtIframe.src = 'about:blank';
+        tvLoadedUrl = '';
         crtMeadow.style.display = 'block';
       }
       renderTvChannelList();
@@ -3945,7 +4425,8 @@
       all.forEach((ch, idx) => {
         const btn = document.createElement('button');
         btn.type = 'button';
-        const isActive = state.tvMode === 'youtube' && state.tvVideoId === ch.id;
+        const isActive = state.tvMode === 'youtube' &&
+          (ch.playlistId ? state.tvPlaylistId === ch.playlistId && state.tvVideoId === (ch.id || null) : state.tvVideoId === ch.id && !state.tvPlaylistId);
         btn.className = 'tv-ch-btn' + (isActive ? ' active' : '');
         const label = document.createElement('span');
         label.textContent = ch.title;
@@ -3961,34 +4442,59 @@
             e.stopPropagation();
             const customIdx = idx - DEFAULT_TV_CHANNELS.length;
             state.customChannels.splice(customIdx, 1);
-            if (state.tvVideoId === ch.id) {
+            if (isActive) {
               state.tvMode = 'meadow';
               state.tvVideoId = null;
+              state.tvPlaylistId = null;
             }
-            applyTvScreen();
+            applyTvScreen(true);
           });
           btn.appendChild(del);
         }
 
         btn.addEventListener('click', () => {
           state.tvMode = 'youtube';
-          state.tvVideoId = ch.id;
+          state.tvVideoId = ch.id || null;
+          state.tvPlaylistId = ch.playlistId || null;
+          tvPlaying = true;
           tvMsg.textContent = '';
-          applyTvScreen();
+          applyTvScreen(true);
         });
         tvChannelList.appendChild(btn);
       });
     }
 
-    /* ==================== 9. VINYL TURNTABLE & SPOTIFY EMBED ==================== */
+    /* ==================== 9. MULTI-DISC VINYL CRATE (YOUTUBE MUSIC + SPOTIFY HARD-STOP) ==================== */
+    function getAllVinylRecords() {
+      return [...DEFAULT_VINYL_RECORDS, ...state.customVinylRecords];
+    }
+
+    function getActiveVinylRecord() {
+      const all = getAllVinylRecords();
+      return all.find(r => r.id === state.activeRecordId) || all[0];
+    }
+
     function isVinylSpinning() {
       return manualVinylPlay || ambience.tracks.vinyl.active;
     }
 
-    function applyVinylState() {
+    function applyVinylVisualState() {
+      const rec = getActiveVinylRecord();
       const spinning = isVinylSpinning();
       stage.classList.toggle('vinyl-playing', spinning);
-      vinylPlayBtn.textContent = spinning ? '抬起唱針・暫停旋轉' : '放下唱針・開始播放';
+      if (vinylLabelCircle && rec) {
+        vinylLabelCircle.setAttribute('fill', rec.color);
+      }
+      if (rec) {
+        vinylNowDot.style.background = rec.color;
+        vinylNowTitle.textContent = rec.title;
+        vinylNowType.textContent = rec.sourceType === 'spotify' ? 'Spotify 嵌入' : 'YouTube 完整播放';
+      }
+      if (spinning) {
+        vinylPlayBtn.textContent = rec && rec.sourceType === 'spotify' ? '抬起唱針・停止 Spotify' : '抬起唱針・暫停播放';
+      } else {
+        vinylPlayBtn.textContent = '放下唱針・開始播放';
+      }
       vinylPlayBtn.classList.toggle('selected', spinning);
     }
 
@@ -4000,10 +4506,153 @@
       return `https://open.spotify.com/embed/${m[1].toLowerCase()}/${m[2]}?utm_source=generator&theme=0`;
     }
 
-    function applySpotifyEmbed() {
-      if (spotifyFrame.src !== state.spotifyEmbed) {
-        spotifyFrame.src = state.spotifyEmbed;
+    function stopAllVinylAudio() {
+      // Pause/unload YouTube music player
+      if (vinylYtLoadedUrl) {
+        sendYouTubeCommand(vinylYtFrame, 'pauseVideo');
       }
+      // Hard-unload Spotify iframe so audio is 100% guaranteed to stop
+      if (spotifyFrame.src && spotifyFrame.src !== 'about:blank') {
+        spotifyFrame.src = 'about:blank';
+      }
+      spotifyStoppedCover.style.display = 'flex';
+    }
+
+    function syncVinylPlayers(startPlaying = false) {
+      const rec = getActiveVinylRecord();
+      if (!rec) return;
+
+      if (rec.sourceType === 'spotify') {
+        // Ensure YouTube music is stopped when switching to Spotify
+        if (vinylYtLoadedUrl) {
+          sendYouTubeCommand(vinylYtFrame, 'pauseVideo');
+          vinylYtFrame.src = 'about:blank';
+          vinylYtLoadedUrl = '';
+        }
+        vinylYtWrap.style.display = 'none';
+        spotifyEmbedWrap.style.display = 'block';
+        vinylModeNote.textContent = 'Spotify 嵌入若受瀏覽器擋 Cookie 僅能試聽 30 秒；抬起唱針會強制停止聲音，建議切換上方 YouTube 唱片享完整播放。';
+
+        if (manualVinylPlay || startPlaying) {
+          spotifyStoppedCover.style.display = 'none';
+          if (spotifyFrame.src !== rec.spotifyEmbed) {
+            spotifyFrame.src = rec.spotifyEmbed;
+          }
+        } else {
+          if (spotifyFrame.src && spotifyFrame.src !== 'about:blank') {
+            spotifyFrame.src = 'about:blank';
+          }
+          spotifyStoppedCover.style.display = 'flex';
+        }
+      } else {
+        // YouTube Music Mode (full songs & playlists + real play/pause)
+        if (spotifyFrame.src && spotifyFrame.src !== 'about:blank') {
+          spotifyFrame.src = 'about:blank';
+        }
+        spotifyEmbedWrap.style.display = 'none';
+        vinylYtWrap.style.display = 'block';
+        vinylModeNote.textContent = 'YouTube 黑膠模式支援完整曲目與歌單，抬起唱針會真正暫停音樂；關掉視窗也會持續在背景播放。';
+
+        const targetUrl = buildYouTubeEmbedUrl({
+          videoId: rec.videoId || null,
+          playlistId: rec.playlistId || null,
+          autoplay: true,
+          mute: false,
+          controls: true
+        });
+
+        if (manualVinylPlay || startPlaying) {
+          vinylYtIdle.style.display = 'none';
+          if (vinylYtLoadedUrl !== targetUrl) {
+            vinylYtLoadedUrl = targetUrl;
+            vinylYtFrame.src = targetUrl;
+          } else {
+            sendYouTubeCommand(vinylYtFrame, 'playVideo');
+          }
+        } else {
+          if (vinylYtLoadedUrl) {
+            sendYouTubeCommand(vinylYtFrame, 'pauseVideo');
+          } else {
+            vinylYtIdle.style.display = 'flex';
+          }
+        }
+      }
+
+      applyVinylVisualState();
+      renderVinylCrate();
+    }
+
+    function selectVinylRecord(recId, autoStart = true) {
+      const rec = getAllVinylRecords().find(r => r.id === recId);
+      if (!rec) return;
+      const changed = state.activeRecordId !== rec.id;
+      state.activeRecordId = rec.id;
+      saveState();
+      if (changed) {
+        // Force fresh load for newly chosen disc
+        vinylYtLoadedUrl = '';
+      }
+      if (autoStart) {
+        manualVinylPlay = true;
+      }
+      vinylMsg.textContent = `已放上「${rec.title}」黑膠唱片`;
+      syncVinylPlayers(autoStart);
+    }
+
+    function renderVinylCrate() {
+      vinylCrateList.innerHTML = '';
+      const all = getAllVinylRecords();
+      all.forEach(rec => {
+        const card = document.createElement('button');
+        card.type = 'button';
+        card.className = 'vinyl-disc-card' + (rec.id === state.activeRecordId ? ' active' : '');
+
+        const discIcon = document.createElement('span');
+        discIcon.className = 'mini-disc-icon';
+        const discLabel = document.createElement('span');
+        discLabel.className = 'mini-disc-label';
+        discLabel.style.background = rec.color;
+        discIcon.appendChild(discLabel);
+        card.appendChild(discIcon);
+
+        const meta = document.createElement('span');
+        meta.className = 'vinyl-disc-meta';
+        const nameEl = document.createElement('span');
+        nameEl.className = 'vinyl-disc-name';
+        nameEl.textContent = rec.title;
+        const srcEl = document.createElement('span');
+        srcEl.className = 'vinyl-disc-src';
+        srcEl.textContent = rec.sourceType === 'spotify' ? 'Spotify' : (rec.playlistId ? 'YT 播放清單' : 'YT 完整音樂');
+        meta.appendChild(nameEl);
+        meta.appendChild(srcEl);
+        card.appendChild(meta);
+
+        if (!rec.builtin) {
+          const del = document.createElement('button');
+          del.type = 'button';
+          del.className = 'vinyl-disc-del';
+          del.textContent = '×';
+          del.title = '移除自訂唱片';
+          del.addEventListener('click', e => {
+            e.stopPropagation();
+            state.customVinylRecords = state.customVinylRecords.filter(item => item.id !== rec.id);
+            if (state.activeRecordId === rec.id) {
+              state.activeRecordId = DEFAULT_VINYL_RECORDS[0].id;
+              manualVinylPlay = false;
+              vinylYtLoadedUrl = '';
+              stopAllVinylAudio();
+            }
+            saveState();
+            syncVinylPlayers(false);
+          });
+          card.appendChild(del);
+        }
+
+        card.addEventListener('click', () => {
+          selectVinylRecord(rec.id, true);
+        });
+        vinylCrateList.appendChild(card);
+      });
     }
 
     /* ==================== 10. 4-4-6 MINDFUL TEA BREATHING MODE ==================== */
@@ -4187,7 +4836,7 @@
       closeAllPanels();
       target.panel.classList.add('open');
       if (target.btn) target.btn.classList.add('active');
-      if (key === 'vinyl') applySpotifyEmbed();
+      if (key === 'vinyl') renderVinylCrate();
     }
 
     function togglePanel(key) {
@@ -4198,7 +4847,7 @@
       if (!wasOpen) {
         target.panel.classList.add('open');
         if (target.btn) target.btn.classList.add('active');
-        if (key === 'vinyl') applySpotifyEmbed();
+        if (key === 'vinyl') renderVinylCrate();
       }
     }
 
@@ -4310,7 +4959,7 @@
       });
     });
 
-    // Clicking TV frame or standby screen opens YouTube TV settings panel & hops bunny over to keep company
+    // Clicking TV frame, standby screen, or YouTube anti-redirect shield opens TV remote & hops bunny over
     const openTvWithBunny = e => {
       e.stopPropagation();
       openPanel('tv');
@@ -4319,6 +4968,7 @@
     document.getElementById('interactive-tv').addEventListener('click', openTvWithBunny);
     crtMeadow.addEventListener('click', openTvWithBunny);
     crtOff.addEventListener('click', openTvWithBunny);
+    crtShield.addEventListener('click', openTvWithBunny);
 
     // Clicking vinyl turntable opens Vinyl/Spotify music settings panel & hops bunny over (without force-spinning while silent)
     document.getElementById('interactive-vinyl').addEventListener('click', e => {
@@ -4367,73 +5017,123 @@
       toggleBtn.addEventListener('click', () => {
         const isOn = ambience.toggle(track);
         toggleBtn.classList.toggle('on', isOn);
-        if (track === 'vinyl') applyVinylState();
+        if (track === 'vinyl') applyVinylVisualState();
       });
       slider.addEventListener('input', () => {
         ambience.setVolume(track, parseFloat(slider.value));
       });
     });
 
-    // TV Remote Controls
+    // TV Remote Controls (real postMessage play/pause/mute without reloading)
     tvBtnMeadow.addEventListener('click', () => {
       state.tvMode = 'meadow';
-      applyTvScreen();
+      tvMsg.textContent = '';
+      applyTvScreen(false);
+    });
+    tvBtnPlayPause.addEventListener('click', () => {
+      if (state.tvMode !== 'youtube') return;
+      tvPlaying = !tvPlaying;
+      sendYouTubeCommand(crtIframe, tvPlaying ? 'playVideo' : 'pauseVideo');
+      tvBtnPlayPause.textContent = tvPlaying ? '暫停' : '播放';
+      tvBtnPlayPause.classList.toggle('selected', !tvPlaying);
     });
     tvBtnMute.addEventListener('click', () => {
       state.tvMuted = !state.tvMuted;
-      applyTvScreen();
+      tvBtnMute.classList.toggle('selected', state.tvMuted);
+      tvBtnMute.textContent = state.tvMuted ? '已靜音' : '靜音';
+      if (state.tvMode === 'youtube' && tvLoadedUrl) {
+        sendYouTubeCommand(crtIframe, state.tvMuted ? 'mute' : 'unMute');
+      }
+      saveState();
     });
     tvBtnPower.addEventListener('click', () => {
-      state.tvMode = state.tvMode === 'off' ? (state.tvVideoId ? 'youtube' : 'meadow') : 'off';
-      applyTvScreen();
+      state.tvMode = state.tvMode === 'off' ? ((state.tvVideoId || state.tvPlaylistId) ? 'youtube' : 'meadow') : 'off';
+      applyTvScreen(true);
     });
     tvCustomAdd.addEventListener('click', () => {
-      const id = parseYouTubeId(tvCustomInput.value);
-      if (!id) {
-        tvMsg.textContent = '請輸入有效的 YouTube 網址或 11 碼影片 ID';
+      const parsed = parseYouTubeSource(tvCustomInput.value);
+      if (!parsed) {
+        tvMsg.textContent = '請輸入有效的 YouTube 影片或播放清單網址';
         return;
       }
-      const exists = [...DEFAULT_TV_CHANNELS, ...state.customChannels].some(c => c.id === id);
+      const all = [...DEFAULT_TV_CHANNELS, ...state.customChannels];
+      const exists = all.some(c => (c.id || null) === parsed.videoId && (c.playlistId || null) === parsed.playlistId);
       if (!exists) {
-        state.customChannels.push({ id, title: `自訂頻道 (${id.slice(0, 6)}…)`, builtin: false });
+        const shortTag = parsed.playlistId && !parsed.videoId
+          ? `自訂清單 (${parsed.playlistId.slice(0, 6)}…)`
+          : `自訂頻道 (${(parsed.videoId || parsed.playlistId).slice(0, 6)}…)`;
+        state.customChannels.push({ id: parsed.videoId, playlistId: parsed.playlistId, title: shortTag, builtin: false });
       }
       state.tvMode = 'youtube';
-      state.tvVideoId = id;
+      state.tvVideoId = parsed.videoId;
+      state.tvPlaylistId = parsed.playlistId;
+      tvPlaying = true;
       tvCustomInput.value = '';
-      tvMsg.textContent = '已切換至復古電視播放';
-      applyTvScreen();
+      tvMsg.textContent = '已切換至復古電視播放（點螢幕可隨時開啟遙控器）';
+      applyTvScreen(true);
     });
     tvCustomInput.addEventListener('keydown', e => {
       if (e.key === 'Enter') tvCustomAdd.click();
     });
 
-    // Vinyl & Spotify Controls
+    // Vinyl Crate & Dual Audio (YouTube Music real pause + Spotify hard-stop) Controls
     vinylPlayBtn.addEventListener('click', () => {
       if (isVinylSpinning()) {
         manualVinylPlay = false;
+        stopAllVinylAudio();
         if (ambience.tracks.vinyl.active) {
           ambience.toggle('vinyl', false);
           document.getElementById('toggle-vinyl').classList.remove('on');
         }
+        applyVinylVisualState();
       } else {
         manualVinylPlay = true;
+        syncVinylPlayers(true);
       }
-      applyVinylState();
     });
-    spotifyApplyBtn.addEventListener('click', () => {
-      const embed = parseSpotifyEmbedUrl(spotifyUrlInput.value);
-      if (!embed) {
-        spotifyMsg.textContent = '請貼上有效的 open.spotify.com 歌單或專輯連結';
+
+    vinylToggleAddBtn.addEventListener('click', () => {
+      const open = vinylAddForm.classList.toggle('open');
+      vinylToggleAddBtn.textContent = open ? '收起新增表單' : '＋ 收藏新黑膠唱片（貼上歌單連結）';
+    });
+
+    document.querySelectorAll('[data-disc-color]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        selectedNewDiscColor = btn.dataset.discColor;
+        document.querySelectorAll('[data-disc-color]').forEach(b => b.classList.toggle('active', b === btn));
+      });
+    });
+
+    vinylAddBtn.addEventListener('click', () => {
+      const rawUrl = (vinylNewUrl.value || '').trim();
+      const yt = parseYouTubeSource(rawUrl);
+      const sp = parseSpotifyEmbedUrl(rawUrl);
+      if (!yt && !sp) {
+        vinylMsg.textContent = '請貼上有效的 YouTube 影片／播放清單 或 Spotify 歌單連結';
         return;
       }
-      state.spotifyEmbed = embed;
-      saveState();
-      applySpotifyEmbed();
-      spotifyUrlInput.value = '';
-      spotifyMsg.textContent = '已載入歌單！播放音樂時可點擊上方「放下唱針」同步轉動黑膠';
+      const customTitle = (vinylNewTitle.value || '').trim() ||
+        (sp ? `自訂 Spotify 唱片 ${state.customVinylRecords.length + 1}` : `自訂黑膠唱片 ${state.customVinylRecords.length + 1}`);
+      const newRec = {
+        id: 'rec-custom-' + Date.now().toString(36),
+        title: customTitle.slice(0, 22),
+        color: selectedNewDiscColor,
+        sourceType: sp ? 'spotify' : 'youtube',
+        videoId: yt ? yt.videoId : null,
+        playlistId: yt ? yt.playlistId : null,
+        spotifyEmbed: sp || null,
+        builtin: false
+      };
+      state.customVinylRecords.push(newRec);
+      vinylNewTitle.value = '';
+      vinylNewUrl.value = '';
+      vinylAddForm.classList.remove('open');
+      vinylToggleAddBtn.textContent = '＋ 收藏新黑膠唱片（貼上歌單連結）';
+      selectVinylRecord(newRec.id, true);
+      vinylMsg.textContent = `已收藏並放上「${newRec.title}」黑膠唱片！`;
     });
-    spotifyUrlInput.addEventListener('keydown', e => {
-      if (e.key === 'Enter') spotifyApplyBtn.click();
+    vinylNewUrl.addEventListener('keydown', e => {
+      if (e.key === 'Enter') vinylAddBtn.click();
     });
 
     // Mindful Tea Breathing Controls
@@ -4452,8 +5152,9 @@
     applyBunnyBreed(state.breed);
     setBunnySleeping(true);
     setBunnyTransform(bunnyState.x, bunnyState.y, 0, 1, 1, 0, 0);
-    applyTvScreen();
-    applyVinylState();
+    syncCrtIframeScale();
+    applyTvScreen(false);
+    syncVinylPlayers(false);
     applyFramePhotos();
     updateClockAndAtmosphere();
     applySceneAtmosphere();
