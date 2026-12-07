@@ -517,6 +517,17 @@
       flex-shrink: 0;
     }
 
+    /* Bottom-left Wardrobe & Family Personality Button */
+    #ui-bottom-left {
+      position: absolute;
+      bottom: 14px;
+      left: 16px;
+      z-index: 30;
+      display: flex;
+      gap: 10px;
+      align-items: center;
+    }
+
     /* Bottom-right 4 Healing Tool Buttons */
     #ui-bottom-right {
       position: absolute;
@@ -599,6 +610,81 @@
       width: min(304px, calc(100% - 32px));
       max-height: calc(100% - 92px);
       overflow-y: auto;
+    }
+    #panel-wardrobe {
+      bottom: 68px;
+      left: 16px;
+      width: min(352px, calc(100% - 32px));
+      max-height: calc(100% - 92px);
+      overflow-y: auto;
+    }
+    .wardrobe-section-label {
+      font-size: 11px;
+      color: var(--glass-muted);
+      letter-spacing: 0.04em;
+      margin: 2px 0 6px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .wardrobe-member-tabs {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 6px;
+      margin-bottom: 8px;
+    }
+    .wardrobe-member-btn {
+      padding: 6px 4px;
+      border-radius: 9px;
+      border: 1px solid rgba(235, 208, 150, 0.24);
+      background: rgba(255, 245, 230, 0.07);
+      color: var(--glass-text);
+      font-size: 11.5px;
+      font-weight: 500;
+      cursor: pointer;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      transition: background 0.15s ease, border-color 0.15s ease;
+    }
+    .wardrobe-member-btn:hover {
+      background: rgba(255, 245, 230, 0.14);
+    }
+    .wardrobe-member-btn.active {
+      background: rgba(212, 155, 76, 0.88);
+      color: #2b180d;
+      border-color: #f6dca0;
+      font-weight: 700;
+    }
+    .wardrobe-subtabs {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 6px;
+      margin-bottom: 10px;
+    }
+    .wardrobe-textarea {
+      width: 100%;
+      min-height: 76px;
+      padding: 8px 10px;
+      border-radius: 9px;
+      border: 1px solid rgba(235, 208, 150, 0.3);
+      background: rgba(22, 13, 8, 0.65);
+      color: var(--glass-text);
+      font-family: inherit;
+      font-size: 12px;
+      line-height: 1.48;
+      resize: vertical;
+      outline: none;
+    }
+    .wardrobe-textarea:focus {
+      border-color: var(--gold);
+    }
+    .wardrobe-trait-hint {
+      font-size: 11px;
+      color: #ebd3a6;
+      line-height: 1.45;
+      margin: 4px 0 8px;
+      min-height: 16px;
     }
     .photo-preview-box {
       width: 100%;
@@ -1523,9 +1609,10 @@
 
     @media (max-width: 720px) {
       .tool-btn { width: 40px; height: 40px; }
-      #ui-bottom-right { bottom: 10px; gap: 7px; }
+      #ui-bottom-left, #ui-bottom-right { bottom: 10px; gap: 7px; }
       #ui-top-right { top: 10px; right: 10px; }
       #panel-audio, #panel-tv, #panel-vinyl { bottom: 58px; right: 10px; }
+      #panel-photo, #panel-wardrobe { bottom: 58px; left: 10px; }
       #panel-location { top: 52px; right: 10px; }
     }
   </style>
@@ -3110,258 +3197,269 @@
           </g>
         </g>
 
-        <!-- ==================== 6. BUNNY FAMILY OF FOUR (DYNAMICALLY Y-SORTED, BEHIND FOREGROUND TV) ==================== -->
+        <!-- ==================== 6. SYLVANIAN-STYLE UPRIGHT BUNNY FAMILY OF FOUR (DYNAMICALLY Y-SORTED, BEHIND FOREGROUND TV) ==================== -->
         <g id="bunny-family-layer">
 
-          <!-- ===== 1. DAD BUNNY (爸爸兔：灰棕立耳 + 極細復古圓框眼鏡, 1.12x) ===== -->
-          <g id="bunny-dad" class="bunny-actor hotspot" data-bunny-id="dad" transform="translate(324, 714)" role="button" tabindex="0" aria-label="灰棕立耳爸爸兔">
-            <g class="bunny-scale-wrap" transform="translate(0, 36) scale(1.12) translate(0, -36)">
-              <ellipse class="bunny-shadow" cx="0" cy="36" rx="45" ry="12" fill="#2c140c" opacity="0.34" stroke="none" />
+          <!-- ===== 1. DAD BUNNY (爸爸兔：灰棕立耳直立站姿・戴圓框眼鏡・沉穩顧家, 1.62x) ===== -->
+          <g id="bunny-dad" class="bunny-actor hotspot" data-bunny-id="dad" transform="translate(330, 722)" role="button" tabindex="0" aria-label="爸爸兔">
+            <g class="bunny-scale-wrap" transform="translate(0, 36) scale(1.62) translate(0, -36)">
+              <ellipse class="bunny-shadow" cx="0" cy="36" rx="28" ry="8.5" fill="#2c140c" opacity="0.34" stroke="none" />
               <g class="bunny-motion" transform="translate(0, 0) scale(1, 1)">
                 <g class="bunny-breathe-wrap" style="--bdur:3.6s; --bdel:-0.6s" stroke="#3d281c" stroke-linejoin="round" stroke-linecap="round">
-                  <!-- Fluffy Tail -->
-                  <circle cx="-42" cy="14" r="15" fill="#d8cec3" stroke-width="2.5" />
-                  <path d="M-48,8 Q-54,14 -46,20" fill="none" stroke="#9e8c7e" stroke-width="1.9" />
-                  <!-- Warm Grey-Brown Plump Body -->
-                  <path d="M-38,24 C-46,2 -34,-24 -2,-26 C26,-26 42,-8 40,18 C38,34 22,38 -2,38 C-26,38 -35,34 -38,24 Z" fill="url(#fur-dad)" stroke-width="2.7" />
-                  <!-- Soft Taupe-Cream Chest Highlight -->
-                  <ellipse cx="16" cy="15" rx="19" ry="16" fill="#cfc2b6" opacity="0.68" stroke="none" />
-                  <!-- Soft Paws -->
-                  <ellipse cx="-16" cy="33" rx="13" ry="7.5" fill="#b4a395" stroke-width="2.2" />
-                  <ellipse cx="22" cy="33" rx="12" ry="7" fill="#c7b8aa" stroke-width="2.2" />
-                  <!-- Standing Long Ears -->
+                  <!-- Fluffy Cotton Tail behind hip -->
+                  <circle cx="-20" cy="14" r="8.2" fill="#d8cec3" stroke-width="1.75" />
+                  <!-- Upright Standing Feet -->
+                  <ellipse cx="-10" cy="34" rx="9.2" ry="5.2" fill="url(#fur-dad)" stroke-width="1.8" />
+                  <ellipse cx="10" cy="34" rx="9.2" ry="5.2" fill="url(#fur-dad)" stroke-width="1.8" />
+                  <path d="M-12,35 L-12,38 M-8,35 L-8,38 M8,35 L8,38 M12,35 L12,38" fill="none" stroke="#523727" stroke-width="1.0" opacity="0.7" />
+                  <!-- Relaxed Upright Plush Arms -->
+                  <path d="M-17,-3 C-25,3 -26,14 -21,19 C-18,22 -13,18 -13,11" fill="url(#fur-dad)" stroke-width="1.8" />
+                  <path d="M17,-3 C25,3 26,14 21,19 C18,22 13,18 13,11" fill="url(#fur-dad)" stroke-width="1.8" />
+                  <!-- Upright Plush Body Base -->
+                  <path d="M-17,-9 C-20,6 -19,23 -15,32 L15,32 C19,23 20,6 17,-9 Z" fill="url(#fur-dad)" stroke-width="1.8" />
+                  <!-- Dynamic Seasonal / Holiday Outfit Layer -->
+                  <g class="bunny-outfit-slot"></g>
+                  <!-- Dynamic Neck Accessory Layer (e.g. Scarf) -->
+                  <g class="bunny-neck-accessory-slot"></g>
+                  <!-- Standing Long Sylvanian Ears -->
                   <g class="ear-twitch-target">
-                    <g transform="translate(10, -48) rotate(-12)">
-                      <ellipse cx="0" cy="-24" rx="10.4" ry="29" fill="url(#fur-dad)" stroke-width="2.5" />
-                      <ellipse cx="1" cy="-22" rx="5.0" ry="20" fill="#d9aba7" stroke="none" />
+                    <g transform="translate(-12, -50) rotate(-13)">
+                      <ellipse cx="0" cy="-21" rx="8.4" ry="25" fill="url(#fur-dad)" stroke-width="1.85" />
+                      <ellipse cx="0.6" cy="-20" rx="4.2" ry="17.5" fill="#d9aba7" stroke="none" />
                     </g>
-                    <g transform="translate(26, -46) rotate(9)">
-                      <ellipse cx="0" cy="-25" rx="10.6" ry="30" fill="url(#fur-dad)" stroke-width="2.5" />
-                      <ellipse cx="-1" cy="-23" rx="5.2" ry="21" fill="#d9aba7" stroke="none" />
+                    <g transform="translate(12, -50) rotate(13)">
+                      <ellipse cx="0" cy="-21" rx="8.4" ry="25" fill="url(#fur-dad)" stroke-width="1.85" />
+                      <ellipse cx="-0.6" cy="-20" rx="4.2" ry="17.5" fill="#d9aba7" stroke="none" />
                     </g>
                   </g>
-                  <!-- Fluffy Round Head -->
-                  <ellipse cx="22" cy="-26" rx="31" ry="27" fill="url(#fur-dad)" stroke-width="2.7" />
-                  <!-- Soft Lighter Muzzle Cloud -->
-                  <ellipse cx="27" cy="-17" rx="15" ry="9" fill="#d7cbc0" opacity="0.6" stroke="none" />
-                  <!-- Cheek Tuft -->
-                  <path d="M-6,-22 Q-11,-18 -6,-14" fill="none" stroke="#3d281c" stroke-width="2.1" />
-                  <!-- Subtle Warm Cheeks -->
-                  <ellipse cx="11" cy="-16" rx="7" ry="4" fill="#d98f94" opacity="0.44" stroke="none" />
-                  <ellipse cx="42" cy="-16" rx="6" ry="3.6" fill="#d98f94" opacity="0.4" stroke="none" />
+                  <!-- Round Flocked Sylvanian Head -->
+                  <path d="M-24,-28 C-25,-45 -14,-55 0,-55 C14,-55 25,-45 24,-28 C26,-14 17,-5 0,-5 C-17,-5 -26,-14 -24,-28 Z" fill="url(#fur-dad)" stroke-width="1.9" />
+                  <!-- Soft Pale Flocked Muzzle Cloud & Rosy Cheeks -->
+                  <ellipse cx="0" cy="-18.5" rx="11.5" ry="7.2" fill="#d8ccc1" opacity="0.66" stroke="none" />
+                  <ellipse cx="-16" cy="-20" rx="6.2" ry="3.8" fill="#d98f94" opacity="0.46" stroke="none" />
+                  <ellipse cx="16" cy="-20" rx="6.2" ry="3.8" fill="#d98f94" opacity="0.46" stroke="none" />
                   <!-- Awake Eyes -->
                   <g class="bunny-eyes-awake">
-                    <circle cx="15" cy="-27" r="3.6" fill="#2e1b12" stroke="none" />
-                    <circle cx="16.1" cy="-28.2" r="1.2" fill="#ffffff" stroke="none" />
-                    <circle cx="38" cy="-27" r="3.6" fill="#2e1b12" stroke="none" />
-                    <circle cx="39.1" cy="-28.2" r="1.2" fill="#ffffff" stroke="none" />
-                  </g>
-                  <!-- Peaceful Sleeping Eyelids -->
-                  <g class="bunny-eyes-sleep" opacity="0" fill="none" stroke="#3d281c" stroke-width="2.3">
-                    <path d="M10,-26 Q15,-21 20,-26" />
-                    <path d="M33,-26 Q38,-21 43,-26" />
-                  </g>
-                  <!-- Delicate Antique Brass Round Glasses (極細圓框眼鏡) -->
-                  <g fill="#fff8ec" fill-opacity="0.16" stroke="#c89b54" stroke-width="1.85">
-                    <circle cx="15" cy="-26.5" r="8.4" />
-                    <circle cx="38" cy="-26.5" r="8.4" />
-                    <path d="M23.4,-27 Q26.5,-29 29.6,-27" fill="none" />
-                    <path d="M6.6,-27 L2,-28" fill="none" stroke-width="1.5" />
-                  </g>
-                  <!-- Tiny Nose & Gentle Smile -->
-                  <ellipse cx="27" cy="-19.5" rx="3.7" ry="2.5" fill="#cf8186" stroke="none" />
-                  <path d="M27,-17 Q24,-13.2 21,-15.2 M27,-17 Q30,-13.2 33,-15.2" fill="none" stroke="#4d3325" stroke-width="1.8" />
-                </g>
-              </g>
-              <g fill="#fff6e5" stroke="#5b3b27" stroke-width="1.2" font-size="14" font-weight="700">
-                <text class="sleep-z" x="48" y="-44" style="--zdel:0s">z</text>
-                <text class="sleep-z" x="58" y="-56" style="--zdel:1.1s" font-size="17">z</text>
-                <circle class="sleep-z" cx="44" cy="-38" r="5" fill="#fff7ea" fill-opacity="0.72" style="--zdel:2.2s" />
-              </g>
-            </g>
-          </g>
-
-          <!-- ===== 2. MOM BUNNY (媽媽兔：原雪白立耳純毛茸茸, 1.00x) ===== -->
-          <g id="bunny-mom" class="bunny-actor hotspot sleeping" data-bunny-id="mom" transform="translate(848, 742)" role="button" tabindex="0" aria-label="雪白立耳媽媽兔">
-            <g class="bunny-scale-wrap" transform="translate(0, 36) scale(1) translate(0, -36)">
-              <ellipse class="bunny-shadow" cx="0" cy="36" rx="44" ry="12" fill="#2c140c" opacity="0.34" stroke="none" />
-              <g class="bunny-motion" transform="translate(0, 0) scale(1, 1)">
-                <g class="bunny-breathe-wrap" style="--bdur:3.2s; --bdel:0s" stroke="#3d281c" stroke-linejoin="round" stroke-linecap="round">
-                  <!-- Fluffy Cotton Tail -->
-                  <circle cx="-42" cy="14" r="15" fill="#ffffff" stroke-width="2.6" />
-                  <path d="M-48,8 Q-54,14 -46,20" fill="none" stroke="#e6d6c3" stroke-width="2" />
-                  <!-- Soft Rear Haunch & Plump Round Body -->
-                  <path d="M-38,24 C-46,2 -34,-24 -2,-26 C26,-26 42,-8 40,18 C38,34 22,38 -2,38 C-26,38 -35,34 -38,24 Z" fill="url(#fur-white)" stroke-width="2.8" />
-                  <!-- Fluffy fur tufts along chest & paws -->
-                  <ellipse cx="-16" cy="33" rx="13" ry="7.5" fill="#faf3e8" stroke-width="2.3" />
-                  <ellipse cx="22" cy="33" rx="12" ry="7" fill="#fffdf9" stroke-width="2.3" />
-                  <!-- Standing Long Ears -->
-                  <g class="ear-twitch-target">
-                    <g transform="translate(10, -48) rotate(-14)">
-                      <ellipse cx="0" cy="-24" rx="10.5" ry="29" fill="url(#fur-white)" stroke-width="2.6" />
-                      <ellipse cx="1" cy="-22" rx="5.2" ry="20" fill="#f5b9c0" stroke="none" />
-                    </g>
-                    <g transform="translate(26, -46) rotate(11)">
-                      <ellipse cx="0" cy="-25" rx="10.8" ry="30" fill="url(#fur-white)" stroke-width="2.6" />
-                      <ellipse cx="-1" cy="-23" rx="5.4" ry="21" fill="#f5b9c0" stroke="none" />
-                    </g>
-                  </g>
-                  <!-- Fluffy Round Head -->
-                  <ellipse cx="22" cy="-26" rx="31" ry="27" fill="url(#fur-white)" stroke-width="2.8" />
-                  <!-- Subtle Fluffy Cheek Tufts -->
-                  <path d="M-6,-22 Q-11,-18 -6,-14" fill="none" stroke="#3d281c" stroke-width="2.2" />
-                  <!-- Rosy Shy Cheeks -->
-                  <ellipse cx="12" cy="-16" rx="7.5" ry="4.5" fill="#f4a8b0" opacity="0.58" stroke="none" />
-                  <ellipse cx="42" cy="-16" rx="6.5" ry="4" fill="#f4a8b0" opacity="0.52" stroke="none" />
-                  <!-- Awake Eyes -->
-                  <g class="bunny-eyes-awake">
-                    <circle cx="15" cy="-27" r="3.8" fill="#362116" stroke="none" />
-                    <circle cx="16.2" cy="-28.3" r="1.3" fill="#ffffff" stroke="none" />
-                    <circle cx="38" cy="-27" r="3.8" fill="#362116" stroke="none" />
-                    <circle cx="39.2" cy="-28.3" r="1.3" fill="#ffffff" stroke="none" />
-                  </g>
-                  <!-- Peaceful Sleeping Eyelids -->
-                  <g class="bunny-eyes-sleep" opacity="0" fill="none" stroke="#3d281c" stroke-width="2.4">
-                    <path d="M10,-26 Q15,-21 20,-26" />
-                    <path d="M33,-26 Q38,-21 43,-26" />
-                  </g>
-                  <!-- Tiny Pink Nose & Gentle Mouth -->
-                  <ellipse cx="27" cy="-20" rx="3.8" ry="2.6" fill="#eb8d96" stroke="none" />
-                  <path d="M27,-17.5 Q24,-13.5 21,-15.5 M27,-17.5 Q30,-13.5 33,-15.5" fill="none" stroke="#5e3e2d" stroke-width="1.8" />
-                </g>
-              </g>
-              <g fill="#fff6e5" stroke="#5b3b27" stroke-width="1.2" font-size="14" font-weight="700">
-                <text class="sleep-z" x="48" y="-44" style="--zdel:0s">z</text>
-                <text class="sleep-z" x="58" y="-56" style="--zdel:1.1s" font-size="17">z</text>
-                <circle class="sleep-z" cx="44" cy="-38" r="5" fill="#fff7ea" fill-opacity="0.72" style="--zdel:2.2s" />
-              </g>
-            </g>
-          </g>
-
-          <!-- ===== 3. SON BUNNY (兒子兔：奶油立耳 + 俏皮小呆毛, 0.76x) ===== -->
-          <g id="bunny-son" class="bunny-actor hotspot" data-bunny-id="son" transform="translate(688, 830)" role="button" tabindex="0" aria-label="奶油立耳兒子兔">
-            <g class="bunny-scale-wrap" transform="translate(0, 36) scale(0.76) translate(0, -36)">
-              <ellipse class="bunny-shadow" cx="0" cy="36" rx="43" ry="12" fill="#2c140c" opacity="0.34" stroke="none" />
-              <g class="bunny-motion" transform="translate(0, 0) scale(-1, 1)">
-                <g class="bunny-breathe-wrap" style="--bdur:2.7s; --bdel:-1.3s" stroke="#3d281c" stroke-linejoin="round" stroke-linecap="round">
-                  <!-- Fluffy Cream Tail -->
-                  <circle cx="-41" cy="14" r="15.5" fill="#fffaf0" stroke-width="3.0" />
-                  <path d="M-47,8 Q-53,14 -45,20" fill="none" stroke="#dec9a7" stroke-width="2.1" />
-                  <!-- Plump Little Cream Body -->
-                  <path d="M-38,24 C-46,2 -34,-24 -2,-26 C26,-26 42,-8 40,18 C38,34 22,38 -2,38 C-26,38 -35,34 -38,24 Z" fill="url(#fur-son)" stroke-width="3.2" />
-                  <!-- Soft Vanilla Tummy -->
-                  <ellipse cx="14" cy="16" rx="18" ry="15" fill="#fffaf0" opacity="0.72" stroke="none" />
-                  <!-- Paws -->
-                  <ellipse cx="-16" cy="33" rx="13" ry="7.5" fill="#f7ebd5" stroke-width="2.6" />
-                  <ellipse cx="22" cy="33" rx="12" ry="7" fill="#fff7e8" stroke-width="2.6" />
-                  <!-- Perky Standing Ears -->
-                  <g class="ear-twitch-target">
-                    <g transform="translate(9, -47) rotate(-18)">
-                      <ellipse cx="0" cy="-24" rx="10.8" ry="29" fill="url(#fur-son)" stroke-width="3.0" />
-                      <ellipse cx="1" cy="-22" rx="5.2" ry="20" fill="#f3b8b2" stroke="none" />
-                    </g>
-                    <g transform="translate(27, -45) rotate(16)">
-                      <ellipse cx="0" cy="-25" rx="11" ry="30" fill="url(#fur-son)" stroke-width="3.0" />
-                      <ellipse cx="-1" cy="-23" rx="5.4" ry="21" fill="#f3b8b2" stroke="none" />
-                    </g>
-                  </g>
-                  <!-- Round Kid Head -->
-                  <ellipse cx="22" cy="-26" rx="31.5" ry="27.5" fill="url(#fur-son)" stroke-width="3.2" />
-                  <!-- Tiny Playful Crown Fur Tuft -->
-                  <path d="M16,-52 Q21,-61 25,-52 Q30,-57 31,-50" fill="url(#fur-son)" stroke="#3d281c" stroke-width="2.6" />
-                  <!-- Cheek Tuft -->
-                  <path d="M-6,-22 Q-11,-18 -6,-14" fill="none" stroke="#3d281c" stroke-width="2.4" />
-                  <!-- Rosy Energetic Cheeks -->
-                  <ellipse cx="12" cy="-16" rx="7.8" ry="4.6" fill="#f4a4aa" opacity="0.6" stroke="none" />
-                  <ellipse cx="42" cy="-16" rx="6.8" ry="4.2" fill="#f4a4aa" opacity="0.54" stroke="none" />
-                  <!-- Bright Curious Eyes -->
-                  <g class="bunny-eyes-awake">
-                    <circle cx="15" cy="-27" r="4.1" fill="#362116" stroke="none" />
-                    <circle cx="16.4" cy="-28.4" r="1.45" fill="#ffffff" stroke="none" />
-                    <circle cx="38" cy="-27" r="4.1" fill="#362116" stroke="none" />
-                    <circle cx="39.4" cy="-28.4" r="1.45" fill="#ffffff" stroke="none" />
+                    <circle cx="-10.2" cy="-29.5" r="3.4" fill="#2e1b12" stroke="none" />
+                    <circle cx="-9.1" cy="-30.7" r="1.15" fill="#ffffff" stroke="none" />
+                    <circle cx="10.2" cy="-29.5" r="3.4" fill="#2e1b12" stroke="none" />
+                    <circle cx="11.3" cy="-30.7" r="1.15" fill="#ffffff" stroke="none" />
                   </g>
                   <!-- Sleeping Eyelids -->
-                  <g class="bunny-eyes-sleep" opacity="0" fill="none" stroke="#3d281c" stroke-width="2.6">
-                    <path d="M10,-26 Q15,-21 20,-26" />
-                    <path d="M33,-26 Q38,-21 43,-26" />
+                  <g class="bunny-eyes-sleep" opacity="0" fill="none" stroke="#3d281c" stroke-width="1.8">
+                    <path d="M-14.5,-29 Q-10.2,-24.5 -5.8,-29" />
+                    <path d="M5.8,-29 Q10.2,-24.5 14.5,-29" />
                   </g>
-                  <!-- Tiny Nose & Cheerful Mouth -->
-                  <ellipse cx="27" cy="-20" rx="3.9" ry="2.6" fill="#ea8b93" stroke="none" />
-                  <path d="M27,-17.5 Q24,-13.2 21,-15.4 M27,-17.5 Q30,-13.2 33,-15.4" fill="none" stroke="#5e3e2d" stroke-width="2.0" />
+                  <!-- Cute Nose & Warm Dad Smile -->
+                  <path d="M-3,-22.2 Q0,-24.2 3,-22.2 Q0,-19 -3,-22.2 Z" fill="#cf8186" stroke="none" />
+                  <path d="M0,-19.6 Q-3.4,-16 -6.2,-17.8 M0,-19.6 Q3.4,-16 6.2,-17.8" fill="none" stroke="#4d3325" stroke-width="1.45" />
+                  <!-- Dynamic Head / Face Accessory Layer (Glasses, Hat, Bow...) -->
+                  <g class="bunny-head-accessory-slot"></g>
                 </g>
               </g>
-              <g fill="#fff6e5" stroke="#5b3b27" stroke-width="1.3" font-size="15" font-weight="700">
-                <text class="sleep-z" x="48" y="-44" style="--zdel:0.3s">z</text>
-                <text class="sleep-z" x="58" y="-56" style="--zdel:1.4s" font-size="18">z</text>
-                <circle class="sleep-z" cx="44" cy="-38" r="5" fill="#fff7ea" fill-opacity="0.72" style="--zdel:2.5s" />
+              <g fill="#fff6e5" stroke="#5b3b27" stroke-width="1.0" font-size="13" font-weight="700">
+                <text class="sleep-z" x="26" y="-52" style="--zdel:0s">z</text>
+                <text class="sleep-z" x="36" y="-64" style="--zdel:1.1s" font-size="16">z</text>
+                <circle class="sleep-z" cx="22" cy="-46" r="4.2" fill="#fff7ea" fill-opacity="0.72" style="--zdel:2.2s" />
               </g>
             </g>
           </g>
 
-          <!-- ===== 4. DAUGHTER BUNNY (女兒兔：淺褐立耳 + 耳畔極小蝴蝶結, 0.72x) ===== -->
-          <g id="bunny-daughter" class="bunny-actor hotspot sleeping" data-bunny-id="daughter" transform="translate(1106, 702)" role="button" tabindex="0" aria-label="淺褐立耳女兒兔">
-            <g class="bunny-scale-wrap" transform="translate(0, 36) scale(0.72) translate(0, -36)">
-              <ellipse class="bunny-shadow" cx="0" cy="36" rx="43" ry="12" fill="#2c140c" opacity="0.34" stroke="none" />
+          <!-- ===== 2. MOM BUNNY (媽媽兔：雪白立耳直立站姿・愛聽音樂看電視, 1.46x) ===== -->
+          <g id="bunny-mom" class="bunny-actor hotspot" data-bunny-id="mom" transform="translate(1152, 748)" role="button" tabindex="0" aria-label="媽媽兔">
+            <g class="bunny-scale-wrap" transform="translate(0, 36) scale(1.46) translate(0, -36)">
+              <ellipse class="bunny-shadow" cx="0" cy="36" rx="28" ry="8.5" fill="#2c140c" opacity="0.34" stroke="none" />
               <g class="bunny-motion" transform="translate(0, 0) scale(1, 1)">
-                <g class="bunny-breathe-wrap" style="--bdur:2.85s; --bdel:-2.1s" stroke="#3d281c" stroke-linejoin="round" stroke-linecap="round">
-                  <!-- Fluffy Cream-Fawn Tail -->
-                  <circle cx="-41" cy="14" r="15.5" fill="#f7ebdc" stroke-width="3.1" />
-                  <path d="M-47,8 Q-53,14 -45,20" fill="none" stroke="#c8a482" stroke-width="2.1" />
-                  <!-- Soft Light Fawn Body -->
-                  <path d="M-38,24 C-46,2 -34,-24 -2,-26 C26,-26 42,-8 40,18 C38,34 22,38 -2,38 C-26,38 -35,34 -38,24 Z" fill="url(#fur-daughter)" stroke-width="3.3" />
-                  <!-- Soft Cream Belly -->
-                  <ellipse cx="15" cy="16" rx="19" ry="15.5" fill="#f6e9d8" opacity="0.78" stroke="none" />
-                  <!-- Paws -->
-                  <ellipse cx="-16" cy="33" rx="13" ry="7.5" fill="#ebd3ba" stroke-width="2.7" />
-                  <ellipse cx="22" cy="33" rx="12" ry="7" fill="#f5e6d5" stroke-width="2.7" />
-                  <!-- Standing Ears + Tiny Ear-Side Ribbon Bow (耳畔極小蝴蝶結) -->
+                <g class="bunny-breathe-wrap" style="--bdur:3.2s; --bdel:0s" stroke="#3d281c" stroke-linejoin="round" stroke-linecap="round">
+                  <!-- Fluffy Snow-White Cotton Tail -->
+                  <circle cx="-20" cy="14" r="8.2" fill="#ffffff" stroke-width="1.85" />
+                  <!-- Upright Standing Feet -->
+                  <ellipse cx="-10" cy="34" rx="9" ry="5" fill="url(#fur-white)" stroke-width="1.95" />
+                  <ellipse cx="10" cy="34" rx="9" ry="5" fill="url(#fur-white)" stroke-width="1.95" />
+                  <path d="M-12,35 L-12,38 M-8,35 L-8,38 M8,35 L8,38 M12,35 L12,38" fill="none" stroke="#6b4b38" stroke-width="1.05" opacity="0.65" />
+                  <!-- Gentle Upright Plush Arms -->
+                  <path d="M-17,-3 C-25,3 -26,14 -21,19 C-18,22 -13,18 -13,11" fill="url(#fur-white)" stroke-width="1.95" />
+                  <path d="M17,-3 C25,3 26,14 21,19 C18,22 13,18 13,11" fill="url(#fur-white)" stroke-width="1.95" />
+                  <!-- Upright Plush Body Base -->
+                  <path d="M-17,-9 C-20,6 -19,23 -15,32 L15,32 C19,23 20,6 17,-9 Z" fill="url(#fur-white)" stroke-width="1.95" />
+                  <!-- Dynamic Seasonal / Holiday Outfit Layer -->
+                  <g class="bunny-outfit-slot"></g>
+                  <!-- Dynamic Neck Accessory Layer -->
+                  <g class="bunny-neck-accessory-slot"></g>
+                  <!-- Standing Long Sylvanian Ears -->
                   <g class="ear-twitch-target">
-                    <g transform="translate(10, -48) rotate(-13)">
-                      <ellipse cx="0" cy="-24" rx="10.6" ry="29" fill="url(#fur-daughter)" stroke-width="3.1" />
-                      <ellipse cx="1" cy="-22" rx="5.2" ry="20" fill="#f0b3b8" stroke="none" />
+                    <g transform="translate(-12, -50) rotate(-14)">
+                      <ellipse cx="0" cy="-21" rx="8.5" ry="25.5" fill="url(#fur-white)" stroke-width="2.0" />
+                      <ellipse cx="0.6" cy="-20" rx="4.3" ry="18" fill="#f5b9c0" stroke="none" />
                     </g>
-                    <g transform="translate(26, -46) rotate(12)">
-                      <ellipse cx="0" cy="-25" rx="10.8" ry="30" fill="url(#fur-daughter)" stroke-width="3.1" />
-                      <ellipse cx="-1" cy="-23" rx="5.4" ry="21" fill="#f0b3b8" stroke="none" />
-                    </g>
-                    <!-- Tiny Rose Ribbon Bow at Base of Front Ear -->
-                    <g transform="translate(34, -49) rotate(16)">
-                      <path d="M0,0 C-5,-6 -11,-4 -9,1 C-8,5 -3,4 0,1 Z" fill="#e58692" stroke="#3d281c" stroke-width="2.1" />
-                      <path d="M0,0 C5,-6 11,-4 9,1 C8,5 3,4 0,1 Z" fill="#e58692" stroke="#3d281c" stroke-width="2.1" />
-                      <circle cx="0" cy="0.5" r="2.7" fill="#f6b6be" stroke="#3d281c" stroke-width="1.9" />
+                    <g transform="translate(12, -50) rotate(14)">
+                      <ellipse cx="0" cy="-21" rx="8.5" ry="25.5" fill="url(#fur-white)" stroke-width="2.0" />
+                      <ellipse cx="-0.6" cy="-20" rx="4.3" ry="18" fill="#f5b9c0" stroke="none" />
                     </g>
                   </g>
-                  <!-- Round Sweet Head -->
-                  <ellipse cx="22" cy="-26" rx="31.5" ry="27.5" fill="url(#fur-daughter)" stroke-width="3.3" />
-                  <!-- Cheek Tuft -->
-                  <path d="M-6,-22 Q-11,-18 -6,-14" fill="none" stroke="#3d281c" stroke-width="2.4" />
-                  <!-- Rosy Cheeks -->
-                  <ellipse cx="12" cy="-16" rx="8" ry="4.8" fill="#f29fa8" opacity="0.62" stroke="none" />
-                  <ellipse cx="42" cy="-16" rx="7" ry="4.4" fill="#f29fa8" opacity="0.56" stroke="none" />
-                  <!-- Sweet Sparkling Eyes -->
+                  <!-- Round Flocked Snow-White Head -->
+                  <path d="M-24,-28 C-25,-45 -14,-55 0,-55 C14,-55 25,-45 24,-28 C26,-14 17,-5 0,-5 C-17,-5 -26,-14 -24,-28 Z" fill="url(#fur-white)" stroke-width="2.05" />
+                  <!-- Rosy Gentle Cheeks -->
+                  <ellipse cx="-16" cy="-20" rx="6.4" ry="3.8" fill="#f4a8b0" opacity="0.56" stroke="none" />
+                  <ellipse cx="16" cy="-20" rx="6.4" ry="3.8" fill="#f4a8b0" opacity="0.56" stroke="none" />
+                  <!-- Gentle Awake Eyes with Subtle Lashes -->
                   <g class="bunny-eyes-awake">
-                    <circle cx="15" cy="-27" r="4.1" fill="#362116" stroke="none" />
-                    <circle cx="16.4" cy="-28.4" r="1.45" fill="#ffffff" stroke="none" />
-                    <circle cx="38" cy="-27" r="4.1" fill="#362116" stroke="none" />
-                    <circle cx="39.4" cy="-28.4" r="1.45" fill="#ffffff" stroke="none" />
+                    <circle cx="-10.2" cy="-29.5" r="3.5" fill="#362116" stroke="none" />
+                    <circle cx="-9.1" cy="-30.7" r="1.2" fill="#ffffff" stroke="none" />
+                    <path d="M-13.6,-31.5 L-15.4,-33" fill="none" stroke="#3d281c" stroke-width="1.35" />
+                    <circle cx="10.2" cy="-29.5" r="3.5" fill="#362116" stroke="none" />
+                    <circle cx="11.3" cy="-30.7" r="1.2" fill="#ffffff" stroke="none" />
+                    <path d="M13.6,-31.5 L15.4,-33" fill="none" stroke="#3d281c" stroke-width="1.35" />
                   </g>
-                  <!-- Sweet Sleeping Eyelashes -->
+                  <!-- Peaceful Sleeping Eyelids -->
+                  <g class="bunny-eyes-sleep" opacity="0" fill="none" stroke="#3d281c" stroke-width="1.95">
+                    <path d="M-14.5,-29 Q-10.2,-24.2 -5.8,-29" />
+                    <path d="M5.8,-29 Q10.2,-24.2 14.5,-29" />
+                  </g>
+                  <!-- Tiny Pink Nose & Loving Smile -->
+                  <path d="M-3,-22.2 Q0,-24.2 3,-22.2 Q0,-19 -3,-22.2 Z" fill="#eb8d96" stroke="none" />
+                  <path d="M0,-19.6 Q-3.5,-15.8 -6.4,-17.8 M0,-19.6 Q3.5,-15.8 6.4,-17.8" fill="none" stroke="#5e3e2d" stroke-width="1.5" />
+                  <!-- Dynamic Head / Face Accessory Layer -->
+                  <g class="bunny-head-accessory-slot"></g>
+                </g>
+              </g>
+              <g fill="#fff6e5" stroke="#5b3b27" stroke-width="1.05" font-size="13.5" font-weight="700">
+                <text class="sleep-z" x="26" y="-52" style="--zdel:0s">z</text>
+                <text class="sleep-z" x="36" y="-64" style="--zdel:1.1s" font-size="16.5">z</text>
+                <circle class="sleep-z" cx="22" cy="-46" r="4.3" fill="#fff7ea" fill-opacity="0.72" style="--zdel:2.2s" />
+              </g>
+            </g>
+          </g>
+
+          <!-- ===== 3. OLDER SISTER / DAUGHTER BUNNY (姊姊兔：淺褐立耳・比弟弟高・愛睡覺小迷糊, 1.24x) ===== -->
+          <g id="bunny-daughter" class="bunny-actor hotspot sleeping" data-bunny-id="daughter" transform="translate(848, 738)" role="button" tabindex="0" aria-label="姊姊兔">
+            <g class="bunny-scale-wrap" transform="translate(0, 36) scale(1.24) translate(0, -36)">
+              <ellipse class="bunny-shadow" cx="0" cy="36" rx="28" ry="8.5" fill="#2c140c" opacity="0.34" stroke="none" />
+              <g class="bunny-motion" transform="translate(0, 0) scale(1, 1)">
+                <g class="bunny-breathe-wrap" style="--bdur:3.4s; --bdel:-1.9s" stroke="#3d281c" stroke-linejoin="round" stroke-linecap="round">
+                  <!-- Fluffy Cream-Fawn Tail -->
+                  <circle cx="-20" cy="14" r="8.2" fill="#f7ebdc" stroke-width="2.1" />
+                  <!-- Upright Standing Feet -->
+                  <ellipse cx="-10" cy="34" rx="9" ry="5.1" fill="url(#fur-daughter)" stroke-width="2.15" />
+                  <ellipse cx="10" cy="34" rx="9" ry="5.1" fill="url(#fur-daughter)" stroke-width="2.15" />
+                  <path d="M-12,35 L-12,38 M-8,35 L-8,38 M8,35 L8,38 M12,35 L12,38" fill="none" stroke="#5e3e2d" stroke-width="1.15" opacity="0.65" />
+                  <!-- Cozy Relaxed Upright Arms -->
+                  <path d="M-17,-3 C-25,3 -26,14 -21,19 C-18,22 -13,18 -13,11" fill="url(#fur-daughter)" stroke-width="2.15" />
+                  <path d="M17,-3 C25,3 26,14 21,19 C18,22 13,18 13,11" fill="url(#fur-daughter)" stroke-width="2.15" />
+                  <!-- Upright Plush Body Base -->
+                  <path d="M-17,-9 C-20,6 -19,23 -15,32 L15,32 C19,23 20,6 17,-9 Z" fill="url(#fur-daughter)" stroke-width="2.15" />
+                  <!-- Dynamic Seasonal / Holiday Outfit Layer -->
+                  <g class="bunny-outfit-slot"></g>
+                  <!-- Dynamic Neck Accessory Layer -->
+                  <g class="bunny-neck-accessory-slot"></g>
+                  <!-- Standing Long Sylvanian Ears -->
+                  <g class="ear-twitch-target">
+                    <g transform="translate(-12, -50) rotate(-13)">
+                      <ellipse cx="0" cy="-21" rx="8.6" ry="25" fill="url(#fur-daughter)" stroke-width="2.2" />
+                      <ellipse cx="0.6" cy="-20" rx="4.3" ry="17.5" fill="#f0b3b8" stroke="none" />
+                    </g>
+                    <g transform="translate(12, -50) rotate(13)">
+                      <ellipse cx="0" cy="-21" rx="8.6" ry="25" fill="url(#fur-daughter)" stroke-width="2.2" />
+                      <ellipse cx="-0.6" cy="-20" rx="4.3" ry="17.5" fill="#f0b3b8" stroke="none" />
+                    </g>
+                  </g>
+                  <!-- Round Sweet Flocked Head -->
+                  <path d="M-24,-28 C-25,-45 -14,-55 0,-55 C14,-55 25,-45 24,-28 C26,-14 17,-5 0,-5 C-17,-5 -26,-14 -24,-28 Z" fill="url(#fur-daughter)" stroke-width="2.25" />
+                  <!-- Soft Cream Muzzle Cloud & Rosy Cheeks -->
+                  <ellipse cx="0" cy="-18.5" rx="11" ry="6.8" fill="#f6e9d8" opacity="0.58" stroke="none" />
+                  <ellipse cx="-16" cy="-20" rx="6.6" ry="4" fill="#f29fa8" opacity="0.58" stroke="none" />
+                  <ellipse cx="16" cy="-20" rx="6.6" ry="4" fill="#f29fa8" opacity="0.58" stroke="none" />
+                  <!-- Sweet Dreamy Slightly-Sleepy Awake Eyes (just like preview!) -->
+                  <g class="bunny-eyes-awake">
+                    <circle cx="-10.2" cy="-28.8" r="3.4" fill="#362116" stroke="none" />
+                    <circle cx="-9.2" cy="-29.5" r="1.05" fill="#ffffff" stroke="none" />
+                    <path d="M-14.6,-31.4 Q-10.2,-29.2 -5.8,-31.4" fill="none" stroke="#3d281c" stroke-width="2.0" />
+                    <circle cx="10.2" cy="-28.8" r="3.4" fill="#362116" stroke="none" />
+                    <circle cx="11.2" cy="-29.5" r="1.05" fill="#ffffff" stroke="none" />
+                    <path d="M5.8,-31.4 Q10.2,-29.2 14.6,-31.4" fill="none" stroke="#3d281c" stroke-width="2.0" />
+                  </g>
+                  <!-- Sweet Deep-Sleep Curved Eyelashes -->
+                  <g class="bunny-eyes-sleep" opacity="0" fill="none" stroke="#3d281c" stroke-width="2.05">
+                    <path d="M-14.5,-28.5 Q-10.2,-23.5 -5.8,-28.5" />
+                    <path d="M-14.8,-28.5 L-16.8,-25.8" stroke-width="1.45" />
+                    <path d="M5.8,-28.5 Q10.2,-23.5 14.5,-28.5" />
+                    <path d="M14.8,-28.5 L16.8,-25.8" stroke-width="1.45" />
+                  </g>
+                  <!-- Tiny Pink Nose & Gentle Sleepy Smile -->
+                  <path d="M-2.8,-22 Q0,-24 2.8,-22 Q0,-19 -2.8,-22 Z" fill="#e88790" stroke="none" />
+                  <path d="M0,-19.5 Q-3.2,-16.2 -5.8,-17.8 M0,-19.5 Q3.2,-16.2 5.8,-17.8" fill="none" stroke="#5e3e2d" stroke-width="1.6" />
+                  <!-- Dynamic Head / Face Accessory Layer -->
+                  <g class="bunny-head-accessory-slot"></g>
+                </g>
+              </g>
+              <g fill="#fff6e5" stroke="#5b3b27" stroke-width="1.15" font-size="14" font-weight="700">
+                <text class="sleep-z" x="26" y="-52" style="--zdel:0.2s">z</text>
+                <text class="sleep-z" x="36" y="-65" style="--zdel:1.3s" font-size="17">z</text>
+                <circle class="sleep-z" cx="22" cy="-46" r="4.5" fill="#fff7ea" fill-opacity="0.72" style="--zdel:2.4s" />
+              </g>
+            </g>
+          </g>
+
+          <!-- ===== 4. YOUNGER BROTHER / SON BUNNY (弟弟兔：奶油立耳・戴小圓眼鏡・過動愛跳跳搗蛋, 1.06x) ===== -->
+          <g id="bunny-son" class="bunny-actor hotspot" data-bunny-id="son" transform="translate(712, 842)" role="button" tabindex="0" aria-label="弟弟兔">
+            <g class="bunny-scale-wrap" transform="translate(0, 36) scale(1.06) translate(0, -36)">
+              <ellipse class="bunny-shadow" cx="0" cy="36" rx="28" ry="8.5" fill="#2c140c" opacity="0.34" stroke="none" />
+              <g class="bunny-motion" transform="translate(0, 0) scale(-1, 1)">
+                <g class="bunny-breathe-wrap" style="--bdur:2.15s; --bdel:-1.1s" stroke="#3d281c" stroke-linejoin="round" stroke-linecap="round">
+                  <!-- Bouncy Fluffy Cream Tail -->
+                  <circle cx="-21" cy="14" r="8.8" fill="#fffaf0" stroke-width="2.35" />
+                  <!-- Playful Standing Feet (one playfully poised!) -->
+                  <ellipse cx="-10" cy="34" rx="9.2" ry="5.2" fill="url(#fur-son)" stroke-width="2.4" />
+                  <ellipse cx="11" cy="32.5" rx="9.2" ry="5.2" transform="rotate(-12 11 32.5)" fill="url(#fur-son)" stroke-width="2.4" />
+                  <!-- Energetic Joyful Raised Little Arms (just like preview!) -->
+                  <path d="M-16,-1 C-27,-4 -34,-12 -30,-17 C-26,-21 -18,-15 -14,-7" fill="url(#fur-son)" stroke-width="2.4" />
+                  <path d="M16,-1 C27,-4 34,-12 30,-17 C26,-21 18,-15 14,-7" fill="url(#fur-son)" stroke-width="2.4" />
+                  <!-- Upright Plush Body Base -->
+                  <path d="M-17,-9 C-20,6 -19,23 -15,32 L15,32 C19,23 20,6 17,-9 Z" fill="url(#fur-son)" stroke-width="2.4" />
+                  <!-- Dynamic Seasonal / Holiday Outfit Layer -->
+                  <g class="bunny-outfit-slot"></g>
+                  <!-- Dynamic Neck Accessory Layer -->
+                  <g class="bunny-neck-accessory-slot"></g>
+                  <!-- Perky Wide Standing Ears -->
+                  <g class="ear-twitch-target">
+                    <g transform="translate(-13, -50) rotate(-18)">
+                      <ellipse cx="0" cy="-21" rx="8.8" ry="25.5" fill="url(#fur-son)" stroke-width="2.45" />
+                      <ellipse cx="0.6" cy="-20" rx="4.4" ry="18" fill="#f3b8b2" stroke="none" />
+                    </g>
+                    <g transform="translate(13, -50) rotate(18)">
+                      <ellipse cx="0" cy="-21" rx="8.8" ry="25.5" fill="url(#fur-son)" stroke-width="2.45" />
+                      <ellipse cx="-0.6" cy="-20" rx="4.4" ry="18" fill="#f3b8b2" stroke="none" />
+                    </g>
+                  </g>
+                  <!-- Round Kid Flocked Head + Playful Fur Tuft -->
+                  <path d="M-24,-28 C-25,-45 -14,-55 0,-55 C14,-55 25,-45 24,-28 C26,-14 17,-5 0,-5 C-17,-5 -26,-14 -24,-28 Z" fill="url(#fur-son)" stroke-width="2.55" />
+                  <path d="M-5,-54 Q0,-64 4,-54 Q8,-60 10,-52" fill="url(#fur-son)" stroke="#3d281c" stroke-width="2.2" />
+                  <!-- Rosy Energetic Cheeks -->
+                  <ellipse cx="-16" cy="-20" rx="6.6" ry="4" fill="#f4a4aa" opacity="0.6" stroke="none" />
+                  <ellipse cx="16" cy="-20" rx="6.6" ry="4" fill="#f4a4aa" opacity="0.6" stroke="none" />
+                  <!-- Bright Curious Mischievous Eyes -->
+                  <g class="bunny-eyes-awake">
+                    <circle cx="-10.2" cy="-29.5" r="3.6" fill="#362116" stroke="none" />
+                    <circle cx="-9" cy="-30.8" r="1.25" fill="#ffffff" stroke="none" />
+                    <circle cx="10.2" cy="-29.5" r="3.6" fill="#362116" stroke="none" />
+                    <circle cx="11.4" cy="-30.8" r="1.25" fill="#ffffff" stroke="none" />
+                  </g>
+                  <!-- Sleeping Eyelids -->
                   <g class="bunny-eyes-sleep" opacity="0" fill="none" stroke="#3d281c" stroke-width="2.5">
-                    <path d="M10,-26 Q15,-20.5 20,-26" />
-                    <path d="M9.5,-26 L7.2,-23" stroke-width="1.9" />
-                    <path d="M33,-26 Q38,-20.5 43,-26" />
-                    <path d="M43.5,-26 L45.8,-23" stroke-width="1.9" />
+                    <path d="M-14.5,-29 Q-10.2,-24.2 -5.8,-29" />
+                    <path d="M5.8,-29 Q10.2,-24.2 14.5,-29" />
                   </g>
-                  <!-- Tiny Pink Nose & Sweet Smile -->
-                  <ellipse cx="27" cy="-20" rx="3.8" ry="2.5" fill="#e88790" stroke="none" />
-                  <path d="M27,-17.5 Q24,-13.4 21,-15.4 M27,-17.5 Q30,-13.4 33,-15.4" fill="none" stroke="#5e3e2d" stroke-width="2.0" />
+                  <!-- Cute Nose & Cheeky Open Grin -->
+                  <path d="M-3,-22.5 Q0,-24.5 3,-22.5 Q0,-19.3 -3,-22.5 Z" fill="#ea8b93" stroke="none" />
+                  <path d="M-4.2,-18.2 Q0,-12.5 4.2,-18.2 Z" fill="#e5848d" stroke="#5e3e2d" stroke-width="1.6" />
+                  <!-- Dynamic Head / Face Accessory Layer (Round Glasses by default!) -->
+                  <g class="bunny-head-accessory-slot"></g>
                 </g>
               </g>
               <g fill="#fff6e5" stroke="#5b3b27" stroke-width="1.3" font-size="15" font-weight="700">
-                <text class="sleep-z" x="48" y="-44" style="--zdel:0.6s">z</text>
-                <text class="sleep-z" x="58" y="-56" style="--zdel:1.7s" font-size="18">z</text>
-                <circle class="sleep-z" cx="44" cy="-38" r="5" fill="#fff7ea" fill-opacity="0.72" style="--zdel:2.8s" />
+                <text class="sleep-z" x="26" y="-52" style="--zdel:0.4s">z</text>
+                <text class="sleep-z" x="36" y="-65" style="--zdel:1.5s" font-size="18">z</text>
+                <circle class="sleep-z" cx="22" cy="-46" r="4.8" fill="#fff7ea" fill-opacity="0.72" style="--zdel:2.6s" />
               </g>
             </g>
           </g>
@@ -3526,12 +3624,23 @@
 
       <!-- ==================== TOP-RIGHT MINIMAL DOWNLOAD & LOCATION BUTTONS ==================== -->
       <div id="ui-top-right">
-        <button id="location-pill" class="corner-btn" type="button" title="切換城市與場景預覽" aria-label="切換地點">
+      <button id="location-pill" class="corner-btn" type="button" title="切換城市與場景預覽" aria-label="切換地點">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
             <path d="M12 21s-6-5.2-6-10a6 6 0 1 1 12 0c0 4.8-6 10-6 10z" />
             <circle cx="12" cy="11" r="2.2" />
           </svg>
           <span id="location-city-label">台北</span>
+        </button>
+      </div>
+
+      <!-- ==================== BOTTOM-LEFT WARDROBE & FAMILY PERSONALITY BUTTON ==================== -->
+      <div id="ui-bottom-left" role="group" aria-label="兔兔衣櫃與家人個性">
+        <button id="btn-tool-wardrobe" class="corner-btn tool-btn" type="button" title="兔兔衣櫃與家人個性" aria-label="兔兔衣櫃與家人個性">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 5a2 2 0 1 0-2-2" />
+            <path d="M12 5v2l7.5 4.8a1.2 1.2 0 0 1-.65 2.2H5.15a1.2 1.2 0 0 1-.65-2.2L12 7z" />
+            <path d="M7.5 14v5.2a1.3 1.3 0 0 0 1.3 1.3h6.4a1.3 1.3 0 0 0 1.3-1.3V14" />
+          </svg>
         </button>
       </div>
 
@@ -3792,6 +3901,93 @@
         <div id="photo-msg" class="panel-msg">照片會自動壓縮並只保存在此裝置瀏覽器中</div>
       </div>
 
+      <!-- ==================== POPOVER 6: BUNNY WARDROBE & FAMILY PERSONALITY ==================== -->
+      <div id="panel-wardrobe" class="wood-panel" role="dialog" aria-label="兔兔衣櫃與家人個性設定">
+        <div class="panel-title">
+          <span>兔兔衣櫃與家人個性</span>
+          <button class="panel-close" data-close type="button" aria-label="關閉">×</button>
+        </div>
+
+        <div class="wardrobe-section-label">
+          <span>一鍵全家換親子裝（四季與節慶）</span>
+        </div>
+        <div class="chip-grid" id="wardrobe-family-themes" style="margin-bottom:10px;">
+          <button class="chip-btn" data-family-outfit="spring" type="button">春日碎花</button>
+          <button class="chip-btn" data-family-outfit="summer" type="button">夏日水手</button>
+          <button class="chip-btn" data-family-outfit="autumn" type="button">秋日格紋</button>
+          <button class="chip-btn" data-family-outfit="winter" type="button">冬日睡衣</button>
+          <button class="chip-btn" data-family-outfit="lunar" type="button">新春唐裝</button>
+          <button class="chip-btn" data-family-outfit="christmas" type="button">聖誕毛衣</button>
+        </div>
+
+        <div class="panel-divider"></div>
+
+        <div class="wardrobe-member-tabs" id="wardrobe-member-tabs">
+          <button class="wardrobe-member-btn active" data-wardrobe-member="dad" type="button">爸爸兔</button>
+          <button class="wardrobe-member-btn" data-wardrobe-member="mom" type="button">媽媽兔</button>
+          <button class="wardrobe-member-btn" data-wardrobe-member="daughter" type="button">姊姊兔</button>
+          <button class="wardrobe-member-btn" data-wardrobe-member="son" type="button">弟弟兔</button>
+        </div>
+
+        <div class="wardrobe-subtabs">
+          <button class="chip-btn active" data-wardrobe-tab="style" type="button">換穿造型與配件</button>
+          <button class="chip-btn" data-wardrobe-tab="profile" type="button">暱稱、個性與台詞</button>
+        </div>
+
+        <!-- Sub-Tab A: Individual Outfit & Accessories -->
+        <div id="wardrobe-tab-style">
+          <div class="wardrobe-section-label"><span>單獨換穿服裝</span></div>
+          <div class="chip-grid" id="wardrobe-outfit-chips" style="margin-bottom:10px;">
+            <button class="chip-btn" data-member-outfit="spring" type="button">春日碎花</button>
+            <button class="chip-btn" data-member-outfit="summer" type="button">夏日水手</button>
+            <button class="chip-btn" data-member-outfit="autumn" type="button">秋日格紋</button>
+            <button class="chip-btn" data-member-outfit="winter" type="button">冬日睡衣</button>
+            <button class="chip-btn" data-member-outfit="lunar" type="button">新春唐裝</button>
+            <button class="chip-btn" data-member-outfit="christmas" type="button">聖誕毛衣</button>
+          </div>
+
+          <div class="wardrobe-section-label"><span>混搭小配件</span></div>
+          <div class="chip-grid" id="wardrobe-accessory-chips">
+            <button class="chip-btn" data-member-acc="none" type="button">無配件</button>
+            <button class="chip-btn" data-member-acc="glasses" type="button">圓框眼鏡</button>
+            <button class="chip-btn" data-member-acc="bow" type="button">耳畔蝴蝶結</button>
+            <button class="chip-btn" data-member-acc="beret" type="button">秋日貝雷帽</button>
+            <button class="chip-btn" data-member-acc="strawhat" type="button">春日小草帽</button>
+            <button class="chip-btn" data-member-acc="scarf" type="button">針織暖圍巾</button>
+            <button class="chip-btn" data-member-acc="santa" type="button">迷你聖誕帽</button>
+          </div>
+        </div>
+
+        <!-- Sub-Tab B: Nickname, Personality & Custom Lines -->
+        <div id="wardrobe-tab-profile" style="display:none;">
+          <div class="wardrobe-section-label"><span>家人暱稱</span></div>
+          <div class="panel-row" style="margin-bottom:8px;">
+            <input id="wardrobe-name-input" class="panel-input" type="text" maxlength="12" placeholder="輸入暱稱（例如：爸爸、姊姊）" />
+          </div>
+
+          <div class="wardrobe-section-label"><span>個性氣質（會影響屋內活動習慣）</span></div>
+          <div class="chip-grid" id="wardrobe-personality-chips">
+            <button class="chip-btn" data-member-trait="gentle" type="button">沉穩顧家</button>
+            <button class="chip-btn" data-member-trait="music_tv" type="button">愛聽歌看劇</button>
+            <button class="chip-btn" data-member-trait="sleepy" type="button">愛睡覺迷糊</button>
+            <button class="chip-btn" data-member-trait="hyper" type="button">過動愛搗蛋</button>
+            <button class="chip-btn" data-member-trait="foodie" type="button">點心美食家</button>
+            <button class="chip-btn" data-member-trait="clingy" type="button">溫柔黏人精</button>
+          </div>
+          <div id="wardrobe-trait-hint" class="wardrobe-trait-hint"></div>
+
+          <div class="wardrobe-section-label"><span>專屬口頭禪／台詞（每行一句，留空使用預設）</span></div>
+          <textarea id="wardrobe-lines-input" class="wardrobe-textarea" placeholder="每行輸入一句屬於家人的話…&#10;例如：再讓我睡五分鐘嘛～"></textarea>
+
+          <div class="panel-row" style="margin-top:8px; margin-bottom:0;">
+            <button id="wardrobe-save-profile" class="panel-action-btn" type="button" style="flex:1;">儲存個性設定</button>
+            <button id="wardrobe-reset-member" class="panel-action-btn subtle" type="button">恢復預設</button>
+          </div>
+        </div>
+
+        <div id="wardrobe-msg" class="panel-msg">所有服裝與家人個性皆會自動保存於此裝置</div>
+      </div>
+
       <!-- ==================== MINDFUL TEA BREATHING (4-4-6) OVERLAY ==================== -->
       <div id="breathing-overlay" role="dialog" aria-label="靜心品茶呼吸引導">
         <div id="breath-guide-box">
@@ -3830,6 +4026,66 @@
       { id: 'rec-spotify', title: 'Spotify 精選歌單', color: '#745a8c', sourceType: 'spotify', spotifyEmbed: DEFAULT_SPOTIFY_EMBED, builtin: true }
     ];
 
+    const DEFAULT_BUNNY_PROFILES = {
+      dad: {
+        name: '爸爸兔',
+        outfit: 'autumn',
+        accessory: 'glasses',
+        personality: 'gentle',
+        customLines: []
+      },
+      mom: {
+        name: '媽媽兔',
+        outfit: 'spring',
+        accessory: 'none',
+        personality: 'music_tv',
+        customLines: []
+      },
+      daughter: {
+        name: '姊姊兔',
+        outfit: 'autumn',
+        accessory: 'bow',
+        personality: 'sleepy',
+        customLines: []
+      },
+      son: {
+        name: '弟弟兔',
+        outfit: 'spring',
+        accessory: 'glasses',
+        personality: 'hyper',
+        customLines: []
+      }
+    };
+
+    const VALID_OUTFITS = new Set(['spring', 'summer', 'autumn', 'winter', 'lunar', 'christmas']);
+    const VALID_ACCESSORIES = new Set(['none', 'glasses', 'bow', 'beret', 'strawhat', 'scarf', 'santa']);
+    const VALID_PERSONALITIES = new Set(['gentle', 'music_tv', 'sleepy', 'hyper', 'foodie', 'clingy']);
+
+    function sanitizeBunnyProfiles(rawProfiles) {
+      const merged = {};
+      ['dad', 'mom', 'daughter', 'son'].forEach(id => {
+        const def = DEFAULT_BUNNY_PROFILES[id];
+        const src = rawProfiles && typeof rawProfiles === 'object' ? rawProfiles[id] : null;
+        const cleanName = src && typeof src.name === 'string' && src.name.trim()
+          ? src.name.trim().slice(0, 12)
+          : def.name;
+        const cleanOutfit = src && VALID_OUTFITS.has(src.outfit) ? src.outfit : def.outfit;
+        const cleanAccessory = src && VALID_ACCESSORIES.has(src.accessory) ? src.accessory : def.accessory;
+        const cleanPersonality = src && VALID_PERSONALITIES.has(src.personality) ? src.personality : def.personality;
+        const cleanLines = src && Array.isArray(src.customLines)
+          ? src.customLines.map(s => String(s || '').trim()).filter(Boolean).slice(0, 16)
+          : [];
+        merged[id] = {
+          name: cleanName,
+          outfit: cleanOutfit,
+          accessory: cleanAccessory,
+          personality: cleanPersonality,
+          customLines: cleanLines
+        };
+      });
+      return merged;
+    }
+
     const DEFAULT_STATE = {
       location: {
         name: '台北',
@@ -3847,7 +4103,8 @@
       customVinylRecords: [],
       holidayOverride: 'auto',
       framePhotos: { wall: null },
-      audioVol: { fire: 0.55, rain: 0.45, vinyl: 0.38 }
+      audioVol: { fire: 0.55, rain: 0.45, vinyl: 0.38 },
+      bunnyProfiles: structuredClone(DEFAULT_BUNNY_PROFILES)
     };
 
     function loadState() {
@@ -3874,7 +4131,8 @@
           framePhotos: { ...DEFAULT_STATE.framePhotos, ...(parsed.framePhotos || {}) },
           audioVol: { ...DEFAULT_STATE.audioVol, ...(parsed.audioVol || {}) },
           customChannels: Array.isArray(parsed.customChannels) ? parsed.customChannels : [],
-          customVinylRecords: migratedCustomRecords
+          customVinylRecords: migratedCustomRecords,
+          bunnyProfiles: sanitizeBunnyProfiles(parsed.bunnyProfiles)
         };
       } catch {
         return structuredClone(DEFAULT_STATE);
@@ -3894,7 +4152,8 @@
           customVinylRecords: state.customVinylRecords,
           holidayOverride: state.holidayOverride,
           framePhotos: state.framePhotos,
-          audioVol: state.audioVol
+          audioVol: state.audioVol,
+          bunnyProfiles: state.bunnyProfiles
         }));
         return true;
       } catch {
@@ -4631,156 +4890,580 @@
 
     const ambience = new AmbienceEngine();
 
-    /* ==================== 7. BUNNY FAMILY OF FOUR: PHYSICS, DEPTH SORT & AUTONOMOUS LIFE ==================== */
+    /* ==================== 7. SYLVANIAN BUNNY FAMILY OF FOUR: WARDROBE, PERSONALITIES & AUTONOMOUS LIFE ==================== */
     const SPOTS = {
       cushion: {
         slots: [
-          { x: 848, y: 742, face: 1,  sleep: true  },
-          { x: 774, y: 760, face: 1,  sleep: true  },
-          { x: 916, y: 758, face: -1, sleep: false }
+          { x: 848, y: 738, face: 1,  sleep: true  },
+          { x: 748, y: 760, face: 1,  sleep: true  },
+          { x: 942, y: 758, face: -1, sleep: false }
         ],
         line: '軟綿綿的紅格紋軟墊最舒服了～一起打個盹吧'
       },
       table: {
         slots: [
-          { x: 688, y: 830, face: -1, sleep: false },
-          { x: 546, y: 844, face: 1,  sleep: false },
-          { x: 758, y: 848, face: -1, sleep: false }
+          { x: 712, y: 842, face: -1, sleep: false },
+          { x: 504, y: 852, face: 1,  sleep: false },
+          { x: 794, y: 860, face: -1, sleep: false }
         ],
         line: '草莓鮮奶油蛋糕香香的！分你一口好不好？'
       },
       sofa: {
         slots: [
-          { x: 324, y: 714, face: 1,  sleep: true  },
-          { x: 408, y: 734, face: 1,  sleep: false },
-          { x: 258, y: 738, face: 1,  sleep: false }
+          { x: 330, y: 722, face: 1,  sleep: true  },
+          { x: 444, y: 754, face: 1,  sleep: false },
+          { x: 244, y: 746, face: 1,  sleep: false }
         ],
         line: '靠在毛毯沙發上放空，今天的疲憊都交給我們吧'
       },
       fireplace: {
         slots: [
-          { x: 1106, y: 702, face: 1,  sleep: true  },
-          { x: 1032, y: 718, face: 1,  sleep: false },
-          { x: 1166, y: 714, face: -1, sleep: false }
+          { x: 1112, y: 702, face: 1,  sleep: true  },
+          { x: 1004, y: 724, face: 1,  sleep: false },
+          { x: 1188, y: 716, face: -1, sleep: false }
         ],
         line: '壁爐的火光暖呼呼的，手腳都跟著暖起來了呢'
       },
       vinyl: {
         slots: [
-          { x: 1152, y: 750, face: 1, sleep: false },
-          { x: 1082, y: 764, face: 1, sleep: false },
-          { x: 1020, y: 754, face: 1, sleep: false }
+          { x: 1152, y: 748, face: 1, sleep: false },
+          { x: 1054, y: 766, face: 1, sleep: false },
+          { x: 968,  y: 754, face: 1, sleep: false }
         ],
         line: '選一張喜歡的唱片或歌單吧，我在旁邊陪你聽～'
       },
       tv: {
         slots: [
-          { x: 1138, y: 834, face: 1, sleep: false },
-          { x: 1066, y: 850, face: 1, sleep: false },
-          { x: 998,  y: 838, face: 1, sleep: false }
+          { x: 1134, y: 840, face: 1, sleep: false },
+          { x: 1038, y: 856, face: 1, sleep: false },
+          { x: 948,  y: 842, face: 1, sleep: false }
         ],
         line: '陪你窩在小電視前挑一部放鬆影片，什麼都不用想喔'
+      }
+    };
+
+    const OUTFIT_LABELS = {
+      spring: '春日碎花',
+      summer: '夏日水手',
+      autumn: '秋日格紋',
+      winter: '冬日睡衣',
+      lunar: '新春唐裝',
+      christmas: '聖誕毛衣'
+    };
+
+    const ACCESSORY_LABELS = {
+      none: '無配件',
+      glasses: '圓框眼鏡',
+      bow: '耳畔蝴蝶結',
+      beret: '秋日貝雷帽',
+      strawhat: '春日小草帽',
+      scarf: '針織暖圍巾',
+      santa: '迷你聖誕帽'
+    };
+
+    const PERSONALITY_DEFS = {
+      gentle: {
+        label: '沉穩顧家',
+        hint: '喜歡待在沙發與壁爐旁照看大家，步伐沉穩，隨時給你最安心的陪伴。',
+        favSpots: ['sofa', 'fireplace', 'table'],
+        sleepChance: 0.45,
+        sleepDelayMs: 3600,
+        hopHeight: 42,
+        hopDur: 510,
+        breatheDur: '3.6s',
+        doubleHopChance: 0,
+        preferOccupied: false,
+        defaultLines: [
+          '眼鏡推一下～家裡的暖燈和柴火我都看好囉',
+          '今天也辛苦了，坐下來喝口熱茶慢慢喘口氣吧',
+          '有什麼煩心事都放著明天再說，今晚好好休息',
+          '小傢伙們都在屋裡熱鬧呢，我們一家人陪著你'
+        ]
+      },
+      music_tv: {
+        label: '愛聽歌看劇',
+        hint: '最愛窩在黑膠唱盤與小電視前！點黑膠或電視時會優先跑來陪你一起聽歌追劇。',
+        favSpots: ['vinyl', 'tv', 'sofa'],
+        sleepChance: 0.25,
+        sleepDelayMs: 4400,
+        hopHeight: 44,
+        hopDur: 480,
+        breatheDur: '3.1s',
+        doubleHopChance: 0.15,
+        preferOccupied: false,
+        defaultLines: [
+          '這首歌旋律好舒服～再多放幾首黑膠陪大家吧！',
+          '小電視今天要播什麼好節目？我泡好熱茶準備一起看囉',
+          '邊聽音樂邊窩在沙發追劇，就是家裡最療癒的時光呀',
+          '耳朵跟著節奏輕輕晃～你挑的歌單每次都超好聽呢'
+        ]
+      },
+      sleepy: {
+        label: '愛睡覺迷糊',
+        hint: '最愛軟墊、沙發與暖爐邊，走幾步就想窩起來打盹，被叫醒時還帶著甜甜睡意。',
+        favSpots: ['cushion', 'sofa', 'fireplace'],
+        sleepChance: 0.92,
+        sleepDelayMs: 1700,
+        hopHeight: 34,
+        hopDur: 560,
+        breatheDur: '4.1s',
+        doubleHopChance: 0,
+        preferOccupied: false,
+        defaultLines: [
+          '唔嗯…再讓我眯五分鐘嘛，紅格紋軟墊好軟喔…',
+          '哈欠～剛才夢到滿屋子都是毛茸茸的雲朵呢',
+          '弟弟跳來跳去的聲音當搖籃曲，我也能秒睡喔…Zzz',
+          '被你拍拍好舒服…晚安之前要先抱一下才睡得著～'
+        ]
+      },
+      hyper: {
+        label: '過動愛搗蛋',
+        hint: '精力滿滿停不下來！會以更快節奏滿屋跳來跳去、偷看蛋糕、還會開心連跳兩下！',
+        favSpots: ['table', 'tv', 'fireplace', 'cushion', 'vinyl'],
+        sleepChance: 0.06,
+        sleepDelayMs: 7500,
+        hopHeight: 54,
+        hopDur: 370,
+        breatheDur: '2.4s',
+        doubleHopChance: 0.85,
+        preferOccupied: false,
+        defaultLines: [
+          '蹦蹦蹦！眼鏡沒歪吧？看我再連跳兩下給你看！',
+          '嘿嘿～我才沒有偷摸草莓蛋糕咧，我只是幫大家檢查！',
+          '姊姊別睡啦快起來玩～電視跟唱盤這邊超好玩的耶！',
+          '咻一下就跳過來囉！要不要跟我一起在客廳探險？'
+        ]
+      },
+      foodie: {
+        label: '點心美食家',
+        hint: '總是忍不住圍著矮木桌上的草莓蛋糕與花茶打轉，最愛分享甜點幸福感。',
+        favSpots: ['table', 'sofa', 'fireplace'],
+        sleepChance: 0.32,
+        sleepDelayMs: 3800,
+        hopHeight: 42,
+        hopDur: 470,
+        breatheDur: '3.2s',
+        doubleHopChance: 0.2,
+        preferOccupied: false,
+        defaultLines: [
+          '草莓鮮奶油蛋糕的香氣飄過來了～可以再切一小塊嗎？',
+          '熱花茶配甜點最棒了，這一口草莓留給你吃喔！',
+          '聞一聞蛋糕就覺得今天所有的疲憊都融化啦～',
+          '我們等一下要不要一起烤餅乾？整間屋子都會香香的！'
+        ]
+      },
+      clingy: {
+        label: '溫柔黏人精',
+        hint: '最喜歡靠在家人身邊一起窩著，走到哪裡都想找大家貼貼抱抱。',
+        favSpots: ['sofa', 'cushion', 'fireplace', 'tv'],
+        sleepChance: 0.55,
+        sleepDelayMs: 3000,
+        hopHeight: 40,
+        hopDur: 490,
+        breatheDur: '3.3s',
+        doubleHopChance: 0.12,
+        preferOccupied: true,
+        defaultLines: [
+          '最喜歡靠在家人旁邊貼貼了，這樣心裡暖呼呼的～',
+          '給你一個毛茸茸的大擁抱，煩惱全部都飛走囉！',
+          '有大家聚在一起的小窩，不管做什麼都好幸福呢',
+          '再多拍拍我的長耳朵一下下嘛，這樣我會更開心喔～'
+        ]
       }
     };
 
     const BUNNY_FAMILY_SPECS = [
       {
         id: 'dad',
-        name: '爸爸兔',
         elId: 'bunny-dad',
-        scale: 1.12,
+        scale: 1.62,
         isKid: false,
         initSpot: 'sofa',
         initSlot: 0,
         initSleep: false,
-        clickLines: [
-          '爸爸兔：今天也辛苦了，坐下來喝口熱茶慢慢喘口氣吧',
-          '爸爸兔：眼鏡推一下～家裡的暖燈和柴火我都看好囉',
-          '爸爸兔：有什麼煩心事都放著明天再說，今晚好好休息',
-          '爸爸兔：小傢伙們都很乖呢，我們一家人都在這裡陪你'
-        ],
         spotLines: {
-          sofa:      '爸爸兔：沙發角落最穩當了，靠著發呆剛剛好',
-          cushion:   '爸爸兔：陪媽媽一起在紅格軟墊上小歇一會兒',
-          table:     '爸爸兔：茶壺還溫溫的，配一塊草莓蛋糕正好',
-          fireplace: '爸爸兔：我來添點柴火，讓整間小屋都暖呼呼的',
-          vinyl:     '爸爸兔：挑張黑膠慢慢放吧，這首旋律最讓人靜心',
-          tv:        '爸爸兔：來看看今晚有什麼放鬆節目，我陪你一起看'
+          sofa:      '沙發角落最穩當了，靠著陪大家放空剛剛好',
+          cushion:   '一起在紅格軟墊上小歇一會兒吧',
+          table:     '茶壺還溫溫的，配一塊草莓蛋糕正好',
+          fireplace: '我來添點柴火，讓整間小屋都暖呼呼的',
+          vinyl:     '陪媽媽挑張黑膠慢慢放，這首旋律最靜心',
+          tv:        '來看看今晚有什麼放鬆節目，全家一起看'
         }
       },
       {
         id: 'mom',
-        name: '媽媽兔',
         elId: 'bunny-mom',
-        scale: 1.0,
+        scale: 1.46,
         isKid: false,
-        initSpot: 'cushion',
-        initSlot: 0,
-        initSleep: true,
-        clickLines: [
-          '媽媽兔：辛苦了，過來摸摸我的長耳朵充充電吧～',
-          '媽媽兔：不管外面天氣如何，小窩永遠替你留一盞暖燈',
-          '媽媽兔：深呼吸一口熱茶香，今天的你已經很棒了喔',
-          '媽媽兔：偷偷告訴你，我們最喜歡聽見你回來的腳步聲了'
-        ],
-        spotLines: {
-          cushion:   '媽媽兔：軟綿綿的紅格紋軟墊最舒服了～一起打個盹吧',
-          table:     '媽媽兔：草莓鮮奶油蛋糕香香的！分你一口好不好？',
-          sofa:      '媽媽兔：靠在毛毯沙發上放空，今天的疲憊都交給我吧',
-          fireplace: '媽媽兔：壁爐的火光暖呼呼的，手腳都跟著暖起來了呢',
-          vinyl:     '媽媽兔：選一張喜歡的唱片或歌單吧，我在旁邊陪你聽～',
-          tv:        '媽媽兔：陪你窩在小電視前挑一部放鬆影片，什麼都不用想喔'
-        }
-      },
-      {
-        id: 'son',
-        name: '兒子兔',
-        elId: 'bunny-son',
-        scale: 0.76,
-        isKid: true,
-        initSpot: 'table',
+        initSpot: 'vinyl',
         initSlot: 0,
         initSleep: false,
-        clickLines: [
-          '兒子兔：蹦蹦跳！看我跳得是不是比昨天更高了！',
-          '兒子兔：嘿嘿～摸摸我的呆毛，好運就會跑過來喔！',
-          '兒子兔：草莓蛋糕上的那顆大草莓，留給你吃好不好？',
-          '兒子兔：耳朵豎起來聽～窗外好像有好玩的事情呢！'
-        ],
         spotLines: {
-          table:     '兒子兔：哇～草莓奶油好香喔！我可以先偷聞一口嗎？',
-          tv:        '兒子兔：耶！要看小電視了嗎？我也想坐前面一起看！',
-          fireplace: '兒子兔：劈啪劈啪的火星好像小小煙火喔，好暖和！',
-          vinyl:     '兒子兔：唱片轉呀轉的！放一首輕快的音樂來聽嘛～',
-          sofa:      '兒子兔：沙發好軟喔，可以在上面輕輕彈一下嗎？',
-          cushion:   '兒子兔：我也想鑽進軟墊裡滾一圈再睡午覺～'
+          vinyl:     '選一張喜歡的唱片或歌單吧，我最愛在旁邊陪你聽歌了～',
+          tv:        '耶～要看小電視了嗎？我最喜歡窩在前面追劇放鬆囉！',
+          sofa:      '靠在毛毯沙發上邊聽音樂邊放空，最療癒了',
+          cushion:   '紅格紋軟墊好舒服，順便看看姊姊蓋好被子沒～',
+          table:     '草莓鮮奶油蛋糕香香的！配著音樂吃下午茶好享受',
+          fireplace: '壁爐火光暖呼呼的，聽著柴火劈啪聲就像天然白噪音'
         }
       },
       {
         id: 'daughter',
-        name: '女兒兔',
         elId: 'bunny-daughter',
-        scale: 0.72,
+        scale: 1.24,
         isKid: true,
-        initSpot: 'fireplace',
+        initSpot: 'cushion',
         initSlot: 0,
         initSleep: true,
-        clickLines: [
-          '女兒兔：蝴蝶結沒有歪吧？嘻嘻，最喜歡你來拍拍我了～',
-          '女兒兔：給你一個毛茸茸的小擁抱，煩惱全部飛走囉！',
-          '女兒兔：耳朵癢癢的好開心，再多陪我玩一下下嘛～',
-          '女兒兔：有爸爸媽媽、哥哥還有你在，小窩最幸福了！'
-        ],
         spotLines: {
-          fireplace: '女兒兔：壁爐邊暖烘烘的，窩在這裡像蓋了小棉被一樣～',
-          tv:        '女兒兔：好耶～我也要靠在旁邊一起看小電視！',
-          table:     '女兒兔：小草莓蛋糕看起來甜甜的，分一半給你吃喔～',
-          vinyl:     '女兒兔：黑膠唱片的聲音柔柔的，聽著聽著想跟著搖耳朵～',
-          sofa:      '女兒兔：毛毯沙發好舒服，窩在角落看窗外最棒了！',
-          cushion:   '女兒兔：想靠在紅格紋軟墊上，聽大家小聲聊天打盹～'
+          cushion:   '軟綿綿的紅格紋軟墊是我的秘密午睡基地…Zzz',
+          sofa:      '毛毯沙發軟呼呼的，靠一下下眼皮就開始變重了…',
+          fireplace: '壁爐邊暖烘烘的，窩著就像蓋了毛絨棉被一樣好想睡～',
+          table:     '先吃一口草莓蛋糕，吃完再回去睡回籠覺好不好…',
+          vinyl:     '黑膠唱片的聲音柔柔的，聽著聽著又想打瞌睡了～',
+          tv:        '我陪媽媽看一小段電視喔…只是眼睛先閉起來聽聲音…'
+        }
+      },
+      {
+        id: 'son',
+        elId: 'bunny-son',
+        scale: 1.06,
+        isKid: true,
+        initSpot: 'table',
+        initSlot: 0,
+        initSleep: false,
+        spotLines: {
+          table:     '哇～草莓蛋糕上的大草莓好亮喔！我只偷聞一口啦嘿嘿！',
+          tv:        '衝呀！小電視換台了嗎？我要搶最前面看！',
+          fireplace: '劈啪劈啪的火星好像小小煙火喔！我幫爸爸顧爐火！',
+          vinyl:     '唱片轉呀轉的好像陀螺！放首輕快的歌讓我跳跳嘛～',
+          sofa:      '沙發好有彈性喔！借我輕輕蹦一下就好嘛！',
+          cushion:   '姊姊快起床啦～我跳過來陪你在軟墊滾一圈！'
         }
       }
     ];
+
+    /* SVG-namespace-safe slot renderer (works reliably across iPad Safari, Chrome & standalone HTML) */
+    const svgDomParser = new DOMParser();
+    function setSvgSlotMarkup(slotEl, markup) {
+      if (!slotEl) return;
+      slotEl.replaceChildren();
+      if (!markup) return;
+      const doc = svgDomParser.parseFromString(
+        `<svg xmlns="http://www.w3.org/2000/svg">${markup}</svg>`,
+        'image/svg+xml'
+      );
+      if (doc.documentElement && !doc.querySelector('parsererror')) {
+        Array.from(doc.documentElement.childNodes).forEach(node => {
+          slotEl.appendChild(document.importNode(node, true));
+        });
+      }
+    }
+
+    function renderBunnyOutfitSvg(role, outfitId) {
+      if (role === 'dad') {
+        switch (outfitId) {
+          case 'spring':
+            return `
+              <path d="M-15,18 L15,18 L15,31 L2,31 L0,23 L-2,31 L-15,31 Z" fill="#8b7a5e" stroke-width="2" />
+              <path d="M-17,-9 C-19,2 -19,12 -17,20 L17,20 C19,12 19,2 17,-9 Z" fill="#6d8f72" stroke-width="2.1" />
+              <path d="M-7,-9 L0,14 L7,-9 Z" fill="#f9f3e6" stroke-width="1.6" />
+              <path d="M-5.5,-7 L0,-3.5 L5.5,-7 L4.5,-2.5 L0,-4.5 L-4.5,-2.5 Z" fill="#c85c51" stroke-width="1.2" />
+              <circle cx="0" cy="16" r="1.5" fill="#e6cfa4" stroke="none" />
+            `;
+          case 'summer':
+            return `
+              <path d="M-15,18 L15,18 L15,31 L2,31 L0,23 L-2,31 L-15,31 Z" fill="#2f4a73" stroke-width="2" />
+              <path d="M-17,-9 C-19,2 -19,12 -17,20 L17,20 C19,12 19,2 17,-9 Z" fill="#f9fbff" stroke-width="2.1" />
+              <path d="M-16,-8 L-6,3 L6,3 L16,-8 Z" fill="#35598a" stroke-width="1.6" />
+              <path d="M-13,-5 L13,-5" fill="none" stroke="#ffffff" stroke-width="1.3" />
+              <path d="M-3,2 L0,10 L3,2 Z" fill="#c9473e" stroke-width="1.2" />
+            `;
+          case 'winter':
+            return `
+              <path d="M-15,18 L15,18 L15,31 L2,31 L0,23 L-2,31 L-15,31 Z" fill="#5e7f9e" stroke-width="2" />
+              <path d="M-17,-9 C-19,3 -19,13 -17,21 L17,21 C19,13 19,3 17,-9 Z" fill="#7fa2c2" stroke-width="2.1" />
+              <path d="M-10,-8 L-10,20 M-4,-8 L-4,20 M4,-8 L4,20 M10,-8 L10,20" stroke="#d8e9f7" stroke-width="1.6" opacity="0.7" />
+              <path d="M-9,-9 L-1,-2 L1,-2 L9,-9" fill="#eef5fc" stroke-width="1.4" />
+              <circle cx="0" cy="4" r="1.7" fill="#f7e6c4" stroke-width="1" />
+              <circle cx="0" cy="11" r="1.7" fill="#f7e6c4" stroke-width="1" />
+              <circle cx="0" cy="17" r="1.7" fill="#f7e6c4" stroke-width="1" />
+            `;
+          case 'lunar':
+            return `
+              <path d="M-15,18 L15,18 L15,31 L2,31 L0,23 L-2,31 L-15,31 Z" fill="#4f2224" stroke-width="2" />
+              <path d="M-17,-9 C-19,2 -19,13 -17,21 L17,21 C19,13 19,2 17,-9 Z" fill="#b82b27" stroke-width="2.1" />
+              <path d="M-7,-9 L7,-9 L7,-5 L-7,-5 Z" fill="#e8b84b" stroke-width="1.4" />
+              <path d="M0,-5 L0,20" stroke="#f0c869" stroke-width="1.6" />
+              <path d="M-4,1 L4,1 M-4,7 L4,7 M-4,13 L4,13" stroke="#f5d178" stroke-width="1.7" />
+              <circle cx="0" cy="1" r="1.5" fill="#ffe296" stroke="none" />
+              <circle cx="0" cy="7" r="1.5" fill="#ffe296" stroke="none" />
+              <circle cx="0" cy="13" r="1.5" fill="#ffe296" stroke="none" />
+            `;
+          case 'christmas':
+            return `
+              <path d="M-15,18 L15,18 L15,31 L2,31 L0,23 L-2,31 L-15,31 Z" fill="#5e4332" stroke-width="2" />
+              <path d="M-17,-9 C-19,2 -19,13 -17,21 L17,21 C19,13 19,2 17,-9 Z" fill="#2c6343" stroke-width="2.1" />
+              <path d="M-17,3 L17,3 M-17,11 L17,11" stroke="#c8372d" stroke-width="2.6" />
+              <path d="M-11,7 L-7,4 L-3,7 L1,4 L5,7 L9,4 L13,7" fill="none" stroke="#fff4d6" stroke-width="1.6" />
+              <rect x="-17" y="17" width="34" height="4" rx="1.5" fill="#f7ead4" stroke-width="1.3" />
+            `;
+          case 'autumn':
+          default:
+            return `
+              <path d="M-15,18 L15,18 L15,31 L2,31 L0,23 L-2,31 L-15,31 Z" fill="#634532" stroke-width="2" />
+              <path d="M-17,-9 C-19,2 -19,12 -17,20 L17,20 C19,12 19,2 17,-9 Z" fill="#a86d3c" stroke-width="2.1" />
+              <path d="M-12,-7 L-12,19 M12,-7 L12,19 M-17,4 L17,4 M-17,12 L17,12" stroke="#6b3e1f" stroke-width="1.2" opacity="0.6" />
+              <path d="M-7,-9 L0,6 L7,-9 Z" fill="#faf3e3" stroke-width="1.6" />
+              <path d="M-2,-5 L2,-5 L1.5,14 L0,16 L-1.5,14 Z" fill="#8f322c" stroke-width="1.2" />
+              <circle cx="0" cy="18" r="1.4" fill="#ecd29e" stroke="none" />
+            `;
+        }
+      }
+
+      if (role === 'mom') {
+        switch (outfitId) {
+          case 'summer':
+            return `
+              <path d="M-16,-9 C-19,4 -22,18 -24,29 C-12,32 12,32 24,29 C22,18 19,4 16,-9 Z" fill="#5b8ec2" stroke-width="2.1" />
+              <path d="M-21,16 L21,16 M-23,23 L23,23" stroke="#ffffff" stroke-width="1.8" opacity="0.88" />
+              <path d="M-15,-8 L-6,4 L6,4 L15,-8 Z" fill="#ffffff" stroke-width="1.7" />
+              <path d="M-12,-4 L12,-4" stroke="#355f91" stroke-width="1.3" />
+              <path d="M-4,4 L0,9 L4,4 L0,6 Z" fill="#d9534f" stroke-width="1.2" />
+              <rect x="-17" y="7" width="34" height="3.5" rx="1.5" fill="#ffffff" stroke-width="1.3" />
+            `;
+          case 'autumn':
+            return `
+              <path d="M-16,-9 C-19,4 -22,18 -24,29 C-12,32 12,32 24,29 C22,18 19,4 16,-9 Z" fill="#c47247" stroke-width="2.1" />
+              <path d="M-13,-3 L-16,28 M-5,-3 L-6,29 M5,-3 L6,29 M13,-3 L16,28 M-20,14 L20,14 M-22,22 L22,22" stroke="#854020" stroke-width="1.2" opacity="0.55" />
+              <path d="M-10,-9 L-10,2 Q0,6 10,2 L10,-9 Z" fill="#fff8eb" stroke-width="1.5" />
+              <rect x="-17" y="7" width="34" height="4" rx="1.5" fill="#e2b45a" stroke-width="1.3" />
+              <path d="M-23,28 Q-17,32 -11,29 Q-5,32 0,29 Q5,32 11,29 Q17,32 23,28" fill="none" stroke="#fff6e6" stroke-width="1.8" />
+            `;
+          case 'winter':
+            return `
+              <path d="M-16,-9 C-19,4 -22,18 -24,29 C-12,32 12,32 24,29 C22,18 19,4 16,-9 Z" fill="#cbb7d8" stroke-width="2.1" />
+              <path d="M-16,-9 L-4,-9 L-4,28 L-23,28 C-21,16 -18,3 -16,-9 Z" fill="#e8dcf0" stroke-width="1.6" />
+              <path d="M16,-9 L4,-9 L4,28 L23,28 C21,16 18,3 16,-9 Z" fill="#e8dcf0" stroke-width="1.6" />
+              <circle cx="0" cy="4" r="1.8" fill="#fff5e6" stroke-width="1" />
+              <circle cx="0" cy="12" r="1.8" fill="#fff5e6" stroke-width="1" />
+              <circle cx="0" cy="20" r="1.8" fill="#fff5e6" stroke-width="1" />
+              <path d="M-23,28 Q-15,32 -7,29 Q0,32 7,29 Q15,32 23,28" fill="none" stroke="#ffffff" stroke-width="2" />
+            `;
+          case 'lunar':
+            return `
+              <path d="M-16,-9 C-19,4 -22,18 -24,29 C-12,32 12,32 24,29 C22,18 19,4 16,-9 Z" fill="#c9383c" stroke-width="2.1" />
+              <path d="M-7,-9 L7,-9 L7,-5 L-7,-5 Z" fill="#f2c45a" stroke-width="1.4" />
+              <path d="M-2,-5 Q8,0 10,9 L10,29" fill="none" stroke="#f5d27b" stroke-width="1.7" />
+              <circle cx="4" cy="2" r="1.6" fill="#ffe18c" stroke="none" />
+              <circle cx="9" cy="8" r="1.6" fill="#ffe18c" stroke="none" />
+              <circle cx="-11" cy="18" r="3" fill="#f7c8c8" opacity="0.85" stroke="none" />
+              <circle cx="-11" cy="18" r="1.1" fill="#f2b84b" stroke="none" />
+              <circle cx="12" cy="21" r="2.7" fill="#f7c8c8" opacity="0.85" stroke="none" />
+              <circle cx="12" cy="21" r="1" fill="#f2b84b" stroke="none" />
+            `;
+          case 'christmas':
+            return `
+              <path d="M-16,-9 C-19,4 -22,18 -24,29 C-12,32 12,32 24,29 C22,18 19,4 16,-9 Z" fill="#b82936" stroke-width="2.1" />
+              <path d="M-15,-9 Q-7,-2 0,-4 Q7,-2 15,-9 Q9,-12 0,-10 Q-9,-12 -15,-9 Z" fill="#ffffff" stroke-width="1.6" />
+              <rect x="-17" y="7" width="34" height="4" rx="1.5" fill="#2d6342" stroke-width="1.4" />
+              <rect x="-3" y="6.5" width="6" height="5" rx="1" fill="#f0c85c" stroke-width="1.1" />
+              <path d="M-24,26 C-12,29 12,29 24,26 L24,30 C12,33 -12,33 -24,30 Z" fill="#ffffff" stroke-width="1.5" />
+            `;
+          case 'spring':
+          default:
+            return `
+              <path d="M-16,-9 C-19,4 -22,18 -24,29 C-12,32 12,32 24,29 C22,18 19,4 16,-9 Z" fill="#df8f9a" stroke-width="2.1" />
+              <circle cx="-14" cy="16" r="2.1" fill="#fff7e6" stroke="none" />
+              <circle cx="15" cy="18" r="2.1" fill="#fff7e6" stroke="none" />
+              <circle cx="-16" cy="24" r="1.8" fill="#f7d57a" stroke="none" />
+              <circle cx="16" cy="25" r="1.8" fill="#f7d57a" stroke="none" />
+              <path d="M-9,-7 L9,-7 L11,7 L15,27 Q7,31 0,27 Q-7,31 -15,27 L-11,7 Z" fill="#fffaf0" stroke-width="1.7" />
+              <path d="M-16,7 L16,7" stroke="#c86b7a" stroke-width="2.6" />
+              <circle cx="0" cy="7" r="2.6" fill="#d97585" stroke-width="1.2" />
+            `;
+        }
+      }
+
+      if (role === 'daughter') {
+        switch (outfitId) {
+          case 'spring':
+            return `
+              <path d="M-16,-9 C-19,4 -21,17 -23,28 C-11,31 11,31 23,28 C21,17 19,4 16,-9 Z" fill="#f2cf7e" stroke-width="2.1" />
+              <circle cx="-11" cy="16" r="2" fill="#fff9ed" stroke="none" />
+              <circle cx="10" cy="21" r="2" fill="#fff9ed" stroke="none" />
+              <circle cx="-4" cy="24" r="1.9" fill="#e58d99" stroke="none" />
+              <path d="M-11,-9 Q-5,-2 0,-6 Q5,-2 11,-9 Z" fill="#fffaf0" stroke-width="1.5" />
+              <rect x="-17" y="7" width="34" height="3.6" rx="1.5" fill="#e08998" stroke-width="1.3" />
+            `;
+          case 'summer':
+            return `
+              <path d="M-16,7 L16,7 L23,28 C11,31 -11,31 -23,28 Z" fill="#5e91c4" stroke-width="2.1" />
+              <path d="M-9,8 L-12,28 M0,8 L0,29 M9,8 L12,28" stroke="#3c6794" stroke-width="1.3" opacity="0.7" />
+              <path d="M-16,-9 C-18,0 -18,5 -16,9 L16,9 C18,5 18,0 16,-9 Z" fill="#ffffff" stroke-width="2" />
+              <path d="M-15,-8 L-5,2 L5,2 L15,-8 Z" fill="#3a669c" stroke-width="1.6" />
+              <path d="M-3,2 L0,8 L3,2 Z" fill="#e05c5c" stroke-width="1.2" />
+            `;
+          case 'winter':
+            return `
+              <path d="M-16,-9 C-19,4 -21,17 -23,28 C-11,31 11,31 23,28 C21,17 19,4 16,-9 Z" fill="#f3c5cc" stroke-width="2.1" />
+              <circle cx="-10" cy="10" r="2.4" fill="#fff6f8" stroke="none" />
+              <circle cx="9" cy="18" r="2.6" fill="#fff6f8" stroke="none" />
+              <circle cx="-7" cy="23" r="2.2" fill="#fff6f8" stroke="none" />
+              <path d="M-11,-9 Q-5,-2 0,-6 Q5,-2 11,-9 Z" fill="#fff8fa" stroke-width="1.5" />
+              <path d="M0,-2 C2,-2 3,0 2,2 C1,4 -1,3 -1,1" fill="none" stroke="#f2c45a" stroke-width="1.6" />
+              <path d="M-22,27 Q-14,31 -7,28 Q0,31 7,28 Q14,31 22,27" fill="none" stroke="#ffffff" stroke-width="1.9" />
+            `;
+          case 'lunar':
+            return `
+              <path d="M-16,8 L16,8 L23,28 C11,31 -11,31 -23,28 Z" fill="#f7e3b5" stroke-width="2" />
+              <path d="M-16,-9 C-18,0 -18,7 -16,12 L16,12 C18,7 18,0 16,-9 Z" fill="#d94643" stroke-width="2.1" />
+              <path d="M-7,-9 L7,-9 L7,-5 L-7,-5 Z" fill="#f4ca62" stroke-width="1.4" />
+              <path d="M-4,1 L4,1 M-4,7 L4,7" stroke="#f7d87c" stroke-width="1.7" />
+              <path d="M-21,26 L21,26" stroke="#d94643" stroke-width="2" />
+            `;
+          case 'christmas':
+            return `
+              <path d="M-16,-9 C-19,4 -21,17 -23,28 C-11,31 11,31 23,28 C21,17 19,4 16,-9 Z" fill="#2f6b47" stroke-width="2.1" />
+              <path d="M-10,-6 L-13,28 M10,-6 L13,28 M-20,14 L20,14 M-22,22 L22,22" stroke="#c83733" stroke-width="1.8" opacity="0.82" />
+              <path d="M-12,-9 Q-6,-2 0,-6 Q6,-2 12,-9 Z" fill="#fffaf0" stroke-width="1.6" />
+              <rect x="-17" y="7" width="34" height="3.6" rx="1.5" fill="#c83733" stroke-width="1.3" />
+              <circle cx="0" cy="8.8" r="2.2" fill="#f5cf6b" stroke="none" />
+            `;
+          case 'autumn':
+          default:
+            return `
+              <path d="M-16,8 L16,8 L23,28 C11,31 -11,31 -23,28 Z" fill="#b85c48" stroke-width="2.1" />
+              <path d="M-10,9 L-14,28 M0,9 L0,29 M10,9 L14,28 M-20,18 L20,18 M-22,24 L22,24" stroke="#6e2e20" stroke-width="1.2" opacity="0.65" />
+              <path d="M-16,-9 C-18,0 -18,7 -16,12 L16,12 C18,7 18,0 16,-9 Z" fill="#e7a6b0" stroke-width="2.1" />
+              <path d="M-5,-9 L0,11 L5,-9 Z" fill="#fff8ef" stroke-width="1.4" />
+              <circle cx="-4" cy="2" r="1.4" fill="#fff2e2" stroke="none" />
+              <circle cx="-4" cy="8" r="1.4" fill="#fff2e2" stroke="none" />
+            `;
+        }
+      }
+
+      // role === 'son' (Younger Brother 弟弟)
+      switch (outfitId) {
+        case 'summer':
+          return `
+            <path d="M-16,11 L16,11 L16,29 L2,29 L0,21 L-2,29 L-16,29 Z" fill="#3a6294" stroke-width="2" />
+            <path d="M-16,-9 C-18,0 -18,8 -16,13 L16,13 C18,8 18,0 16,-9 Z" fill="#ffffff" stroke-width="2" />
+            <path d="M-16,-3 L16,-3 M-17,3 L17,3 M-16,9 L16,9" stroke="#4575ad" stroke-width="2.1" />
+            <path d="M-7,-9 L0,-1 L7,-9 Z" fill="#d44b42" stroke-width="1.4" />
+          `;
+        case 'autumn':
+          return `
+            <path d="M-16,11 L16,11 L16,29 L2,29 L0,21 L-2,29 L-16,29 Z" fill="#7d4f32" stroke-width="2" />
+            <path d="M-16,-9 C-18,0 -18,8 -16,13 L16,13 C18,8 18,0 16,-9 Z" fill="#d9a145" stroke-width="2" />
+            <path d="M-6,-9 L0,0 L6,-9 Z" fill="#fffaf0" stroke-width="1.4" />
+            <path d="M-10,-8 L-10,13 M10,-8 L10,13" stroke="#7d4f32" stroke-width="2.8" />
+            <circle cx="-10" cy="14" r="1.7" fill="#f3cf74" stroke="none" />
+            <circle cx="10" cy="14" r="1.7" fill="#f3cf74" stroke="none" />
+          `;
+        case 'winter':
+          return `
+            <path d="M-16,-9 C-19,4 -18,19 -16,29 L-2,29 L0,21 L2,29 L16,29 C18,19 19,4 16,-9 Z" fill="#8bc2b5" stroke-width="2.1" />
+            <path d="M-8,-9 L0,-2 L8,-9 Z" fill="#f4fbf9" stroke-width="1.4" />
+            <circle cx="-9" cy="6" r="1.8" fill="#fff7d6" stroke="none" />
+            <circle cx="10" cy="13" r="1.8" fill="#fff7d6" stroke="none" />
+            <circle cx="-8" cy="21" r="1.7" fill="#fff7d6" stroke="none" />
+            <circle cx="0" cy="4" r="1.6" fill="#fff9ec" stroke-width="1" />
+            <circle cx="0" cy="11" r="1.6" fill="#fff9ec" stroke-width="1" />
+          `;
+        case 'lunar':
+          return `
+            <path d="M-16,12 L16,12 L16,29 L2,29 L0,21 L-2,29 L-16,29 Z" fill="#2e3f63" stroke-width="2" />
+            <path d="M-16,-9 C-18,0 -18,9 -16,15 L16,15 C18,9 18,0 16,-9 Z" fill="#d6332d" stroke-width="2.1" />
+            <path d="M-7,-9 L7,-9 L7,-5 L-7,-5 Z" fill="#f5c95c" stroke-width="1.4" />
+            <path d="M0,-5 L0,14" stroke="#f5ce6b" stroke-width="1.5" />
+            <path d="M-4,1 L4,1 M-4,7 L4,7" stroke="#ffe085" stroke-width="1.7" />
+          `;
+        case 'christmas':
+          return `
+            <path d="M-16,-9 C-18,0 -18,8 -16,14 L16,14 C18,8 18,0 16,-9 Z" fill="#c93632" stroke-width="2" />
+            <path d="M-16,10 L16,10 L16,29 L2,29 L0,21 L-2,29 L-16,29 Z" fill="#2d6b47" stroke-width="2" />
+            <path d="M-10,-8 L-10,12 M10,-8 L10,12" stroke="#2d6b47" stroke-width="3" />
+            <circle cx="-10" cy="13" r="1.8" fill="#f7d26a" stroke="none" />
+            <circle cx="10" cy="13" r="1.8" fill="#f7d26a" stroke="none" />
+            <path d="M-5,2 L0,-2 L5,2 L0,6 Z" fill="#fff6dc" stroke="none" />
+          `;
+        case 'spring':
+        default:
+          return `
+            <path d="M-16,-9 C-18,0 -18,8 -16,13 L16,13 C18,8 18,0 16,-9 Z" fill="#fff8ea" stroke-width="2" />
+            <path d="M-16,11 L16,11 L16,29 L2,29 L0,21 L-2,29 L-16,29 Z" fill="#6d9c75" stroke-width="2" />
+            <path d="M-9,12 L-9,28 M9,12 L9,28" stroke="#9ec4a4" stroke-width="1.5" opacity="0.8" />
+            <path d="M-10,-8 L-10,13 M10,-8 L10,13" stroke="#5b8763" stroke-width="2.9" />
+            <circle cx="-10" cy="14" r="1.8" fill="#f2cf72" stroke="none" />
+            <circle cx="10" cy="14" r="1.8" fill="#f2cf72" stroke="none" />
+            <path d="M-4.5,-6.5 L0,-3.5 L4.5,-6.5 L4,-2 L0,-4.2 L-4,-2 Z" fill="#d88f3a" stroke-width="1.1" />
+          `;
+      }
+    }
+
+    function renderBunnyAccessories(bunny, accessoryId) {
+      let neckMarkup = '';
+      let headMarkup = '';
+
+      if (accessoryId === 'scarf') {
+        neckMarkup = `
+          <path d="M-17,-10 C-8,-6 8,-6 17,-10 C19,-5 17,-1 14,0 C6,2 -6,2 -14,0 C-17,-1 -19,-5 -17,-10 Z" fill="#c94a42" stroke-width="1.9" />
+          <path d="M-14,-6 L14,-6" stroke="#f7e3c0" stroke-width="1.7" stroke-dasharray="4 3" />
+          <path d="M6,-2 L13,-2 L15,12 L7,11 Z" fill="#c94a42" stroke-width="1.8" />
+          <path d="M8,6 L14,6.5 M8.5,11.5 L8.5,14.5 M11.5,11.8 L11.5,14.8 M14,12 L14,15" stroke="#f7e3c0" stroke-width="1.4" />
+        `;
+      } else if (accessoryId === 'glasses') {
+        const frameColor = bunny.id === 'dad' ? '#c89b54' : '#5e3c25';
+        const frameWidth = bunny.id === 'dad' ? '2.1' : '2.2';
+        headMarkup = `
+          <g fill="rgba(255,252,244,0.24)" stroke="${frameColor}" stroke-width="${frameWidth}">
+            <circle cx="-10.2" cy="-29.5" r="6.7" />
+            <circle cx="10.2" cy="-29.5" r="6.7" />
+            <path d="M-3.5,-29.8 Q0,-31.8 3.5,-29.8" fill="none" />
+            <path d="M-16.9,-30 L-23.4,-31.4 M16.9,-30 L23.4,-31.4" fill="none" stroke-width="1.7" />
+          </g>
+          <path d="M-13.4,-32.5 L-11,-34.4 M7,-32.5 L9.4,-34.4" fill="none" stroke="#ffffff" stroke-width="1.2" opacity="0.72" />
+        `;
+      } else if (accessoryId === 'bow') {
+        headMarkup = `
+          <g transform="translate(15, -52) rotate(18)">
+            <path d="M0,0 C-4,-7 -13,-8 -13,-1 C-13,5 -4,6 0,1 Z" fill="#d97a8b" stroke-width="1.8" />
+            <path d="M0,0 C4,-7 13,-8 13,-1 C13,5 4,6 0,1 Z" fill="#d97a8b" stroke-width="1.8" />
+            <path d="M-1,2 L-5,10 M1,2 L6,10" stroke="#c26374" stroke-width="2" />
+            <circle cx="0" cy="0.5" r="3" fill="#f0a3b1" stroke-width="1.5" />
+          </g>
+        `;
+      } else if (accessoryId === 'beret') {
+        headMarkup = `
+          <g transform="translate(1, -55) rotate(-8)">
+            <path d="M-17,2 C-18,-9 -8,-14 2,-13 C12,-12 19,-6 17,2 C10,5 -10,5 -17,2 Z" fill="#b86b4b" stroke-width="2" />
+            <path d="M-13,2 Q0,5 13,2" fill="none" stroke="#7d3f26" stroke-width="1.6" />
+            <path d="M1,-13 Q3,-18 6,-17" fill="none" stroke="#7d3f26" stroke-width="2" />
+          </g>
+        `;
+      } else if (accessoryId === 'strawhat') {
+        headMarkup = `
+          <g transform="translate(0, -54)">
+            <ellipse cx="0" cy="1" rx="22" ry="5.2" fill="#e8c87d" stroke-width="1.9" />
+            <path d="M-11,0 C-11,-11 11,-11 11,0 Z" fill="#efd28b" stroke-width="1.9" />
+            <path d="M-11,-1.5 Q0,1 11,-1.5" fill="none" stroke="#d97585" stroke-width="3" />
+            <circle cx="9.5" cy="-1.2" r="2.5" fill="#e68a98" stroke-width="1.2" />
+          </g>
+        `;
+      } else if (accessoryId === 'santa') {
+        headMarkup = `
+          <g transform="translate(-1, -54) rotate(-6)">
+            <path d="M-13,1 C-10,-12 2,-19 14,-11 C9,-9 9,-3 12,1 Z" fill="#c9312d" stroke-width="2" />
+            <rect x="-15" y="-1" width="29" height="5.5" rx="2.8" fill="#ffffff" stroke-width="1.7" />
+            <circle cx="15" cy="-10" r="3.8" fill="#ffffff" stroke-width="1.6" />
+          </g>
+        `;
+      }
+
+      setSvgSlotMarkup(bunny.neckAccSlot, neckMarkup);
+      setSvgSlotMarkup(bunny.headAccSlot, headMarkup);
+    }
 
     const bunnyFamily = BUNNY_FAMILY_SPECS.map(spec => {
       const actorEl = document.getElementById(spec.elId);
@@ -4789,8 +5472,12 @@
         ...spec,
         actorEl,
         motionEl: actorEl.querySelector('.bunny-motion'),
+        breatheEl: actorEl.querySelector('.bunny-breathe-wrap'),
         shadowEl: actorEl.querySelector('.bunny-shadow'),
         earsEl: actorEl.querySelector('.ear-twitch-target'),
+        outfitSlot: actorEl.querySelector('.bunny-outfit-slot'),
+        neckAccSlot: actorEl.querySelector('.bunny-neck-accessory-slot'),
+        headAccSlot: actorEl.querySelector('.bunny-head-accessory-slot'),
         x: slot.x,
         y: slot.y,
         face: slot.face,
@@ -4802,9 +5489,45 @@
       };
     });
 
+    function getBunnyProfile(bunnyOrId) {
+      const id = typeof bunnyOrId === 'string' ? bunnyOrId : bunnyOrId.id;
+      return state.bunnyProfiles[id] || DEFAULT_BUNNY_PROFILES[id];
+    }
+
+    function getBunnyPersonality(bunnyOrId) {
+      const profile = getBunnyProfile(bunnyOrId);
+      return PERSONALITY_DEFS[profile.personality] || PERSONALITY_DEFS.gentle;
+    }
+
+    function applyBunnyProfile(bunny) {
+      const profile = getBunnyProfile(bunny);
+      const trait = getBunnyPersonality(bunny);
+      setSvgSlotMarkup(bunny.outfitSlot, renderBunnyOutfitSvg(bunny.id, profile.outfit));
+      renderBunnyAccessories(bunny, profile.accessory);
+      bunny.actorEl.setAttribute('aria-label', `${profile.name}（${trait.label}）`);
+      if (bunny.breatheEl) {
+        bunny.breatheEl.style.setProperty('--bdur', trait.breatheDur);
+      }
+    }
+
+    function pickBunnySpeech(bunny, spotKey = null) {
+      const profile = getBunnyProfile(bunny);
+      const trait = getBunnyPersonality(bunny);
+      if (profile.customLines && profile.customLines.length > 0 && (!spotKey || Math.random() < 0.6)) {
+        const raw = profile.customLines[Math.floor(Math.random() * profile.customLines.length)];
+        return `${profile.name}：${raw}`;
+      }
+      if (spotKey && bunny.spotLines && bunny.spotLines[spotKey]) {
+        return `${profile.name}：${bunny.spotLines[spotKey]}`;
+      }
+      const line = trait.defaultLines[Math.floor(Math.random() * trait.defaultLines.length)];
+      return `${profile.name}：${line}`;
+    }
+
     const bunnyFamilyRuntime = {
       bubbleTimeout: null,
       autoTimer: null,
+      hyperTimer: null,
       lastResponderId: null
     };
 
@@ -4849,8 +5572,8 @@
 
     function showBunnyBubble(bunny, text) {
       const pctX = Math.max(14, Math.min(86, (bunny.x / 1600) * 100));
-      const headOffset = 52 + 44 * bunny.scale;
-      const pctY = Math.max(16, ((bunny.y - headOffset) / 1000) * 100);
+      const headOffset = 130 * bunny.scale - 10;
+      const pctY = Math.max(12, ((bunny.y - headOffset) / 1000) * 100);
       bunnyBubble.style.left = pctX + '%';
       bunnyBubble.style.top = pctY + '%';
       bunnyBubble.textContent = text;
@@ -4863,7 +5586,7 @@
     }
 
     function spawnFloatingHearts(bunny, count = 3) {
-      const heartYOffset = 28 + 28 * bunny.scale;
+      const heartYOffset = 118 * bunny.scale - 14;
       for (let i = 0; i < count; i++) {
         setTimeout(() => {
           const el = document.createElement('div');
@@ -4955,10 +5678,31 @@
       });
     }
 
+    async function doBunnyCelebrateHop(bunny, doubleHop = false) {
+      if (!bunny || bunny.hopping) return;
+      const trait = getBunnyPersonality(bunny);
+      bunny.hopping = true;
+      if (bunny.sleepTimer) {
+        clearTimeout(bunny.sleepTimer);
+        bunny.sleepTimer = null;
+      }
+      bunny.actorEl.classList.add('hopping');
+      setBunnySleeping(bunny, false);
+
+      await animateSingleHop(bunny, bunny.x, bunny.y, bunny.x, bunny.y, trait.hopHeight, Math.min(430, trait.hopDur));
+      if (doubleHop) {
+        await animateSingleHop(bunny, bunny.x, bunny.y, bunny.x, bunny.y, trait.hopHeight + 8, Math.max(300, trait.hopDur - 60));
+      }
+
+      bunny.hopping = false;
+      bunny.actorEl.classList.remove('hopping');
+    }
+
     async function hopBunnyToSpot(bunny, spotKey, showReaction = true, forcedSlotIndex = null) {
       const spotDef = SPOTS[spotKey];
       if (!spotDef || !bunny || bunny.hopping) return;
 
+      const trait = getBunnyPersonality(bunny);
       const chosenSlotIndex = forcedSlotIndex !== null
         ? forcedSlotIndex
         : pickFreeSlotForSpot(spotKey, bunny.id);
@@ -4978,12 +5722,12 @@
       const dx = target.x - bunny.x;
       const dy = target.y - bunny.y;
       const dist = Math.hypot(dx, dy);
-      const hopHeight = bunny.isKid ? 42 : 46;
-      const hopDur = bunny.isKid ? 450 : 510;
+      const hopHeight = trait.hopHeight;
+      const hopDur = trait.hopDur;
 
       if (dist < 14) {
         bunny.face = target.face;
-        await animateSingleHop(bunny, bunny.x, bunny.y, target.x, target.y, 32, 440);
+        await animateSingleHop(bunny, bunny.x, bunny.y, target.x, target.y, Math.max(32, hopHeight - 6), Math.min(440, hopDur));
       } else {
         bunny.face = dx >= 0 ? 1 : -1;
         const hops = Math.max(1, Math.min(4, Math.round(dist / 135)));
@@ -4998,24 +5742,48 @@
         setBunnyTransform(bunny, target.x, target.y, 0, 1, 1, 0, 0);
       }
 
+      // Hyper / energetic bunnies sometimes do a cheeky bonus bounce on arrival!
+      if (trait.doubleHopChance > 0 && Math.random() < trait.doubleHopChance * 0.55) {
+        await animateSingleHop(bunny, target.x, target.y, target.x, target.y, hopHeight + 6, Math.max(300, hopDur - 55));
+      }
+
       bunny.hopping = false;
       bunny.actorEl.classList.remove('hopping');
       sortBunnyFamilyDepth();
 
       if (showReaction) {
-        const line = (bunny.spotLines && bunny.spotLines[spotKey]) || spotDef.line;
-        showBunnyBubble(bunny, line);
-        if (spotKey === 'table' || spotKey === 'cushion') spawnFloatingHearts(bunny, 2);
+        showBunnyBubble(bunny, pickBunnySpeech(bunny, spotKey));
+        if (spotKey === 'table' || spotKey === 'cushion' || spotKey === 'vinyl') {
+          spawnFloatingHearts(bunny, 2);
+        }
       }
 
-      if (target.sleep) {
+      const wantsNap = target.sleep
+        ? Math.random() < Math.max(0.35, trait.sleepChance)
+        : (trait.sleepChance >= 0.85 && (spotKey === 'cushion' || spotKey === 'sofa' || spotKey === 'fireplace'));
+      if (wantsNap) {
         bunny.sleepTimer = setTimeout(() => {
           if (!bunny.hopping && bunny.spot === spotKey) {
             setBunnySleeping(bunny, true);
           }
-        }, 3200 + Math.random() * 1400);
+        }, trait.sleepDelayMs + Math.random() * 1200);
       }
       scheduleAutonomousLife();
+    }
+
+    function pickWeightedBunny(candidates, weightFn) {
+      let total = 0;
+      const weights = candidates.map(b => {
+        const w = Math.max(0.1, weightFn(b));
+        total += w;
+        return w;
+      });
+      let r = Math.random() * total;
+      for (let i = 0; i < candidates.length; i++) {
+        r -= weights[i];
+        if (r <= 0) return candidates[i];
+      }
+      return candidates[candidates.length - 1];
     }
 
     function accompanyFurnitureSpot(spotKey) {
@@ -5023,34 +5791,41 @@
       const idleBunnies = bunnyFamily.filter(b => !b.hopping);
       if (!idleBunnies.length) return;
 
-      // Pick 1 random bunny (avoiding repeating the exact same bunny back-to-back when possible)
-      const freshPool = idleBunnies.length > 1
-        ? idleBunnies.filter(b => b.id !== bunnyFamilyRuntime.lastResponderId)
-        : idleBunnies;
-      const primary = freshPool[Math.floor(Math.random() * freshPool.length)];
+      // Strongly favor bunnies whose personality loves this spot (e.g., Mom for vinyl & TV!)
+      const primary = pickWeightedBunny(idleBunnies, b => {
+        const trait = getBunnyPersonality(b);
+        let w = trait.favSpots.includes(spotKey) ? 4.5 : 1.0;
+        if (trait.favSpots[0] === spotKey) w += 2.2;
+        if (b.id === bunnyFamilyRuntime.lastResponderId && idleBunnies.length > 1) w *= 0.45;
+        return w;
+      });
       bunnyFamilyRuntime.lastResponderId = primary.id;
 
       const primarySlot = pickFreeSlotForSpot(spotKey, primary.id, 0);
       hopBunnyToSpot(primary, spotKey, true, primarySlot);
 
-      // Occasionally (~42%) a kid bunny (Son or Daughter) tags along to join the fun beside them!
-      if (Math.random() < 0.42) {
-        const idleKids = bunnyFamily.filter(b => b.isKid && b.id !== primary.id && !b.hopping);
-        if (idleKids.length) {
-          const tagAlong = idleKids[Math.floor(Math.random() * idleKids.length)];
+      // ~46% chance a kid or hyper/clingy bunny tags along to join beside them!
+      if (Math.random() < 0.46) {
+        const companions = bunnyFamily.filter(b => b.id !== primary.id && !b.hopping && (b.isKid || getBunnyProfile(b).personality === 'clingy'));
+        if (companions.length) {
+          const tagAlong = pickWeightedBunny(companions, b => {
+            const p = getBunnyProfile(b).personality;
+            return p === 'hyper' ? 3.2 : p === 'clingy' ? 2.8 : 1.0;
+          });
           setTimeout(() => {
             if (!tagAlong.hopping) {
               const companionSlot = pickFreeSlotForSpot(spotKey, tagAlong.id, primarySlot === 0 ? 1 : 0);
               hopBunnyToSpot(tagAlong, spotKey, false, companionSlot);
-              setTimeout(() => spawnFloatingHearts(tagAlong, 1), 380);
+              setTimeout(() => spawnFloatingHearts(tagAlong, 1), 360);
             }
-          }, 240);
+          }, 230);
         }
       }
     }
 
     async function onBunnyClicked(bunny) {
       if (!bunny || bunny.hopping) return;
+      const trait = getBunnyPersonality(bunny);
       bunny.hopping = true;
       if (bunny.sleepTimer) {
         clearTimeout(bunny.sleepTimer);
@@ -5059,53 +5834,103 @@
       bunny.actorEl.classList.add('hopping');
       setBunnySleeping(bunny, false);
 
-      spawnFloatingHearts(bunny, 3);
-      const line = bunny.clickLines[Math.floor(Math.random() * bunny.clickLines.length)];
-      showBunnyBubble(bunny, line);
+      spawnFloatingHearts(bunny, trait.doubleHopChance > 0.5 ? 4 : 3);
+      showBunnyBubble(bunny, pickBunnySpeech(bunny, null));
 
-      await animateSingleHop(bunny, bunny.x, bunny.y, bunny.x, bunny.y, bunny.isKid ? 42 : 36, 420);
+      await animateSingleHop(bunny, bunny.x, bunny.y, bunny.x, bunny.y, trait.hopHeight, Math.min(430, trait.hopDur));
+      if (Math.random() < trait.doubleHopChance) {
+        await animateSingleHop(bunny, bunny.x, bunny.y, bunny.x, bunny.y, trait.hopHeight + 8, Math.max(300, trait.hopDur - 60));
+      }
       bunny.hopping = false;
       bunny.actorEl.classList.remove('hopping');
 
       const spotAtClick = bunny.spot;
       const curSlot = SPOTS[spotAtClick] && SPOTS[spotAtClick].slots[bunny.slotIndex];
-      if (curSlot && curSlot.sleep) {
+      if ((curSlot && curSlot.sleep) || trait.sleepChance >= 0.85) {
         bunny.sleepTimer = setTimeout(() => {
           if (!bunny.hopping && bunny.spot === spotAtClick) setBunnySleeping(bunny, true);
-        }, 4600);
+        }, trait.sleepDelayMs + 1600);
       }
       scheduleAutonomousLife();
     }
 
+    function pickNextSpotForBunny(walker) {
+      const trait = getBunnyPersonality(walker);
+      const allSpots = ['cushion', 'table', 'sofa', 'fireplace', 'vinyl', 'tv'];
+      const weightedSpots = allSpots.map(spotKey => {
+        let w = trait.favSpots.includes(spotKey) ? 3.8 : 1.0;
+        const occupants = bunnyFamily.filter(b => b.id !== walker.id && b.spot === spotKey).length;
+        if (trait.preferOccupied) {
+          w *= occupants > 0 ? 2.6 : 0.7;
+        } else {
+          w *= occupants === 0 ? 1.8 : 0.75;
+        }
+        if (spotKey === walker.spot && trait.sleepChance < 0.7) w *= 0.4;
+        return { spotKey, w };
+      });
+      let total = weightedSpots.reduce((sum, item) => sum + item.w, 0);
+      let r = Math.random() * total;
+      for (const item of weightedSpots) {
+        r -= item.w;
+        if (r <= 0) return item.spotKey;
+      }
+      return allSpots[0];
+    }
+
     function scheduleAutonomousLife() {
       if (bunnyFamilyRuntime.autoTimer) clearTimeout(bunnyFamilyRuntime.autoTimer);
-      const delay = 13000 + Math.random() * 9000; // 13~22s
+      const delay = 12000 + Math.random() * 8500; // 12~20.5s calm family cadence
       bunnyFamilyRuntime.autoTimer = setTimeout(() => {
         if (breathingActive) {
           scheduleAutonomousLife();
           return;
         }
-        const idleBunnies = bunnyFamily.filter(b => !b.hopping);
-        if (!idleBunnies.length) {
+        const idleBunnies = bunnyFamily.filter(b => !b.hopping && getBunnyProfile(b).personality !== 'hyper');
+        const pool = idleBunnies.length ? idleBunnies : bunnyFamily.filter(b => !b.hopping);
+        if (!pool.length) {
           scheduleAutonomousLife();
           return;
         }
-        const walker = idleBunnies[Math.floor(Math.random() * idleBunnies.length)];
-        const spotChoices = ['cushion', 'table', 'sofa', 'fireplace', 'vinyl', 'tv'];
-        // Prefer spots that currently have fewer bunnies so the family spreads naturally across corners
-        const openSpots = spotChoices.filter(k =>
-          bunnyFamily.filter(b => b.id !== walker.id && b.spot === k).length === 0
-        );
-        const pool = openSpots.length ? openSpots : spotChoices;
-        const pick = pool[Math.floor(Math.random() * pool.length)];
+        // Sleepy bunnies who are already napping stay asleep longer
+        const walker = pickWeightedBunny(pool, b => {
+          const trait = getBunnyPersonality(b);
+          if (b.sleeping && trait.sleepChance >= 0.8) return 0.35;
+          return 1.0;
+        });
+        const trait = getBunnyPersonality(walker);
+        const pick = pickNextSpotForBunny(walker);
 
         if (pick === walker.spot) {
           const curSlot = SPOTS[walker.spot].slots[walker.slotIndex];
-          if (curSlot && curSlot.sleep) setBunnySleeping(walker, true);
+          if ((curSlot && curSlot.sleep) || trait.sleepChance >= 0.85) setBunnySleeping(walker, true);
           scheduleAutonomousLife();
         } else {
           hopBunnyToSpot(walker, pick, false);
         }
+      }, delay);
+    }
+
+    /* Dedicated Energetic / Mischievous Loop for 'hyper' Bunnies (Default: 弟弟兔!) */
+    function scheduleHyperLife() {
+      if (bunnyFamilyRuntime.hyperTimer) clearTimeout(bunnyFamilyRuntime.hyperTimer);
+      const delay = 6500 + Math.random() * 5000; // 6.5~11.5s bouncy mischief cadence
+      bunnyFamilyRuntime.hyperTimer = setTimeout(() => {
+        if (!breathingActive) {
+          const hyperBunnies = bunnyFamily.filter(b => !b.hopping && getBunnyProfile(b).personality === 'hyper');
+          if (hyperBunnies.length) {
+            const rascal = hyperBunnies[Math.floor(Math.random() * hyperBunnies.length)];
+            if (Math.random() < 0.30) {
+              // Playful cheeky double-hop right where he is!
+              doBunnyCelebrateHop(rascal, true);
+              if (Math.random() < 0.45) spawnFloatingHearts(rascal, 1);
+            } else {
+              const otherSpots = ['table', 'tv', 'fireplace', 'cushion', 'vinyl', 'sofa'].filter(s => s !== rascal.spot);
+              const nextSpot = otherSpots[Math.floor(Math.random() * otherSpots.length)];
+              hopBunnyToSpot(rascal, nextSpot, false);
+            }
+          }
+        }
+        scheduleHyperLife();
       }, delay);
     }
 
@@ -5116,7 +5941,7 @@
       const picked = idle[Math.floor(Math.random() * idle.length)];
       picked.earsEl.classList.add('twitching');
       setTimeout(() => picked.earsEl.classList.remove('twitching'), 220);
-    }, 3900);
+    }, 3600);
 
     /* ==================== 8. RETRO CRT TV CONTROLLER (SCALED LEGAL YOUTUBE PLAYER) ==================== */
     function parseYouTubeSource(input) {
@@ -6554,8 +7379,194 @@
       audio:    { panel: document.getElementById('panel-audio'),    btn: document.getElementById('btn-tool-audio') },
       tv:       { panel: document.getElementById('panel-tv'),       btn: document.getElementById('btn-tool-tv') },
       vinyl:    { panel: document.getElementById('panel-vinyl'),    btn: document.getElementById('btn-tool-vinyl') },
-      photo:    { panel: document.getElementById('panel-photo'),    btn: null }
+      photo:    { panel: document.getElementById('panel-photo'),    btn: null },
+      wardrobe: { panel: document.getElementById('panel-wardrobe'), btn: document.getElementById('btn-tool-wardrobe') }
     };
+
+    /* Wardrobe & Family Personality Panel Controller */
+    let activeWardrobeMember = 'dad';
+    let activeWardrobeTab = 'style';
+    const wardrobeNameInput = document.getElementById('wardrobe-name-input');
+    const wardrobeLinesInput = document.getElementById('wardrobe-lines-input');
+    const wardrobeTraitHint = document.getElementById('wardrobe-trait-hint');
+    const wardrobeMsg = document.getElementById('wardrobe-msg');
+    const wardrobeTabStyle = document.getElementById('wardrobe-tab-style');
+    const wardrobeTabProfile = document.getElementById('wardrobe-tab-profile');
+
+    function syncWardrobeUI() {
+      const profile = getBunnyProfile(activeWardrobeMember);
+      const trait = getBunnyPersonality(activeWardrobeMember);
+
+      // Highlight matching family theme if all 4 bunnies currently wear the same outfit
+      const outfits = ['dad', 'mom', 'daughter', 'son'].map(id => getBunnyProfile(id).outfit);
+      const sharedTheme = outfits.every(o => o === outfits[0]) ? outfits[0] : null;
+      document.querySelectorAll('[data-family-outfit]').forEach(btn => {
+        btn.classList.toggle('active', btn.dataset.familyOutfit === sharedTheme);
+      });
+
+      // Member selector tabs (live synced with custom nicknames)
+      document.querySelectorAll('[data-wardrobe-member]').forEach(btn => {
+        const id = btn.dataset.wardrobeMember;
+        btn.textContent = getBunnyProfile(id).name;
+        btn.classList.toggle('active', id === activeWardrobeMember);
+      });
+
+      // Subtabs
+      document.querySelectorAll('[data-wardrobe-tab]').forEach(btn => {
+        btn.classList.toggle('active', btn.dataset.wardrobeTab === activeWardrobeTab);
+      });
+      wardrobeTabStyle.style.display = activeWardrobeTab === 'style' ? '' : 'none';
+      wardrobeTabProfile.style.display = activeWardrobeTab === 'profile' ? '' : 'none';
+
+      // Individual outfit, accessory & personality chips
+      document.querySelectorAll('[data-member-outfit]').forEach(btn => {
+        btn.classList.toggle('active', btn.dataset.memberOutfit === profile.outfit);
+      });
+      document.querySelectorAll('[data-member-acc]').forEach(btn => {
+        btn.classList.toggle('active', btn.dataset.memberAcc === profile.accessory);
+      });
+      document.querySelectorAll('[data-member-trait]').forEach(btn => {
+        btn.classList.toggle('active', btn.dataset.memberTrait === profile.personality);
+      });
+
+      wardrobeNameInput.value = profile.name;
+      wardrobeTraitHint.textContent = `【${trait.label}】${trait.hint}`;
+      wardrobeLinesInput.value = (profile.customLines || []).join('\n');
+    }
+
+    // One-click full-family matching outfit buttons
+    document.querySelectorAll('[data-family-outfit]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const themeId = btn.dataset.familyOutfit;
+        if (!VALID_OUTFITS.has(themeId)) return;
+        bunnyFamily.forEach((b, idx) => {
+          state.bunnyProfiles[b.id].outfit = themeId;
+          applyBunnyProfile(b);
+          setTimeout(() => {
+            doBunnyCelebrateHop(b, getBunnyProfile(b).personality === 'hyper');
+            spawnFloatingHearts(b, 1);
+          }, idx * 110);
+        });
+        saveState();
+        syncWardrobeUI();
+        wardrobeMsg.textContent = `一家四口都換上「${OUTFIT_LABELS[themeId]}」親子裝囉！`;
+      });
+    });
+
+    // Switch active bunny member in wardrobe
+    document.querySelectorAll('[data-wardrobe-member]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        activeWardrobeMember = btn.dataset.wardrobeMember;
+        syncWardrobeUI();
+        const b = bunnyFamily.find(x => x.id === activeWardrobeMember);
+        if (b) {
+          doBunnyCelebrateHop(b, false);
+          wardrobeMsg.textContent = `正在幫「${getBunnyProfile(b).name}」挑選造型與個性`;
+        }
+      });
+    });
+
+    // Switch style vs profile subtab
+    document.querySelectorAll('[data-wardrobe-tab]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        activeWardrobeTab = btn.dataset.wardrobeTab;
+        syncWardrobeUI();
+      });
+    });
+
+    // Individual outfit selection
+    document.querySelectorAll('[data-member-outfit]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const outfitId = btn.dataset.memberOutfit;
+        if (!VALID_OUTFITS.has(outfitId)) return;
+        const profile = state.bunnyProfiles[activeWardrobeMember];
+        profile.outfit = outfitId;
+        saveState();
+        const b = bunnyFamily.find(x => x.id === activeWardrobeMember);
+        if (b) {
+          applyBunnyProfile(b);
+          doBunnyCelebrateHop(b, profile.personality === 'hyper');
+          spawnFloatingHearts(b, 2);
+        }
+        syncWardrobeUI();
+        wardrobeMsg.textContent = `${profile.name}換上「${OUTFIT_LABELS[outfitId]}」囉！`;
+      });
+    });
+
+    // Individual accessory selection
+    document.querySelectorAll('[data-member-acc]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const accId = btn.dataset.memberAcc;
+        if (!VALID_ACCESSORIES.has(accId)) return;
+        const profile = state.bunnyProfiles[activeWardrobeMember];
+        profile.accessory = accId;
+        saveState();
+        const b = bunnyFamily.find(x => x.id === activeWardrobeMember);
+        if (b) {
+          applyBunnyProfile(b);
+          doBunnyCelebrateHop(b, false);
+        }
+        syncWardrobeUI();
+        wardrobeMsg.textContent = accId === 'none'
+          ? `已幫${profile.name}取下小配件`
+          : `${profile.name}戴上「${ACCESSORY_LABELS[accId]}」好可愛！`;
+      });
+    });
+
+    // Personality trait chip selection
+    document.querySelectorAll('[data-member-trait]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const traitId = btn.dataset.memberTrait;
+        if (!VALID_PERSONALITIES.has(traitId)) return;
+        const profile = state.bunnyProfiles[activeWardrobeMember];
+        profile.personality = traitId;
+        saveState();
+        const b = bunnyFamily.find(x => x.id === activeWardrobeMember);
+        if (b) {
+          applyBunnyProfile(b);
+          doBunnyCelebrateHop(b, traitId === 'hyper');
+        }
+        syncWardrobeUI();
+        wardrobeMsg.textContent = `${profile.name}的個性已更新為「${PERSONALITY_DEFS[traitId].label}」`;
+      });
+    });
+
+    // Save custom nickname & quotes
+    document.getElementById('wardrobe-save-profile').addEventListener('click', () => {
+      const profile = state.bunnyProfiles[activeWardrobeMember];
+      const def = DEFAULT_BUNNY_PROFILES[activeWardrobeMember];
+      const newName = wardrobeNameInput.value.trim().slice(0, 12) || def.name;
+      const newLines = wardrobeLinesInput.value
+        .split('\n')
+        .map(s => s.trim())
+        .filter(Boolean)
+        .slice(0, 16);
+      profile.name = newName;
+      profile.customLines = newLines;
+      saveState();
+      const b = bunnyFamily.find(x => x.id === activeWardrobeMember);
+      if (b) {
+        applyBunnyProfile(b);
+        doBunnyCelebrateHop(b, profile.personality === 'hyper');
+        showBunnyBubble(b, pickBunnySpeech(b, null));
+        spawnFloatingHearts(b, 2);
+      }
+      syncWardrobeUI();
+      wardrobeMsg.textContent = `已保存「${profile.name}」的暱稱、個性與專屬台詞！`;
+    });
+
+    // Reset current bunny member back to default
+    document.getElementById('wardrobe-reset-member').addEventListener('click', () => {
+      state.bunnyProfiles[activeWardrobeMember] = structuredClone(DEFAULT_BUNNY_PROFILES[activeWardrobeMember]);
+      saveState();
+      const b = bunnyFamily.find(x => x.id === activeWardrobeMember);
+      if (b) {
+        applyBunnyProfile(b);
+        doBunnyCelebrateHop(b, false);
+      }
+      syncWardrobeUI();
+      wardrobeMsg.textContent = `已恢復「${state.bunnyProfiles[activeWardrobeMember].name}」的預設造型與個性`;
+    });
 
     function closeAllPanels() {
       Object.values(panelMap).forEach(({ panel, btn }) => {
@@ -6571,6 +7582,7 @@
       target.panel.classList.add('open');
       if (target.btn) target.btn.classList.add('active');
       if (key === 'vinyl') renderVinylCrate();
+      if (key === 'wardrobe') syncWardrobeUI();
     }
 
     function togglePanel(key) {
@@ -6582,6 +7594,7 @@
         target.panel.classList.add('open');
         if (target.btn) target.btn.classList.add('active');
         if (key === 'vinyl') renderVinylCrate();
+        if (key === 'wardrobe') syncWardrobeUI();
       }
     }
 
@@ -7024,10 +8037,12 @@
     /* ==================== 12. BOOTSTRAP ==================== */
     initWeatherParticles();
     bunnyFamily.forEach(bunny => {
+      applyBunnyProfile(bunny);
       setBunnySleeping(bunny, bunny.initSleep);
       setBunnyTransform(bunny, bunny.x, bunny.y, 0, 1, 1, 0, 0);
     });
     sortBunnyFamilyDepth();
+    syncWardrobeUI();
     syncCrtIframeScale();
     applyTvScreen(false);
     syncVinylPlayers(false);
@@ -7038,6 +8053,7 @@
     applyHolidayFireplaceDecor();
     detectInitialLocation();
     scheduleAutonomousLife();
+    scheduleHyperLife();
 
     // Update wall clock every second & refresh live weather every 15 min
     setInterval(updateClockAndAtmosphere, 1000);
