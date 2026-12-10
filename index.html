@@ -3552,6 +3552,298 @@
           </g>
         </g>
 
+
+            <!-- ==================== 6C. CORNER FESTIVAL DECORATIONS (ADDED 2026-12-10: ONLY THIS LAYER IS NEW) ==================== -->
+            <!-- Bottom-right corner (x ~1470-1595, floor y 985) + top-edge lights for Christmas.
+                 pointer-events:none so nothing blocks clicks on the TV / bunnies / hotspots.
+                 Each group reuses data-holiday-decor so the page's own holiday switcher shows/hides it. -->
+            <g id="corner-festival-layer" pointer-events="none" stroke="#3d281c" stroke-linejoin="round" stroke-linecap="round">
+
+              <!-- EVERYDAY (日常：高挑尤加利盆栽、麥穗花束與小書堆) -->
+              <g data-holiday-decor="everyday">
+                <ellipse cx="1530" cy="986" rx="62" ry="7" fill="#2e160b" opacity="0.25" stroke="none" />
+                <g transform="translate(1530, 985)">
+                  <path d="M-26,0 L26,0 L21,-42 L-21,-42 Z" fill="#a84331" stroke-width="2" />
+                  <rect x="-28" y="-46" width="56" height="7" rx="3" fill="#bf523d" stroke-width="1.8" />
+                  <path d="M0,-46 Q-6,-120 4,-190 M0,-46 Q10,-110 -4,-170" fill="none" stroke="#5d7d59" stroke-width="3" />
+                  <g fill="#7fa37d" stroke-width="1.3">
+                    <ellipse cx="-6" cy="-120" rx="9" ry="5" transform="rotate(-32 -6 -120)" />
+                    <ellipse cx="8" cy="-100" rx="9" ry="5" transform="rotate(28 8 -100)" />
+                    <ellipse cx="-2" cy="-160" rx="9" ry="5" transform="rotate(-18 -2 -160)" />
+                    <ellipse cx="10" cy="-150" rx="8" ry="4.5" transform="rotate(30 10 -150)" />
+                    <ellipse cx="4" cy="-188" rx="8" ry="4.5" transform="rotate(-8 4 -188)" />
+                  </g>
+                  <g fill="#e6c06d" stroke="#5c3d22" stroke-width="1.2">
+                    <ellipse cx="-34" cy="-60" rx="7" ry="3.4" transform="rotate(58 -34 -60)" />
+                    <ellipse cx="34" cy="-64" rx="7" ry="3.4" transform="rotate(-58 34 -64)" />
+                    <ellipse cx="-38" cy="-90" rx="7" ry="3.4" transform="rotate(72 -38 -90)" />
+                    <ellipse cx="38" cy="-92" rx="7" ry="3.4" transform="rotate(-72 38 -92)" />
+                  </g>
+                  <g transform="translate(-58, 0)">
+                    <rect x="-16" y="-9" width="32" height="9" rx="1.5" fill="#7d9b6e" stroke-width="1.5" />
+                    <rect x="-14" y="-18" width="28" height="9" rx="1.5" fill="#e8a7a1" stroke-width="1.5" />
+                    <rect x="-12" y="-27" width="24" height="9" rx="1.5" fill="#f5d58e" stroke-width="1.5" />
+                  </g>
+                </g>
+              </g>
+
+              <!-- LUNAR NEW YEAR (農曆新年：鞭炮串、紅燈籠、舞獅、紅包、金元寶、橘子) -->
+              <g data-holiday-decor="lunar_new_year" style="display:none">
+                <ellipse cx="1530" cy="986" rx="62" ry="7" fill="#2e160b" opacity="0.25" stroke="none" />
+                <!-- Hanging firecracker string, top-right corner -->
+                <g transform="translate(1552, 96)">
+                  <line x1="0" y1="0" x2="0" y2="30" stroke="#e8c067" stroke-width="2.2" />
+                  <g fill="#c22e24" stroke-width="1.4">
+                    <rect x="-7" y="30" width="14" height="18" rx="2" /><rect x="-7" y="52" width="14" height="18" rx="2" />
+                    <rect x="-7" y="74" width="14" height="18" rx="2" /><rect x="-7" y="96" width="14" height="18" rx="2" />
+                    <rect x="-7" y="118" width="14" height="18" rx="2" /><rect x="-7" y="140" width="14" height="18" rx="2" />
+                  </g>
+                  <g fill="#f6d887" stroke="none"><rect x="-7" y="46" width="14" height="3" /><rect x="-7" y="68" width="14" height="3" /><rect x="-7" y="90" width="14" height="3" /><rect x="-7" y="112" width="14" height="3" /><rect x="-7" y="134" width="14" height="3" /></g>
+                  <path d="M0,158 L-6,178 M0,158 L6,178" stroke="#ebbf59" stroke-width="2.2" />
+                </g>
+                <!-- Tall red-gold lantern on a stand -->
+                <g transform="translate(1500, 700)">
+                  <line x1="0" y1="0" x2="0" y2="285" stroke="#5c3622" stroke-width="4" />
+                  <circle class="light-glow" cx="0" cy="0" r="40" fill="url(#glow-amber-soft)" stroke="none" />
+                  <ellipse cx="0" cy="0" rx="30" ry="25" fill="#d43528" stroke-width="2.2" />
+                  <ellipse cx="0" cy="0" rx="15" ry="25" fill="none" stroke="#f0c462" stroke-width="1.4" />
+                  <rect x="-13" y="-29" width="26" height="6" rx="2" fill="#e8bd5a" stroke-width="1.4" />
+                  <rect x="-13" y="23" width="26" height="6" rx="2" fill="#e8bd5a" stroke-width="1.4" />
+                  <text x="0" y="9" fill="#ffe28a" stroke="none" font-family="'Noto Serif TC', 'Songti TC', Georgia, serif" font-size="24" font-weight="700" text-anchor="middle">福</text>
+                </g>
+                <!-- Mini lion-dance head, gold ingots, red envelopes, tangerines at the base -->
+                <g transform="translate(1530, 985)">
+                  <g transform="translate(-30, -28)">
+                    <circle cx="0" cy="0" r="17" fill="#e8a13c" stroke-width="2" />
+                    <circle cx="-6" cy="-3" r="3" fill="#3d281c" stroke="none" /><circle cx="6" cy="-3" r="3" fill="#3d281c" stroke="none" />
+                    <ellipse cx="0" cy="7" rx="5" ry="3.5" fill="#c22e24" stroke="none" />
+                    <path d="M-14,-12 Q-8,-20 0,-16 Q8,-20 14,-12" fill="none" stroke="#c22e24" stroke-width="3" />
+                  </g>
+                  <g transform="translate(18, -16)">
+                    <path d="M-16,2 Q-10,-8 0,-5 Q10,-8 16,2 Z" fill="#f2c44d" stroke-width="1.5" />
+                    <ellipse cx="0" cy="-5" rx="8" ry="5" fill="#ffe487" stroke-width="1.4" />
+                  </g>
+                  <g transform="translate(38, -8)">
+                    <rect x="-11" y="-14" width="22" height="16" rx="2" fill="#c22e24" stroke-width="1.6" />
+                    <rect x="-11" y="-14" width="22" height="5" fill="#f0c869" stroke="none" />
+                  </g>
+                  <g transform="translate(-52, -8)">
+                    <circle cx="0" cy="0" r="9" fill="#eb7d26" stroke-width="1.6" />
+                    <ellipse cx="0" cy="-8" rx="5" ry="2.5" transform="rotate(-18 0 -8)" fill="#4f8249" stroke-width="1.2" />
+                  </g>
+                </g>
+              </g>
+
+              <!-- SPRING / EASTER (春季花季／復活節：櫻花枝、彩蛋籃、鬱金香、蝴蝶、小兔擺飾、野餐籃) -->
+              <g data-holiday-decor="spring_easter" style="display:none">
+                <ellipse cx="1530" cy="986" rx="62" ry="7" fill="#2e160b" opacity="0.25" stroke="none" />
+                <!-- Tall cherry-blossom branch leaning in from the corner -->
+                <g transform="translate(1530, 985)">
+                  <path d="M0,0 Q-8,-140 6,-260 Q14,-320 2,-360" fill="none" stroke="#5c3622" stroke-width="4" />
+                  <path d="M2,-220 Q-30,-260 -52,-250 M4,-280 Q36,-310 58,-296" fill="none" stroke="#5c3622" stroke-width="3" />
+                  <g stroke="#3d281c" stroke-width="1.2">
+                    <g transform="translate(2, -360)"><circle cx="0" cy="0" r="9" fill="#fad2db" /><circle cx="0" cy="0" r="3" fill="#f7df7c" stroke="none" /></g>
+                    <g transform="translate(-18, -300)"><circle cx="0" cy="0" r="8" fill="#f7c1cc" /><circle cx="0" cy="0" r="3" fill="#f7df7c" stroke="none" /></g>
+                    <g transform="translate(24, -270)"><circle cx="0" cy="0" r="8" fill="#fffaf0" /><circle cx="0" cy="0" r="3" fill="#f2c453" stroke="none" /></g>
+                    <g transform="translate(-52, -250)"><circle cx="0" cy="0" r="7.5" fill="#fad2db" /><circle cx="0" cy="0" r="2.8" fill="#f7df7c" stroke="none" /></g>
+                    <g transform="translate(58, -296)"><circle cx="0" cy="0" r="7.5" fill="#f7c1cc" /><circle cx="0" cy="0" r="2.8" fill="#f7df7c" stroke="none" /></g>
+                    <g transform="translate(-6, -190)"><circle cx="0" cy="0" r="7" fill="#d7c2eb" /><circle cx="0" cy="0" r="2.5" fill="#fff8de" stroke="none" /></g>
+                  </g>
+                  <!-- Butterflies -->
+                  <g transform="translate(-40, -330)"><ellipse cx="-6" cy="0" rx="7" ry="4" transform="rotate(-30 -6 0)" fill="#f7c1cc" stroke-width="1.2" /><ellipse cx="6" cy="0" rx="7" ry="4" transform="rotate(30 6 0)" fill="#fad2db" stroke-width="1.2" /></g>
+                  <g transform="translate(44, -210)"><ellipse cx="-5" cy="0" rx="6" ry="3.5" transform="rotate(-30 -5 0)" fill="#a8dec6" stroke-width="1.2" /><ellipse cx="5" cy="0" rx="6" ry="3.5" transform="rotate(30 5 0)" fill="#f7df8d" stroke-width="1.2" /></g>
+                  <!-- Tulips at the base -->
+                  <g stroke-width="1.5">
+                    <path d="M-58,-10 Q-58,-44 -52,-52 M-46,-10 Q-46,-40 -40,-48 M-34,-10 Q-34,-42 -28,-50" fill="none" stroke="#4f753d" stroke-width="2.4" />
+                    <path d="M-52,-52 Q-58,-66 -52,-72 Q-46,-66 -52,-52 Z" fill="#e86a7a" />
+                    <path d="M-40,-48 Q-46,-62 -40,-68 Q-34,-62 -40,-48 Z" fill="#f7df8d" />
+                    <path d="M-28,-50 Q-34,-64 -28,-70 Q-22,-64 -28,-50 Z" fill="#d7c2eb" />
+                  </g>
+                  <!-- Basket of pastel eggs + tiny bunny figurine -->
+                  <g transform="translate(30, -18)">
+                    <path d="M-22,-10 L22,-10 L17,0 L-17,0 Z" fill="#b8844e" stroke-width="1.8" />
+                    <ellipse cx="-10" cy="-14" rx="7" ry="10" fill="#a8dec6" stroke-width="1.4" />
+                    <ellipse cx="2" cy="-17" rx="7.5" ry="11" fill="#f7c5cf" stroke-width="1.4" />
+                    <ellipse cx="13" cy="-14" rx="7" ry="10" fill="#f7df8d" stroke-width="1.4" />
+                  </g>
+                  <g transform="translate(-20, -30)">
+                    <circle cx="0" cy="0" r="9" fill="#fffdf9" stroke-width="1.6" />
+                    <ellipse cx="-4" cy="-14" rx="2.6" ry="8" transform="rotate(-12 -4 -14)" fill="#fffdf9" stroke-width="1.4" />
+                    <ellipse cx="5" cy="-14" rx="2.6" ry="8" transform="rotate(10 5 -14)" fill="#fffdf9" stroke-width="1.4" />
+                    <circle cx="-3" cy="0" r="1.1" fill="#4c3528" stroke="none" /><circle cx="4" cy="0" r="1.1" fill="#4c3528" stroke="none" />
+                  </g>
+                </g>
+              </g>
+
+              <!-- MID-AUTUMN FESTIVAL (中秋節：月亮燈籠、玉兔、月餅、柚子、桂花、燈籠) -->
+              <g data-holiday-decor="mid_autumn" style="display:none">
+                <ellipse cx="1530" cy="986" rx="62" ry="7" fill="#2e160b" opacity="0.25" stroke="none" />
+                <!-- Tall glowing moon lantern on a stand -->
+                <g transform="translate(1512, 660)">
+                  <line x1="0" y1="0" x2="0" y2="325" stroke="#5c3622" stroke-width="4" />
+                  <circle class="light-glow" cx="0" cy="0" r="58" fill="url(#glow-amber-soft)" stroke="none" />
+                  <circle cx="0" cy="0" r="44" fill="#fae094" stroke="#7d4f2d" stroke-width="3.5" />
+                  <g fill="#7d4c2c" stroke="none" transform="translate(-2, -2)">
+                    <ellipse cx="-5" cy="7" rx="13" ry="9" transform="rotate(-14 -5 7)" />
+                    <circle cx="9" cy="-2" r="8" />
+                    <ellipse cx="7" cy="-13" rx="2.8" ry="8.5" transform="rotate(-22 7 -13)" />
+                    <ellipse cx="12" cy="-12" rx="2.6" ry="8" transform="rotate(4 12 -12)" />
+                  </g>
+                  <path d="M-38,26 Q0,52 38,26" fill="none" stroke="#4f7545" stroke-width="2.6" />
+                  <g fill="#f5c242" stroke="#7a511e" stroke-width="0.8">
+                    <circle cx="-24" cy="34" r="3" /><circle cx="0" cy="40" r="3.2" /><circle cx="24" cy="33" r="3" />
+                  </g>
+                </g>
+                <!-- Mooncakes, teacup, pomelo and jade-rabbit figurine at the base -->
+                <g transform="translate(1530, 985)">
+                  <g transform="translate(-34, -14)">
+                    <rect x="-13" y="-6" width="26" height="13" rx="4" fill="#d48c3b" stroke-width="1.7" />
+                    <ellipse cx="0" cy="-6" rx="13" ry="4.5" fill="#eab059" stroke-width="1.5" />
+                  </g>
+                  <g transform="translate(6, -12)">
+                    <path d="M-8,-6 L8,-6 Q8,5 0,6 Q-8,5 -8,-6 Z" fill="#9ab8a4" stroke-width="1.6" />
+                    <ellipse cx="0" cy="-6" rx="8" ry="2.4" fill="#e6cfa0" stroke-width="1.2" />
+                  </g>
+                  <g transform="translate(38, -10)">
+                    <path d="M-11,9 Q-13,-4 -4,-9 Q5,-4 3,9 Q-4,12 -11,9 Z" fill="#9bc26b" stroke-width="1.7" />
+                  </g>
+                  <g transform="translate(-58, -24)">
+                    <circle cx="0" cy="0" r="8.5" fill="#fffdf9" stroke-width="1.5" />
+                    <ellipse cx="-3" cy="-13" rx="2.4" ry="7" transform="rotate(-12 -3 -13)" fill="#fffdf9" stroke-width="1.3" />
+                    <ellipse cx="4" cy="-13" rx="2.4" ry="7" transform="rotate(10 4 -13)" fill="#fffdf9" stroke-width="1.3" />
+                    <circle cx="-2.5" cy="0" r="1" fill="#4c3528" stroke="none" /><circle cx="3.5" cy="0" r="1" fill="#4c3528" stroke="none" />
+                  </g>
+                </g>
+              </g>
+
+              <!-- HALLOWEEN (萬聖節：南瓜塔、小幽靈、蝙蝠、糖果桶、迷你墓碑、蜘蛛網) -->
+              <g data-holiday-decor="halloween" style="display:none">
+                <ellipse cx="1530" cy="986" rx="62" ry="7" fill="#2e160b" opacity="0.25" stroke="none" />
+                <!-- Spider web in the top-right corner -->
+                <g transform="translate(1600, 60)" stroke="#e8e2d4" stroke-width="1.6" fill="none" opacity="0.85">
+                  <path d="M0,0 L-120,30 M0,0 L-90,80 M0,0 L-40,110" />
+                  <path d="M-120,30 Q-100,60 -90,80 M-90,80 Q-70,95 -40,110 M-120,30 Q-80,20 -40,110" opacity="0.7" />
+                  <circle cx="-78" cy="62" r="4" fill="#3d281c" stroke="none" />
+                </g>
+                <!-- Bats near the top -->
+                <path d="M1400,180 Q1412,164 1422,178 Q1432,164 1444,178 Q1432,186 1422,180 Q1412,186 1400,180 Z" fill="#3d281c" stroke="none" />
+                <path d="M1470,120 Q1480,106 1489,118 Q1498,106 1508,118 Q1498,125 1489,120 Q1480,125 1470,120 Z" fill="#3d281c" stroke="none" />
+                <!-- Pumpkin tower at the base -->
+                <g transform="translate(1530, 985)">
+                  <g transform="translate(0, -14)">
+                    <ellipse cx="0" cy="0" rx="30" ry="22" fill="#e67925" stroke-width="2" />
+                    <ellipse cx="0" cy="0" rx="15" ry="22" fill="#f08c32" stroke-width="1.4" />
+                    <polygon points="-10,-3 -5,1 -12,2" fill="#fff1a6" stroke="none" />
+                    <polygon points="10,-3 5,1 12,2" fill="#fff1a6" stroke="none" />
+                    <path d="M-9,8 Q0,13 9,8" fill="none" stroke="#fff1a6" stroke-width="2" />
+                  </g>
+                  <g transform="translate(-4, -52)">
+                    <ellipse cx="0" cy="0" rx="21" ry="16" fill="#d96b1f" stroke-width="1.8" />
+                    <ellipse cx="0" cy="0" rx="10" ry="16" fill="#eb822d" stroke-width="1.3" />
+                    <circle cx="-6" cy="-2" r="2" fill="#fff1a6" stroke="none" /><circle cx="6" cy="-2" r="2" fill="#fff1a6" stroke="none" />
+                    <path d="M-6,6 Q0,9 6,6" fill="none" stroke="#fff1a6" stroke-width="1.8" />
+                    <g transform="translate(-2, -14) rotate(-10)">
+                      <ellipse cx="0" cy="1" rx="14" ry="3.5" fill="#46324d" stroke-width="1.5" />
+                      <path d="M-8,0 L-1,-18 L8,0 Z" fill="#523b59" stroke-width="1.5" />
+                    </g>
+                  </g>
+                  <g transform="translate(-2, -86)">
+                    <ellipse cx="0" cy="0" rx="14" ry="11" fill="#e67925" stroke-width="1.7" />
+                    <path d="M-1,-10 Q1,-15 4,-14" fill="none" stroke="#4f753d" stroke-width="2.2" />
+                  </g>
+                  <!-- Friendly ghost + candy bucket + mini tombstone -->
+                  <g transform="translate(-56, -16)">
+                    <path d="M-10,12 L-10,-3 Q-10,-16 0,-16 Q10,-16 10,-3 L10,12 Q5,8 0,12 Q-5,8 -10,12 Z" fill="#fffaf0" stroke-width="1.7" />
+                    <circle cx="-3.5" cy="-5" r="1.6" fill="#3d281c" stroke="none" /><circle cx="3.5" cy="-5" r="1.6" fill="#3d281c" stroke="none" />
+                  </g>
+                  <g transform="translate(48, -10)">
+                    <path d="M-12,-8 L12,-8 L9,8 L-9,8 Z" fill="#7d4f8a" stroke-width="1.7" />
+                    <circle cx="-5" cy="-12" r="4" fill="#e86a7a" stroke-width="1.2" /><circle cx="4" cy="-13" r="4" fill="#f7df8d" stroke-width="1.2" />
+                  </g>
+                  <g transform="translate(66, -8)">
+                    <path d="M-10,0 L-10,-14 Q-10,-22 0,-22 Q10,-22 10,-14 L10,0 Z" fill="#8b8b7a" stroke-width="1.6" />
+                    <text x="0" y="-8" fill="#3d281c" stroke="none" font-size="9" text-anchor="middle">RIP</text>
+                  </g>
+                </g>
+              </g>
+
+              <!-- CHRISTMAS (聖誕節：角落高聳聖誕樹、星星、彩球、串燈、禮物盒、拐杖糖、頂部串燈) -->
+              <g data-holiday-decor="christmas" style="display:none">
+                <!-- Warm fairy lights draped along the top edge -->
+                <path d="M60,96 Q240,128 420,100 Q600,128 780,100 Q960,128 1140,100 Q1320,128 1540,96" fill="none" stroke="#472d1c" stroke-width="2.2" />
+                <g stroke="none">
+                  <circle class="holiday-bulb" cx="150" cy="110" r="5" fill="#ffd978" filter="url(#soft-glow)" style="--bdel:0s" />
+                  <circle class="holiday-bulb" cx="330" cy="112" r="5" fill="#ffbe5c" filter="url(#soft-glow)" style="--bdel:0.5s" />
+                  <circle class="holiday-bulb" cx="510" cy="110" r="5" fill="#ffe699" filter="url(#soft-glow)" style="--bdel:1.0s" />
+                  <circle class="holiday-bulb" cx="690" cy="112" r="5" fill="#ffd978" filter="url(#soft-glow)" style="--bdel:1.4s" />
+                  <circle class="holiday-bulb" cx="870" cy="110" r="5" fill="#ffbe5c" filter="url(#soft-glow)" style="--bdel:0.8s" />
+                  <circle class="holiday-bulb" cx="1050" cy="112" r="5" fill="#ffe699" filter="url(#soft-glow)" style="--bdel:0.2s" />
+                  <circle class="holiday-bulb" cx="1230" cy="110" r="5" fill="#ffd978" filter="url(#soft-glow)" style="--bdel:1.2s" />
+                  <circle class="holiday-bulb" cx="1410" cy="108" r="5" fill="#ffbe5c" filter="url(#soft-glow)" style="--bdel:0.6s" />
+                </g>
+                <ellipse cx="1530" cy="986" rx="70" ry="7" fill="#2e160b" opacity="0.28" stroke="none" />
+                <!-- Tall Christmas tree in the bottom-right corner -->
+                <g transform="translate(1530, 985)">
+                  <path d="M-30,0 L30,0 L25,-34 L-25,-34 Z" fill="#a84331" stroke-width="2" />
+                  <rect x="-33" y="-40" width="66" height="9" rx="3" fill="#bf523d" stroke-width="1.7" />
+                  <rect x="-5" y="-62" width="10" height="24" fill="#6b4423" stroke-width="1.6" />
+                  <path d="M-62,-58 L0,-148 L62,-58 Q0,-50 -62,-58 Z" fill="#2f5c37" stroke-width="2" />
+                  <path d="M-52,-128 L0,-208 L52,-128 Q0,-120 -52,-128 Z" fill="#3b7042" stroke-width="2" />
+                  <path d="M-42,-188 L0,-258 L42,-188 Q0,-180 -42,-188 Z" fill="#49824f" stroke-width="2" />
+                  <path d="M-30,-240 L0,-300 L30,-240 Q0,-234 -30,-240 Z" fill="#5d9a5f" stroke-width="2" />
+                  <path d="M-52,-62 Q-40,-57 -30,-62 M30,-62 Q42,-57 52,-62 M-42,-132 Q-32,-127 -22,-132 M22,-132 Q32,-127 42,-132 M-32,-192 Q-22,-187 -12,-192 M12,-192 Q22,-187 32,-192 M-20,-244 Q-10,-239 0,-244 M8,-244 Q16,-240 24,-244" fill="none" stroke="#fff8ec" stroke-width="2.2" opacity="0.85" />
+                  <!-- Baubles -->
+                  <g stroke-width="1.1">
+                    <circle cx="-34" cy="-80" r="6" fill="#d94538" /><circle cx="28" cy="-78" r="6" fill="#f5cf6b" />
+                    <circle cx="-14" cy="-110" r="5.5" fill="#f5cf6b" /><circle cx="18" cy="-112" r="5.5" fill="#d94538" />
+                    <circle cx="-28" cy="-152" r="5.5" fill="#d94538" /><circle cx="24" cy="-150" r="5.5" fill="#f5cf6b" />
+                    <circle cx="-12" cy="-180" r="5" fill="#f5cf6b" /><circle cx="14" cy="-182" r="5" fill="#d94538" />
+                    <circle cx="0" cy="-222" r="5" fill="#d94538" /><circle cx="-8" cy="-262" r="4.5" fill="#f5cf6b" />
+                  </g>
+                  <!-- Tree string lights -->
+                  <g stroke="none">
+                    <circle class="holiday-bulb" cx="-40" cy="-96" r="3.6" fill="#ffd978" filter="url(#soft-glow)" style="--bdel:0.2s" />
+                    <circle class="holiday-bulb" cx="34" cy="-100" r="3.6" fill="#ffe699" filter="url(#soft-glow)" style="--bdel:0.9s" />
+                    <circle class="holiday-bulb" cx="-20" cy="-140" r="3.6" fill="#ffd978" filter="url(#soft-glow)" style="--bdel:1.3s" />
+                    <circle class="holiday-bulb" cx="28" cy="-168" r="3.6" fill="#ffbe5c" filter="url(#soft-glow)" style="--bdel:0.4s" />
+                    <circle class="holiday-bulb" cx="-6" cy="-200" r="3.6" fill="#ffe699" filter="url(#soft-glow)" style="--bdel:1.1s" />
+                    <circle class="holiday-bulb" cx="10" cy="-246" r="3.6" fill="#ffd978" filter="url(#soft-glow)" style="--bdel:0.7s" />
+                  </g>
+                  <!-- Glowing gold star topper -->
+                  <polygon points="0,-322 5,-306 22,-305 9,-295 13,-278 0,-287 -13,-278 -9,-295 -22,-305 -5,-306" fill="#ffe17d" stroke="#9e6d20" stroke-width="1.6" />
+                  <!-- Gift boxes underneath -->
+                  <g transform="translate(-52, -12)">
+                    <rect x="-13" y="-10" width="26" height="20" rx="2" fill="#f7ebd4" stroke-width="1.7" />
+                    <rect x="-2.5" y="-10" width="5" height="20" fill="#c93c31" stroke="none" />
+                    <rect x="-13" y="-2" width="26" height="4.5" fill="#c93c31" stroke="none" />
+                  </g>
+                  <g transform="translate(52, -10)">
+                    <rect x="-11" y="-8" width="22" height="17" rx="2" fill="#355e43" stroke-width="1.7" />
+                    <rect x="-2" y="-8" width="4.5" height="17" fill="#f5cf6b" stroke="none" />
+                  </g>
+                  <g transform="translate(-74, -6)">
+                    <rect x="-9" y="-7" width="18" height="14" rx="2" fill="#d94538" stroke-width="1.6" />
+                    <rect x="-1.5" y="-7" width="4" height="14" fill="#ffe17d" stroke="none" />
+                  </g>
+                  <!-- Candy canes leaning at the base -->
+                  <g transform="translate(72, -30) rotate(14)">
+                    <path d="M0,0 L0,-52 Q0,-62 8,-62 Q16,-62 16,-54" fill="none" stroke="#fff8ec" stroke-width="5.5" />
+                    <path d="M0,-12 L0,-16 M0,-26 L0,-30 M0,-40 L0,-44" stroke="#d94538" stroke-width="5.5" />
+                  </g>
+                  <g transform="translate(-78, -34) rotate(-12)">
+                    <path d="M0,0 L0,-44 Q0,-54 8,-54 Q16,-54 16,-46" fill="none" stroke="#fff8ec" stroke-width="5" />
+                    <path d="M0,-10 L0,-14 M0,-24 L0,-28 M0,-38 L0,-42" stroke="#d94538" stroke-width="5" />
+                  </g>
+                </g>
+                <!-- Snowflakes drifting near the tree -->
+                <g fill="#fff8ec" stroke="none" opacity="0.9">
+                  <circle cx="1440" cy="700" r="3.5" /><circle cx="1480" cy="780" r="2.8" />
+                  <circle cx="1560" cy="720" r="3.2" /><circle cx="1420" cy="860" r="2.6" />
+                  <circle cx="1580" cy="840" r="3" /><circle cx="1470" cy="620" r="2.6" />
+                </g>
+              </g>
+            </g>
+
         <!-- ==================== 7. FULL-ROOM ATMOSPHERIC LIGHTING TINT ==================== -->
         <rect id="room-ambient-tint" x="0" y="0" width="1600" height="1000" fill="#24162c" opacity="0.22" style="mix-blend-mode:multiply;" />
         <rect id="room-warm-wash" class="light-glow" x="0" y="0" width="1600" height="1000" fill="#ffb852" opacity="0.1" style="mix-blend-mode:screen;" />
@@ -4337,12 +4629,12 @@
       2032: [9, 19], 2033: [9, 8], 2034: [9, 27], 2035: [9, 16]
     };
     const HOLIDAY_LABELS = {
-      everyday: '日常四季（乾燥花與麥穗花環）',
-      lunar_new_year: '農曆新年（紅金燈籠與福字春聯）',
-      spring_easter: '春季花季／復活節（野花環與彩蛋）',
-      mid_autumn: '中秋節（滿月月兔與桂花柚子）',
-      halloween: '萬聖節（秋楓花環與小南瓜幽靈）',
-      christmas: '聖誕節（松果花圈、串燈與聖誕襪）'
+      everyday: '日常四季（乾燥花與麥穗花環，角落尤加利盆栽）',
+      lunar_new_year: '農曆新年（紅金燈籠與福字春聯，角落鞭炮與舞獅）',
+      spring_easter: '春季花季／復活節（野花環與彩蛋，角落櫻花枝與彩蛋籃）',
+      mid_autumn: '中秋節（滿月月兔與桂花柚子，角落月亮燈籠）',
+      halloween: '萬聖節（秋楓花環與小南瓜幽靈，角落南瓜塔）',
+      christmas: '聖誕節（松果花圈、串燈與聖誕襪，角落高聳聖誕樹）'
     };
 
     function getEasterMonthDay(year) {
